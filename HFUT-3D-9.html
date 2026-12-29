@@ -375,6 +375,7 @@ body.walkPhysOn #walk.landscapeFallback #touchHint,body.walkPhysOn #touchHint{di
 #walkPhysBar button.skillSlot.on kbd{background:var(--sc,#ff5252);border-color:#ffffff66;color:#0a1118}
 #walkPhysBar .wheelHint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 6px;border-left:1px solid #ffffff1c;color:#9fc4cf;font-size:10px;line-height:1.25;white-space:nowrap;user-select:none}
 #walkPhysBar .wheelHint b{font-size:11px;color:#dff3f8;font-weight:700}
+#walkPhysBar .factionSep{width:2px;align-self:stretch;margin:5px 2px;border-radius:2px;flex-shrink:0;background:linear-gradient(180deg,#3cc2ff 0%,#ffffffaa 50%,#ff4d2e 100%);opacity:.85}
 body.walkPhysOn #walkHints{display:none!important}
 body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 72px)}
 body.walkPhysOn #walkMessage{top:calc(var(--wtop) + 92px)}
@@ -428,15 +429,65 @@ body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) 
 /* Perf & Game Mode Overlays */
 #perfHud{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:75;padding:4px 10px;border-radius:9px;background:#0d1f2ae6;color:#9cf2d6;font:600 11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;border:1px solid #ffffff26;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #00000038}
 body.walking #perfHud{left:18px;top:68px;transform:none}
-#gameModeHud{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:75;width:min(300px,calc(100vw - 32px));padding:9px 12px;border-radius:12px;background:#102633eb;color:#fff;border:1px solid #ffffff2b;backdrop-filter:blur(12px);box-shadow:0 6px 22px #07141d52;pointer-events:none}
-body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:246px}
-#gameModeHud .gmTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-#gameModeHud strong{font-size:12.5px;font-weight:700;color:#eef8f5}
-#gameModeHud .gmBadge{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:#206d67;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
-#gameModeHud .gmBadge.hot{background:#e85d22}
+#gameModeHud{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:75;width:min(320px,calc(100vw - 32px));padding:9px 12px 10px;border-radius:13px;background:linear-gradient(155deg,#0d202ded 0%,#08141ef2 100%);color:#fff;border:1px solid #ffffff2b;backdrop-filter:blur(14px);box-shadow:0 8px 26px #040d1562;pointer-events:none}
+body.walking #gameModeHud{left:18px;right:auto;top:112px;transform:none;width:266px}
+#gameModeHud .gmTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+#gameModeHud strong{font-size:12.5px;font-weight:700;color:#eef8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gameModeHud .gmBadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#206d67;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+#gameModeHud .gmBadge.hot{background:linear-gradient(90deg,#e85d22,#ff911a);box-shadow:0 0 10px #ff781e66}
 #gameModeHud .gmBadge.win{background:#2ea06b}
 #gameModeHud .gmBadge.fail{background:#c83c31}
-#gameModeHud .gmBody{font-size:11.5px;color:#c2dfd9;line-height:1.45}
+#gameModeHud .gmScoreRow{display:flex;align-items:baseline;gap:8px;margin:2px 0 5px;flex-wrap:wrap}
+#gameModeHud .gmScore{display:inline-flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
+#gameModeHud .gmScore b{font-size:24px;line-height:1.05;font-weight:850;letter-spacing:.3px;background:linear-gradient(180deg,#fffef5 0%,#ffd26a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#gameModeHud .gmScore small{font-size:11px;color:#b8d7d6;font-weight:600}
+#gameModeHud .gmDelta{font-size:11px;font-weight:750;color:#ffe478;background:#ff8c1a2b;border:1px solid #ffb23855;padding:1px 6px;border-radius:6px;white-space:nowrap}
+#gameModeHud .gmActBtn{pointer-events:auto;margin-left:auto;height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:650;color:#e6f4f2;background:#ffffff1a;border:1px solid #ffffff2a;cursor:pointer;transition:background .15s}
+#gameModeHud .gmActBtn:hover{background:#ffffff32;color:#fff}
+#gameModeHud .gmActBtn+#gmSwitchBtn{margin-left:4px}
+#gameModeHud .gmBody{font-size:11px;color:#bedad6;line-height:1.45;font-variant-numeric:tabular-nums}
+/* Mode Selection Modal when entering Demolition Mode */
+#modeSelectModal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px;background:#050d14a6;backdrop-filter:blur(10px);pointer-events:auto}
+#modeSelectModal .msDialog{width:min(760px,100%);max-height:min(90dvh,620px);overflow-y:auto;border-radius:20px;padding:20px 22px 18px;background:linear-gradient(165deg,#0f2230f5 0%,#09151ff7 100%);color:#eef7f6;border:1px solid #ffffff28;box-shadow:0 22px 64px #02080ec2}
+#modeSelectModal .msHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+#modeSelectModal .msHead h2{font-size:19px;font-weight:800;letter-spacing:.4px;color:#fff;margin:0}
+#modeSelectModal .msHead p{font-size:12.5px;color:#a8cad0;margin-top:4px;line-height:1.5}
+#modeSelectModal .msClose{width:32px;height:32px;border-radius:9px;background:#ffffff14;color:#d6ecec;font-size:18px;line-height:1;flex-shrink:0}
+#modeSelectModal .msClose:hover{background:#ffffff2b;color:#fff}
+#modeSelectModal .msGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#modeSelectModal .msCard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:15px 14px 14px;border-radius:15px;background:#ffffff0c;border:1px solid #ffffff20;color:#e8f4f5;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .18s ease}
+#modeSelectModal .msCard:hover,#modeSelectModal .msCard:focus-visible{transform:translateY(-3px);border-color:var(--mc,#35c2a8);background:color-mix(in srgb,var(--mc,#35c2a8) 16%,#0d1e2b);box-shadow:0 10px 28px color-mix(in srgb,var(--mc,#35c2a8) 32%,transparent)}
+#modeSelectModal .msTag{font-size:10.5px;font-weight:750;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--mc,#35c2a8) 25%,#0a1822);color:color-mix(in srgb,var(--mc,#35c2a8) 65%,#fff);border:1px solid color-mix(in srgb,var(--mc,#35c2a8) 55%,transparent)}
+#modeSelectModal .msName{font-size:16px;font-weight:800;color:#fff}
+#modeSelectModal .msDesc{font-size:12px;line-height:1.62;color:#bdd7dc}
+#modeSelectModal .msRule{width:100%;margin-top:auto;padding-top:8px;border-top:1px solid #ffffff16;font-size:11px;color:#92bcc4;line-height:1.5}
+#modeSelectModal .msGo{width:100%;margin-top:4px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:750;background:var(--mc,#1f8d7a);color:#fff}
+#modeSelectModal.rotatedModal{width:100dvh;height:100dvw;inset:auto;left:100vw;top:0;transform:rotate(90deg);transform-origin:top left;padding:10px}
+#modeSelectModal.rotatedModal .msDialog{max-height:calc(100dvw - 20px);padding:10px 14px}
+#modeSelectModal.rotatedModal .msHead{margin-bottom:8px}
+#modeSelectModal.rotatedModal .msHead h2{font-size:15.5px}
+#modeSelectModal.rotatedModal .msHead p{font-size:11px;margin-top:2px}
+#modeSelectModal.rotatedModal .msCard{padding:9px 10px;gap:4px}
+#modeSelectModal.rotatedModal .msName{font-size:14px}
+#modeSelectModal.rotatedModal .msDesc,#modeSelectModal.rotatedModal .msRule{font-size:10.5px;line-height:1.4}
+#modeSelectModal.rotatedModal .msGo{height:28px;font-size:11.5px}
+body.walkFallback #gameModeHud{left:calc(100vw - 88px);top:12px;right:auto;width:228px;transform:rotate(90deg);transform-origin:top left;padding:5px 9px}
+body.walkFallback #gameModeHud .gmScore b{font-size:16px}
+body.walkFallback #gameModeHud .gmBody{font-size:10px}
+@media(max-width:700px){
+ #modeSelectModal:not(.rotatedModal) .msGrid{grid-template-columns:1fr;gap:9px}
+ #modeSelectModal:not(.rotatedModal) .msCard{padding:12px}
+}
+@media(max-height:520px){
+ #modeSelectModal .msDialog{padding:12px 14px}
+ #modeSelectModal .msHead{margin-bottom:8px}
+ #modeSelectModal .msHead h2{font-size:15.5px}
+ #modeSelectModal .msHead p{font-size:11px;margin-top:2px}
+ #modeSelectModal .msCard{padding:10px;gap:5px}
+ #modeSelectModal .msName{font-size:14px}
+ #modeSelectModal .msDesc,#modeSelectModal .msRule{font-size:11px;line-height:1.42}
+ #modeSelectModal .msGo{height:28px;font-size:11.5px}
+}
 /* Mobile / Touch Ergonomic Thumb-Zone Demolition Controls */
 #walkTouchPhys{display:none;position:absolute;right:calc(var(--wedge) + 64px);bottom:var(--wbot);z-index:7;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
 #walkTouchPhys button{pointer-events:auto;border:1px solid #ffffff38;backdrop-filter:blur(10px);font-weight:700;color:#fff;box-shadow:0 4px 16px #08182266;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -444,7 +495,7 @@ body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:24
 #walkTouchPhys .tSubBtn{height:32px;padding:0 10px;border-radius:10px;font-size:11.5px;background:#153140d9}
 #walkTouchPhys .tSubBtn.on{background:#1f8a7d}
 #walkTouchPhys .tSubBtn.accent{background:#e84c22;animation:pulseDet .9s infinite alternate}
-#walkTouchFire{width:64px;height:64px;border-radius:50%;font-size:14px;background:radial-gradient(circle at 35% 30%,#c866ff,#5c13a8);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:transform .12s ease,box-shadow .16s ease}
+#walkTouchFire{width:64px;height:64px;border-radius:50%;font-size:14px;background:radial-gradient(circle at 35% 30%,#38c4ff,#0b4ea8);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:transform .12s ease,box-shadow .16s ease}
 #walkTouchFire small{font-size:9.5px;font-weight:600;opacity:.92}
 #walkTouchFire:active,#walkTouchFire.charging{transform:scale(.93);box-shadow:0 0 0 3px #ffffff88,0 0 22px #ffffff75}
 .label.ruined{opacity:.58;background:#596468eb;color:#ebeff0;text-decoration:line-through;box-shadow:0 2px 6px #18232830}
@@ -465,7 +516,10 @@ body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:24
  #walkTargetHp{top:calc(var(--wtop) + 78px);width:min(230px,56%)}
  #perfHud{left:50%;transform:translateX(-50%);top:calc(var(--head) + 56px);bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
  body.walking #perfHud{left:50%;transform:translateX(-50%);top:88px;bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
- #gameModeHud,body.walking #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--wtop) + 84px);width:min(260px,calc(100% - 24px))}
+ #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--head) + 56px);width:min(280px,calc(100% - 24px));padding:6px 10px}
+ body.walking #gameModeHud{left:12px;right:auto;transform:none;top:88px;width:min(238px,calc(100vw - 140px));padding:6px 9px}
+ body.walking #gameModeHud .gmScore b{font-size:17px}
+ body.walking #gameModeHud .gmBody{font-size:10px}
  body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 46px)}
 }
 @media(max-width:640px){
@@ -474,6 +528,7 @@ body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:24
  body.walkPhysOn #walk:not(.landscapeFallback) #walkHeading{top:calc(var(--wtop) + 84px)}
  body.walkPhysOn #walk:not(.landscapeFallback) #walkRadar{top:calc(var(--wtop) + 84px)}
  body.walkPhysOn #walk:not(.landscapeFallback) #walkTargetHp{top:calc(var(--wtop) + 120px);width:min(220px,calc(100% - 28px))}
+ body.walking:not(.walkFallback) #gameModeHud{left:12px;top:132px;width:min(224px,calc(100vw - 148px))}
  #walk:not(.landscapeFallback) #walkPhysBar{left:10px;right:10px;transform:none;max-width:none;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-between;padding:4px}
  #walk:not(.landscapeFallback) #walkPhysBar button.skillSlot{flex:1;padding:0 4px 0 7px;height:38px}
  #walk:not(.landscapeFallback) #walkPhysBar .sName{font-size:11px}
@@ -486,7 +541,7 @@ body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:24
 @media(max-width:800px){
  #mapPhysBar{bottom:max(36px,calc(28px + env(safe-area-inset-bottom)));max-width:calc(100vw - 20px);padding:5px 7px;-webkit-overflow-scrolling:touch}
  #mapPhysBar button{height:32px;padding:0 9px;font-size:11.5px;touch-action:manipulation}
- #side.opened ~ #mapPhysBar,#side.details ~ #mapPhysBar{display:none}
+ #side.opened ~ #mapPhysBar,#side.details ~ #mapPhysBar,#side.opened ~ #gameModeHud,#side.details ~ #gameModeHud{display:none}
 }
 @media(max-width:520px){
  #mapPhysStats{display:none}
@@ -540,12 +595,13 @@ body.walkFallback #perfHud{display:none}
  <div class="probeActions"><span id="topoStatus" aria-live="polite">点空地选漫游起点</span><button id="hereStart" hidden>从这里漫游</button></div>
 </section>
 <section class="card" id="mapPhysBar" hidden aria-label="术式拆迁工具栏">
- <button type="button" class="on" data-phys-tool="cannon" title="五条悟·虚式「茈」：贯穿空间抹除波（1）">虚式·茈</button>
- <button type="button" data-phys-tool="c4" title="术式反转·「赫」：高速赤红斥力光弹（2）">反转·赫</button>
- <button type="button" data-phys-tool="laser" title="宿傩·切断世界之斩：纯白刀光空间斩波（3）">世界斩</button>
- <button type="button" data-phys-tool="singularity" title="术式顺转·「苍」：深蓝负无穷引力涡流爆裂（4）">顺转·苍</button>
- <button type="button" data-phys-tool="meteor" title="灶·「开」：宿傩炽炎之箭引爆涩谷火柱（5）">灶·开</button>
- <button type="button" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：百米血色结界连斩万物（6）">伏魔御厨子</button>
+ <button type="button" class="on" data-phys-tool="singularity" title="五条悟 · 术式顺转「苍」：极强引力涡流吸引万物（1）">顺转·苍</button>
+ <button type="button" data-phys-tool="c4" title="五条悟 · 术式反转「赫」：高速赤红极强斥力波（2）">反转·赫</button>
+ <button type="button" data-phys-tool="cannon" title="五条悟 · 虚式「茈」：贯穿空间抹除波（3）">虚式·茈</button>
+ <i class="pSep"></i>
+ <button type="button" data-phys-tool="laser" title="宿傩 · 切断世界之斩：纯白刀光空间斩波（4）">世界斩</button>
+ <button type="button" data-phys-tool="meteor" title="宿傩 · 灶「开」：炽炎之箭引爆涉谷百米业火柱（5）">灶·开</button>
+ <button type="button" data-phys-tool="domino" title="宿傩 · 领域展开「伏魔御厨子」：百米血色结界连斩万物（6）">伏魔御厨子</button>
  <i class="pSep"></i>
  <button type="button" class="accent" data-detonate-btn hidden title="解放全部赤红「赫」咒核（V）">解放·赫 (0)</button>
  <button type="button" data-laser-rot hidden title="旋转世界斩倾角（Z）">斩角 32°</button>
@@ -568,7 +624,42 @@ body.walkFallback #perfHud{display:none}
 <div id="animeAirCrack" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><defs><radialGradient id="crackGlow" cx="50%" cy="48%" r="42%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="28%" stop-color="#8be6ff" stop-opacity=".22"/><stop offset="100%" stop-color="#8be6ff" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="288" r="240" fill="url(#crackGlow)" stroke="none"/><g fill="#ffffff" stroke="none" opacity=".20"><polygon points="500,288 452,248 492,226"/><polygon points="500,288 548,252 572,296"/><polygon points="500,288 468,334 426,312"/><polygon points="500,288 538,342 505,368"/><polygon points="452,248 394,228 424,186"/><polygon points="548,252 618,224 596,178"/></g><g fill="#e8f9ff" stroke="none"><polygon points="500,288 496,284 432,238 358,214 252,138 148,84 260,152 362,223 438,247 500,292"/><polygon points="500,288 504,284 568,242 652,216 764,142 872,76 756,154 648,225 562,251 500,292"/><polygon points="500,288 496,292 442,346 368,396 248,488 158,548 256,496 376,404 450,352 500,292"/><polygon points="500,288 504,292 562,352 648,402 778,494 878,554 770,502 640,410 554,358 500,292"/><polygon points="500,288 497,288 492,196 476,104 468,28 483,106 501,196 503,288"/><polygon points="500,288 497,288 506,384 522,476 544,572 514,478 499,384 503,288"/><polygon points="500,288 500,285 386,296 274,292 126,306 274,300 386,303 500,291"/><polygon points="500,288 500,285 622,298 738,286 894,302 738,294 622,305 500,291"/></g><g stroke="#ffffff" stroke-linecap="round" fill="none"><path d="M432,238 L412,172 L386,98 M432,238 L472,212 L528,218 L568,242 L582,312 L554,358 L488,366 L442,346 L422,296 Z" stroke-width="1.6" opacity=".90"/><path d="M568,242 L612,174 L656,82 M442,346 L434,438 L398,534 M562,352 L592,442 L646,542 M358,214 L326,274 L368,396 M652,216 L688,284 L648,402" stroke-width="1.15" opacity=".78"/><path d="M472,212 L456,144 M528,218 L556,154 M422,296 L354,322 M582,312 L658,332 M368,396 L312,412 M648,402 L718,424 M488,366 L464,424" stroke-width=".75" opacity=".62"/></g></svg></div>
 <div id="skillCutIn" aria-hidden="true"><div class="cutTitle" id="cutTitle"></div><div class="cutSub" id="cutSub"></div></div>
 <div id="perfHud" hidden aria-live="off">Rapier3D WASM 初始化中…</div>
-<aside id="gameModeHud" hidden aria-live="polite"><div class="gmTop"><strong id="gmTitle"></strong><span id="gmBadge" class="gmBadge"></span></div><div class="gmBody" id="gmBody"></div></aside>
+<aside id="gameModeHud" hidden aria-live="polite">
+ <div class="gmTop"><strong id="gmTitle">自由沙盒</strong><span id="gmBadge" class="gmBadge">畅玩计分</span></div>
+ <div class="gmScoreRow"><span class="gmScore"><b id="gmScoreVal">0</b><small>分</small></span><span id="gmDelta" class="gmDelta" hidden></span><button type="button" id="gmReplayBtn" class="gmActBtn" hidden>再来一局</button><button type="button" id="gmSwitchBtn" class="gmActBtn" title="切换拆迁玩法模式">换模式</button></div>
+ <div class="gmBody" id="gmBody"></div>
+</aside>
+<div id="modeSelectModal" hidden role="dialog" aria-modal="true" aria-labelledby="msModalTitle">
+ <div class="msDialog">
+  <div class="msHead">
+   <div><h2 id="msModalTitle">选择术式拆迁模式</h2><p>三种玩法均配备实时破坏计分与最高分纪录；左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子）。</p></div>
+   <button type="button" class="msClose" id="msCloseBtn" aria-label="取消">×</button>
+  </div>
+  <div class="msGrid">
+   <button type="button" class="msCard" style="--mc:#1ea68d" data-pick-mode="sandbox">
+    <span class="msTag">无限畅玩 · 实时计分</span>
+    <span class="msName">自由沙盒</span>
+    <span class="msDesc">无时间与目标限制，六大术式自由连招、双击空格翱翔全校，毁楼与草木破坏实时累计连击得分，随时按 X 一键重建。</span>
+    <span class="msRule" id="msSandboxRule">最高纪录：0 分</span>
+    <span class="msGo">进入自由沙盒</span>
+   </button>
+   <button type="button" class="msCard" style="--mc:#3b8cff" data-pick-mode="precision">
+    <span class="msTag">定点拆楼 · S/A/B 评级</span>
+    <span class="msName">精准定向</span>
+    <span class="msDesc">将指定目标楼宇拆毁至 ≥68%，同时严禁误伤周边保护建筑。按出手次数与零误伤评定特级咒术师 (S) 并赢取精准高分！</span>
+    <span class="msRule" id="msPrecRule">当前校区目标加载中…</span>
+    <span class="msGo">开始精准定向</span>
+   </button>
+   <button type="button" class="msCard" style="--mc:#f25c24" data-pick-mode="rampage">
+    <span class="msTag">限时 60 秒 · 连锁 ×8 倍率</span>
+    <span class="msName">涉谷狂潮</span>
+    <span class="msDesc">60 秒倒计时火力全开！连续破坏建筑、引发整楼倾覆与多楼连锁崩塌，叠满 ×8 得分倍率冲击你的最高分纪录！</span>
+    <span class="msRule" id="msRampageRule">最高纪录：0 分</span>
+    <span class="msGo">开启 60 秒狂潮</span>
+   </button>
+  </div>
+ </div>
+</div>
 <footer><button id="source" data-icon="layers">资料来源</button><div class="hints"><span class="hint" data-icon="move">拖动平移</span><span class="sep"></span><span class="hint" data-icon="rotate">右键旋转</span><span class="sep"></span><span class="hint" data-icon="mouse">滚轮缩放</span></div><button id="notice"></button></footer>
 <section id="walk" hidden aria-label="校园第一人称漫游">
  <canvas id="walkView" tabindex="0" aria-label="电脑端点击画面锁定鼠标，按 Escape 释放，移动鼠标转头。手机横屏时用左侧摇杆移动，滑动右侧画面转头。按空格或点击跳跃，点击建筑阅读历史。"></canvas>
@@ -595,26 +686,24 @@ body.walkFallback #perfHud{display:none}
   <span id="walkPhysStats">毁楼 0/0 · 单元 0</span>
  </div>
  <div id="walkPhysBar" hidden aria-label="第一人称术式快捷栏">
-  <button type="button" class="skillSlot on" style="--sc:#b652ff" data-phys-tool="cannon" title="虚式·「茈」：长按左键/Q 汇聚苍与赫，松开释放贯穿抹除波"><span class="sHead"><span class="sName">虚式·茈</span><kbd>1</kbd></span><span class="sSub">长按蓄力</span></button>
-  <button type="button" class="skillSlot" style="--sc:#ff3347" data-phys-tool="c4" title="术式反转·「赫」：左键发射强力斥力弹轰飞万物 · 右键/V 布设斥力核"><span class="sHead"><span class="sName">反转·赫</span><kbd>2</kbd></span><span class="sSub">斥力轰飞</span></button>
-  <button type="button" class="skillSlot" style="--sc:#eef6ff" data-phys-tool="laser" title="切断世界之斩：左键斩出空间刃波 · Z / 右键切换斩角"><span class="sHead"><span class="sName">世界斩</span><kbd>3</kbd></span><span class="sSub">空间斩裂</span></button>
-  <button type="button" class="skillSlot" style="--sc:#28b4ff" data-phys-tool="singularity" title="术式顺转·「苍」：按住左键/Q 持续吸引并随准星横扫万物"><span class="sHead"><span class="sName">顺转·苍</span><kbd>4</kbd></span><span class="sSub">按住吸引</span></button>
-  <button type="button" class="skillSlot" style="--sc:#ff7a1f" data-phys-tool="meteor" title="灶·「开」：长按左键/Q 拉开火焰之弓蓄力，松开射出炽炎之箭引爆百米涉谷业火柱"><span class="sHead"><span class="sName">灶·开</span><kbd>5</kbd></span><span class="sSub">拉弓焚天</span></button>
-  <button type="button" class="skillSlot" style="--sc:#e81c30" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：召唤伏魔神龛，以「解」「捌」风暴连斩万物"><span class="sHead"><span class="sName">伏魔御厨子</span><kbd>6</kbd></span><span class="sSub">领域连斩</span></button>
+  <button type="button" class="skillSlot on" style="--sc:#28b4ff" data-phys-tool="singularity" title="五条悟 · 术式顺转「苍」：按住左键持续吸引并随准星横扫万物"><span class="sHead"><span class="sName">顺转·苍</span><kbd>1</kbd></span><span class="sSub">按住吸引</span></button>
+  <button type="button" class="skillSlot" style="--sc:#ff3347" data-phys-tool="c4" title="五条悟 · 术式反转「赫」：左键发射强力斥力弹轰飞万物 · 右键布设并解放斥力核"><span class="sHead"><span class="sName">反转·赫</span><kbd>2</kbd></span><span class="sSub">斥力轰飞</span></button>
+  <button type="button" class="skillSlot" style="--sc:#b652ff" data-phys-tool="cannon" title="五条悟 · 虚式「茈」：长按左键汇聚苍与赫，松开释放贯穿抹除波"><span class="sHead"><span class="sName">虚式·茈</span><kbd>3</kbd></span><span class="sSub">长按蓄力</span></button>
+  <i class="factionSep" aria-hidden="true" title="左：五条悟 ｜ 右：两面宿傩"></i>
+  <button type="button" class="skillSlot" style="--sc:#eef6ff" data-phys-tool="laser" title="宿傩 · 切断世界之斩：左键斩出纯白空间刃波 · 右键切换斩角"><span class="sHead"><span class="sName">世界斩</span><kbd>4</kbd></span><span class="sSub">空间斩裂</span></button>
+  <button type="button" class="skillSlot" style="--sc:#ff7a1f" data-phys-tool="meteor" title="宿傩 · 灶「开」：长按左键拉开火焰之弓蓄力，松开引爆百米涉谷业火柱"><span class="sHead"><span class="sName">灶·开</span><kbd>5</kbd></span><span class="sSub">拉弓焚天</span></button>
+  <button type="button" class="skillSlot" style="--sc:#e81c30" data-phys-tool="domino" title="宿傩 · 领域展开「伏魔御厨子」：背后升起伏魔神龛，12 秒连斩万物"><span class="sHead"><span class="sName">伏魔御厨子</span><kbd>6</kbd></span><span class="sSub">领域连斩</span></button>
   <div class="wheelHint" title="滚动鼠标滚轮可快速循环切换 6 大术式"><b>滚轮</b><span>切术式</span></div>
  </div>
- <aside id="walkKeybinds" hidden aria-label="术式拆迁按键表">
-  <div class="kbHead"><span class="kbTitle">术式按键表</span><button type="button" class="kbToggle" id="kbToggle" title="收起或展开按键表（K）">收起 K</button></div>
+ <aside id="walkKeybinds" hidden aria-label="术式操作按键表">
+  <div class="kbHead"><span class="kbTitle">操作按键</span><button type="button" class="kbToggle" id="kbToggle" title="收起或展开按键表">收起</button></div>
   <div class="kbBody">
-   <div class="kbRow"><span class="kbKeys"><kbd>滚轮</kbd><kbd>1-6</kbd></span><span class="kbDesc">循环切换术式</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>左键</kbd><kbd>Q</kbd></span><span class="kbDesc">施放 / 长按蓄力</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>右键</kbd><kbd>V</kbd></span><span class="kbDesc">赫布核·解放 / 斩角</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>双击空格</kbd></span><span class="kbDesc">飞行 / 空中坠落</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>空格</kbd><kbd>Shift</kbd></span><span class="kbDesc">飞行上升 · 下降</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>Z</kbd></span><span class="kbDesc">切换世界斩倾角</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>X</kbd></span><span class="kbDesc">一键重建全校建筑</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>B</kbd><kbd>K</kbd></span><span class="kbDesc">术式模式 · 按键表</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>WASD</kbd><kbd>F3</kbd></span><span class="kbDesc">移动 · 性能面板</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>WASD</kbd></span><span class="kbDesc">移动行走</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>左键</kbd></span><span class="kbDesc">施放 / 长按蓄力</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>右键</kbd></span><span class="kbDesc">布核解放 / 切斩角</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>滚轮</kbd></span><span class="kbDesc">切换六大术式</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>空格</kbd></span><span class="kbDesc">跳跃 / 双击飞行</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>X</kbd></span><span class="kbDesc">一键重建建筑</span></div>
   </div>
  </aside>
  <div id="walkTargetHp" hidden aria-live="polite"><div class="hpRow"><strong id="walkTargetName"></strong><span id="walkTargetPct"></span></div><div class="hpTrack"><i id="walkTargetFill"></i></div></div>
@@ -631,7 +720,7 @@ body.walkFallback #perfHud{display:none}
    <button type="button" class="tSubBtn" data-time-btn hidden>无量空处</button>
    <button type="button" class="tSubBtn" data-quake-btn>空裂</button>
   </div>
-  <button type="button" id="walkTouchFire" aria-label="释放术式或按住蓄力并滑动瞄准">茈<small>按住蓄力</small></button>
+  <button type="button" id="walkTouchFire" aria-label="释放术式或按住蓄力并滑动瞄准">苍<small>按住横扫</small></button>
  </div>
  <div id="walkMessage" role="status" hidden></div>
  <div id="walkBottom">
@@ -6899,18 +6988,22 @@ wrap.onpointercancel=e=>{pointers.delete(e.pointerId);moving=true;paint()}
 wrap.onpointerleave=()=>{if(hover){hover=null;paint()}}
 function help(){
  $('dlg').querySelector('h2').textContent='地图说明';$('dlg').classList.remove('storyDlg');
- $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>v3.2 原著咒术拆迁（Rapier3D WASM + Additive 霓虹光晕 + 纯人声原声台词）：</strong>按 <strong>P</strong> 或点击「拆迁」开启；按 <strong>1–6</strong> 切换 6 大原著术式（1 虚式·「茈」、2 术式反转·「赫」、3 切断世界之斩纯白刀光波、4 术式顺转·「苍」按住吸引松开爆裂、5 灶·「开」宿傩炎矢、6 领域展开·「伏魔御厨子」），按 <strong>Z</strong> 旋转世界斩倾角，按 <strong>T</strong> 展开「无量空处」慢放，按 <strong>F3</strong> 开关性能监控，按 <strong>X</strong> 一键无损重建。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
+ $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>v3.7 原著咒术拆迁（全模式实时计分 + 三模式弹窗）：</strong>点击「拆迁」或按 <strong>P</strong> 可在<strong>自由沙盒 / 精准定向 / 60 秒狂潮</strong>三种玩法中任选其一；左三为五条悟术式（<strong>1 顺转·苍、2 反转·赫、3 虚式·茈</strong>），右三为两面宿傩术式（<strong>4 世界斩、5 灶·开、6 伏魔御厨子</strong>），按 <strong>X</strong> 一键无损重建。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 $('about').onclick=$('source').onclick=$('notice').onclick=help
 $('closeDialog').onclick=()=>$('dlg').close()
 $('screen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('screen').title='请按 F11 切换全屏'}}
 document.addEventListener('keydown',e=>{
+ if($('modeSelectModal')&&!$('modeSelectModal').hidden){
+  if(e.key==='Escape'){e.preventDefault();closeModePicker()}
+  return
+ }
  if(walk.active||$('dlg').open||e.target===q)return
- if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&physics){e.preventDefault();const on=physics.toggleMapMode();if(on)$('perfHud').hidden=false;return}
+ if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&physics){e.preventDefault();if(physics.mapModeActive){physics.toggleMapMode(false)}else{openModePicker('map')}return}
  if(e.code==='F3'&&!e.repeat){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;if(physics)physics.updateHud();return}
  if(physics&&physics.mapModeActive&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
-  const mapTools={'1':'cannon','2':'c4','3':'laser','4':'singularity','5':'meteor','6':'domino'}
+  const mapTools={'1':'singularity','2':'c4','3':'cannon','4':'laser','5':'meteor','6':'domino'}
   if(mapTools[e.key]){physics.setTool(mapTools[e.key]);return}
   if(e.code==='KeyV'&&gameplay){gameplay.detonateAllC4();return}
   if(e.code==='KeyZ'&&gameplay){gameplay.cycleLaserAngle(1);return}
@@ -6920,7 +7013,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.code==='KeyH'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();toggleSurface();return}
  if(e.key==='/'){e.preventDefault();fold(false);q.focus();return}
- if(e.key==='Escape'){stop();if(selected)leaveDetails();else{clearSearch();side.classList.remove('opened')}return}
+ if(e.key==='Escape'){if($('modeSelectModal')&&!$('modeSelectModal').hidden){e.preventDefault();closeModePicker();return}stop();if(selected)leaveDetails();else{clearSearch();side.classList.remove('opened')}return}
  if(e.key==='Home'){home();return}
  if(e.key==='+'||e.key==='=')zoom(1.24)
  if(e.key==='-')zoom(.8)
@@ -6931,6 +7024,7 @@ window.onresize=()=>{stop();let k=scale/base,was=small;measure()
  if(!selected&&k<1.16)resetCamera();else{fit();scale=base*k;draw()}}
 worldCanvas.onwebglcontextlost=e=>e.preventDefault()
 worldCanvas.onwebglcontextrestored=()=>{setupGL();upload();draw()}
+let openModePicker=()=>{},closeModePicker=()=>{}
 const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},destroyPropsInArea:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{}}
 const audioV2=window.CampusAudioV2?window.CampusAudioV2.create():null
 const physics=(window.CampusPhysicsV2&&window.VoronoiShapes)?window.CampusPhysicsV2.create({
@@ -7046,17 +7140,63 @@ if(physics){
   for(const b of document.querySelectorAll('[data-perf-btn]'))b.classList.toggle('on',!el.hidden)
   physics.updateHud()
  }
- $('mapPhysBtn').onclick=()=>{const on=physics.toggleMapMode();const isTouch=matchMedia('(pointer: coarse)').matches||innerWidth<=900;if(on&&$('perfHud').hidden&&!isTouch)togglePerf()}
+ const modeModal=$('modeSelectModal')
+ let modePickerTarget='walk'
+ closeModePicker=()=>{
+  if(modeModal)modeModal.hidden=true
+ }
+ openModePicker=(target='walk')=>{
+  modePickerTarget=target
+  if(document.pointerLockElement){try{document.exitPointerLock()}catch{}}
+  if(gameplay){
+   const s=gameplay.scoreState
+   const pm=gameplay.getPrecisionMissionInfo()
+   const sb=$('msSandboxRule'),pr=$('msPrecRule'),rm=$('msRampageRule')
+   if(sb)sb.textContent=`最高纪录：${s.bestSandbox.toLocaleString()} 分`
+   if(pr)pr.textContent=`本校区：拆「${pm.targetName}」≥${pm.targetPct}%，保护「${pm.protectNames.join('、')}」（最高 ${s.bestPrecision.toLocaleString()} 分）`
+   if(rm)rm.textContent=`最高纪录：${s.bestRampage.toLocaleString()} 分`
+  }
+  if(modeModal){
+   const rot=$('walk')?.classList.contains('landscapeFallback')&&target==='walk'
+   modeModal.classList.toggle('rotatedModal',!!rot)
+   modeModal.hidden=false
+  }
+ }
+ function enterDemolitionWithMode(mode){
+  closeModePicker()
+  if(modePickerTarget==='map'){
+   if(!physics.mapModeActive)physics.toggleMapMode(true)
+   if(gameplay)gameplay.setGameMode(mode)
+  }else{
+   if(!physics.modeActive)physics.toggleWalkMode(true)
+   if(gameplay)gameplay.setGameMode(mode)
+   if(destruction)destruction.updateTargetHud(null)
+   walkBridge.request()
+  }
+ }
+ if($('msCloseBtn'))$('msCloseBtn').onclick=closeModePicker
+ if(modeModal)modeModal.onclick=e=>{if(e.target===modeModal)closeModePicker()}
+ for(const card of document.querySelectorAll('[data-pick-mode]')){
+  card.onclick=()=>enterDemolitionWithMode(card.dataset.pickMode)
+ }
+ if($('gmSwitchBtn'))$('gmSwitchBtn').onclick=()=>openModePicker(walkBridge.active()?'walk':'map')
+ if($('gmReplayBtn'))$('gmReplayBtn').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
+ $('mapPhysBtn').onclick=()=>{
+  if(physics.mapModeActive){physics.toggleMapMode(false);return}
+  openModePicker('map')
+ }
  $('mapPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
  $('mapPhysMute').onclick=()=>{if(audioV2){audioV2.toggleMute();syncMuteLabels()}}
  $('walkPhysBtn').onclick=()=>{
-  const on=physics.toggleWalkMode()
   $('walkPhysBtn').blur()
-  const isTouch=matchMedia('(pointer: coarse)').matches||innerWidth<=900
-  if(on&&$('perfHud').hidden&&!isTouch)togglePerf()
-  walkBridge.toast(on?(isTouch?'术式拆迁已展开 · 点底部切术式 · 按住右下按钮蓄力并滑动瞄准':'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表'):'已切换回漫游浏览模式',3000)
-  if(destruction)destruction.updateTargetHud(null)
-  walkBridge.request()
+  if(physics.modeActive){
+   physics.toggleWalkMode(false)
+   walkBridge.toast('已切换回漫游浏览模式',2000)
+   if(destruction)destruction.updateTargetHud(null)
+   walkBridge.request()
+   return
+  }
+  openModePicker('walk')
  }
  $('walkPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
  $('walkPhysMute').onclick=()=>{if(audioV2){const m=audioV2.toggleMute();syncMuteLabels();walkBridge.toast(m?'已静音物理音效':'已开启多材质物理音效',1200)}}
@@ -7878,7 +8018,7 @@ function update(dt){
  let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-joyY
  let s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joyX
  let t=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0)
- let pitch=(keys.has('KeyR')?1:0)-(keys.has('KeyF')?1:0)
+ let pitch=0
  const flyUp=flying&&(keys.has('Space'))?1:0
  const flyDown=flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||keys.has('ControlLeft')||keys.has('ControlRight'))?1:0
  if(tour&&(f||s||t||flying))stopTour()
@@ -8359,7 +8499,7 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
  }
  if(fMax>fMin&&engine&&engine.syncFoliage)engine.syncFoliage(fMin,fMax)
  if(sMax>sMin&&engine&&engine.syncStreet)engine.syncStreet(sMin,sMax)
- if(count>0)request()
+ if(count>0){if(gameplay&&gameplay.onPropsDestroyed)gameplay.onPropsDestroyed(count);request()}
  return count
 }
 
@@ -9115,7 +9255,7 @@ function tourStep(dt){
  t.v=min(t.total,t.v+t.speed*gain*dt*(boost?1.86:1))
  const o=t.last,q=t.pose(t.v)
  // Apply the change in road bearing without overriding a user's head turn.
- if(held?.moved||keys.has('KeyR')||keys.has('KeyF'))t.free=true
+ if(held?.moved)t.free=true
  if(!t.free){
   st.yaw=normalize(st.yaw+Math.atan2(sin(q.yaw-o.yaw),cos(q.yaw-o.yaw)))
   st.pitch=q.pitch
@@ -9267,7 +9407,8 @@ function openWalk(p=null,opening=null,travel=false){
  oldFocus=document.activeElement;st.on=true;loading=true;container.hidden=false;document.body.classList.add('walking');$('walkLoading').hidden=false
  requestLandscape()
  $('walkCampus').textContent=campus.name+(ci===3?' · 旧图':'')
- for(let el of document.querySelectorAll('body > header,body > main,body > aside,body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=true
+ if(physics&&physics.mapModeActive)physics.toggleMapMode(false)
+ for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=true
  const id=++runId
  requestAnimationFrame(()=>{
  if(!st.on||id!==runId)return
@@ -9303,7 +9444,7 @@ function exitWalk(){
  stopTour()
  if(flying)setFlying(false,false)
  st.on=false;loading=false;runId++;cancelAnimationFrame(animation);animation=0;resetInputs()
- if(physics){physics.hidePlayer();if(physics.hasActiveBodies())physics.wakeLoop()}
+ if(physics){if(physics.modeActive)physics.toggleWalkMode(false);physics.hidePlayer();if(physics.hasActiveBodies())physics.wakeLoop()}
  landscapeRun++
  container.classList.remove('landscapeFallback')
  document.body.classList.remove('walkFallback')
@@ -9311,7 +9452,7 @@ function exitWalk(){
  if(document.fullscreenElement===document.documentElement){const result=document.exitFullscreen?.();result?.catch?.(()=>{})}
  if(dial.open)dial.close()
  dial.classList.remove('walkDialog');container.hidden=true;document.body.classList.remove('walking');$('walkMessage').hidden=true;clearTimeout(noticeTimer)
- for(let el of document.querySelectorAll('body > header,body > main,body > aside,body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=false
+ for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=false
  if(oldFocus?.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true})
  else wrap.focus({preventScroll:true})
  paint()
@@ -9423,13 +9564,13 @@ function mapDialog(focus=false){
 function instructions(){
  const box=openPanel('第一人称漫游')
  const items=storyElement(box,'div','wOps')
- for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身，R 抬头，F 低头。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','点击建筑或朝向建筑按 E。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
+ for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','点击建筑或朝向建筑按 E。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
  storyElement(items,'b','',a);storyElement(items,'span','',b)
  if(a==='快走'){
   storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落，空中再次双击即可自由坠落。')
   storyElement(items,'b','','沿路走');storyElement(items,'span','','按 G，或在「切换地点」中选择校区并点「沿路走」。红线是路线，绿线是眼前的地形剖面。途中能转头、跳跃或快走。推摇杆、按方向键或点「停止」可接手。')
   storyElement(items,'b','','看地形');storyElement(items,'span','','点击顶部海拔，或按 H，查看前方约 40 米内的地形。小地图绿线是剖面对应的路段，遇到障碍物会截短。坡度按前方最多 5 米估算。起跳时显示离地高度。')
-  storyElement(items,'b','','原著术式拆迁 v3.6');storyElement(items,'span','','按 B 或点右上角「术式拆迁」开启（支持电脑与手机全端触控）：电脑端滚轮 / 1–6 切术式、左键/Q 施放蓄力、右键/V 布核与解放、Z 切斩角、K 开关按键表；手机端点击底部快捷栏切术式，按住右下角圆形术式键可一边蓄力/横扫一边拖动手指直接瞄准，切至「反转·赫」或「世界斩」时自动显示「布核 / 解放 / 斩角」快捷按钮；X 或点「重建」一键无损复原建筑、树木与路灯。')
+  storyElement(items,'b','','原著术式拆迁 v3.7');storyElement(items,'span','','点击「术式拆迁」进入自由沙盒 / 精准定向 / 60 秒狂潮三选一（全模式实时计分）。左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子）。电脑端只需 WASD、左键、右键、滚轮、空格、X 即可畅玩；手机端左下摇杆移动、底部切术式、按住右下圆形术式键蓄力并滑动瞄准、双击「跳跃」用「上升/下降」飞行。')
  }
  }
  storyElement(box,'p','','海拔显示脚下地面的估算高度，跳起时不计腾空高度。小地图等高线间隔约 '+(ci===2?2:1)+' 米。距离按各校区的地理参照估算，湖岸、桥面和平台按校园图调整。地形和建筑仅用于漫游示意。')
@@ -9515,7 +9656,7 @@ const kbPanel=$('walkKeybinds'),kbToggleBtn=$('kbToggle')
 function setKeybindsCollapsed(col){
  if(!kbPanel||!kbToggleBtn)return
  kbPanel.classList.toggle('collapsed',!!col)
- kbToggleBtn.textContent=col?'按键表 K':'收起 K'
+ kbToggleBtn.textContent=col?'按键':'收起'
 }
 if(kbToggleBtn){
  kbToggleBtn.onclick=()=>setKeybindsCollapsed(!kbPanel.classList.contains('collapsed'))
@@ -9639,8 +9780,12 @@ controls.onpointerup=controls.onlostpointercapture=controls.onpointercancel=e=>{
  if(joy!==e.pointerId)return
  joy=null;joyX=joyY=0;thumb.style.transform='none';request()
 }
-const keysMove=new Set(['KeyW','KeyA','KeyD','KeyS','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','ControlLeft','ControlRight','KeyR','KeyF'])
+const keysMove=new Set(['KeyW','KeyA','KeyD','KeyS','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','ControlLeft','ControlRight'])
 document.addEventListener('keydown',e=>{
+ if($('modeSelectModal')&&!$('modeSelectModal').hidden){
+  if(e.key==='Escape'){e.preventDefault();closeModePicker()}
+  return
+ }
  if(!st.on||dial.open||e.metaKey||e.altKey||e.isComposing)return
  if(e.ctrlKey&&e.code!=='ControlLeft'&&e.code!=='ControlRight')return
  if(e.key==='Escape'){
@@ -9661,7 +9806,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return
  if(physics&&gameplay){
-  if(e.code==='KeyB'){e.preventDefault();const on=physics.toggleWalkMode();if(on&&$('perfHud').hidden){$('perfHud').hidden=false;physics.updateHud()}toast(on?'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表':'已切换回漫游浏览模式',3000);if(destruction)destruction.updateTargetHud(null);request();return}
+  if(e.code==='KeyB'){e.preventDefault();if(physics.modeActive){physics.toggleWalkMode(false);toast('已切换回漫游浏览模式',2000);if(destruction)destruction.updateTargetHud(null);request()}else{openModePicker('walk')}return}
   if(e.code==='KeyK'){e.preventDefault();if(kbPanel&&!kbPanel.hidden)setKeybindsCollapsed(!kbPanel.classList.contains('collapsed'));return}
   if(e.code==='F3'){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;physics.updateHud();return}
   if(e.code==='KeyQ'){e.preventDefault();if(!physics.modeActive)physics.toggleWalkMode(true);const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir);else gameplay.fireWalkPrimary(origin,dir);request();return}
@@ -9670,8 +9815,8 @@ document.addEventListener('keydown',e=>{
   // [Reserved: Unlimited Void temporarily hidden — gameplay.toggleBulletTime() preserved]
   // if(e.code==='KeyT'){e.preventDefault();gameplay.toggleBulletTime();request();return}
   if(e.code==='KeyC'){e.preventDefault();const dir=faceRay(st.w*.5,st.h*.5),fl=hypot(dir[0],dir[1])||1;gameplay.spawnCratePyramid(st.x+(dir[0]/fl)*7,st.y+(dir[1]/fl)*7);request();return}
-  if(e.code==='KeyX'){e.preventDefault();if(destruction)destruction.rebuildAll();gameplay.onRebuild();return}
-  const walkTools={'1':'cannon','2':'c4','3':'laser','4':'singularity','5':'meteor','6':'domino'}
+  if(e.code==='KeyX'){if(!physics.modeActive)return;e.preventDefault();if(destruction)destruction.rebuildAll();gameplay.onRebuild();return}
+  const walkTools={'1':'singularity','2':'c4','3':'cannon','4':'laser','5':'meteor','6':'domino'}
   if(walkTools[e.key]){
    const t=walkTools[e.key]
    physics.setTool(t);if(!physics.modeActive)physics.toggleWalkMode(true)
