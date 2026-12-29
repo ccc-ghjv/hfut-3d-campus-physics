@@ -105,6 +105,7 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #walkHints,#touchHint,#walkMessage{border-radius:14px;background:#122d31b5;backdrop-filter:blur(10px);color:white;font-size:13px;align-items:center}
 #walkHints{padding:12px 17px;gap:14px}#walkHints b{height:12px;border-left:1px solid #fff4}#walkHints span{gap:5px}#walkHints svg{width:16px;height:16px}
 #walkHints kbd{font:600 12px Arial;border:1px solid #fff5;padding:3px 5px;border-radius:5px;background:#fff2;color:white}
+#walkHints .physHint kbd{background:#c83c31e0;border-color:#ff9e9299;color:#fff;font-weight:750}
 #walkMessage{padding:10px 17px;max-width:90%;top:calc(var(--wtop) + 68px);white-space:normal;font-size:14px;text-align:center}
 #touchHint{display:none;font-size:12px;padding:6px 10px}
 #walkControls{position:absolute;bottom:var(--wbot);right:var(--wedge);gap:9px;flex-direction:column}
@@ -142,7 +143,7 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 @media(max-width:800px){header #enterWalk{font-size:12px;height:32px;gap:3px;border-radius:9px;padding:0 9px}header .meta{padding-top:0;gap:10px}header #about{width:25px;height:32px}#side.details .walkNear{font-size:12px;min-height:30px;margin-bottom:6px}}
 @media(max-width:970px),(pointer:coarse){
  #walk{--wedge:14px}#walkPad{display:block}#walkHints{display:none}#touchHint{display:block}#walkRadar{top:calc(var(--wtop) + 58px);bottom:auto;left:auto;right:var(--wedge);width:144px;border-radius:12px;padding:4px}.miniName{padding:6px 3px 2px;font-size:11px;gap:3px}
- #walkBottom{bottom:calc(var(--wbot) + 10px);gap:10px}#walkRead kbd{display:none}#walkRead{height:40px;font-size:13px;padding:0 13px;gap:7px}#walkRead svg{width:17px}#walkHeading{display:none}#walkCampus{font-size:14px}.wLeft,.wRight button{height:42px;padding:0 12px;border-radius:12px;font-size:13px}.wLeft{gap:11px}.wRight{gap:7px}.wRight #walkHelp{width:42px;padding:0}#walkHeader svg{width:17px}
+ #walkBottom{bottom:calc(var(--wbot) + 10px);gap:10px}#walkRead kbd,#walkPhysBtn kbd{display:none}#walkRead{height:40px;font-size:13px;padding:0 13px;gap:7px}#walkRead svg{width:17px}#walkHeading{display:none}#walkCampus{font-size:14px}.wLeft,.wRight button{height:42px;padding:0 12px;border-radius:12px;font-size:13px}.wLeft{gap:11px}.wRight{gap:7px}.wRight #walkHelp{width:42px;padding:0}#walkHeader svg{width:17px}
 }
 @media(max-width:640px){
  #walk{--wedge:12px}.wLeft,.wRight button{gap:6px;padding:0 9px;height:39px;font-size:12px}.wRight #walkHelp{width:39px}.wLeft i{height:12px}#walkCampus{font-size:12px}
@@ -346,8 +347,10 @@ body.walkPhysOn #walk.landscapeFallback #touchHint,body.walkPhysOn #touchHint{di
 #mapPhysBar button.modeBtn.on{background:#1b5e59;color:#fff}
 #mapPhysBar .pSep{width:1px;height:20px;background:#0000001a;flex-shrink:0;margin:0 1px}
 #mapPhysStats{font-size:11.5px;color:#4f6967;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
-#walkPhysBtn{color:#214042}
+#walkPhysBtn{color:#214042;gap:6px}
+#walkPhysBtn kbd{font:700 11px/1 Arial;padding:3px 6px;border-radius:5px;background:#21404218;border:1px solid #21404238;color:#214042}
 #walkPhysBtn.on{background:#a53230;color:#fff;border-color:#c95853}
+#walkPhysBtn.on kbd{background:#ffffff2a;border-color:#ffffff58;color:#fff}
 /* Slim Top Utility Strip (Modes, Quality, Stats, Rebuild — keeps sky & buildings 100% open) */
 #walkPhysTools{position:absolute;left:50%;top:calc(var(--wtop) + 48px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:12px;background:#0d1f2be0;color:#fff;backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 6px 20px #050f1752;pointer-events:auto;max-width:min(860px,calc(100% - 24px));overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 #walkPhysTools::-webkit-scrollbar{display:none}
@@ -746,7 +749,7 @@ body.walkFallback #perfHud{display:none}
  <div class="wShade"></div>
  <div id="walkHeader">
   <div class="walkCard wLeft"><button id="walkExit" title="返回地图（Esc）"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-7-7 7 7 7"/></svg>返回地图</button><i></i><span id="walkCampus"></span></div>
-  <div class="wRight"><button id="walkPhysBtn" class="walkCard" aria-pressed="false" aria-keyshortcuts="B" title="切换术式拆迁模式（B）">术式拆迁</button><button id="walkDest" class="walkCard" data-icon="pin">切换地点</button><button class="walkCard" id="walkHelp" title="漫游操作说明" aria-label="漫游操作说明" data-icon="help"></button></div>
+  <div class="wRight"><button id="walkPhysBtn" class="walkCard" aria-pressed="false" aria-keyshortcuts="B" title="切换术式拆迁模式（按 B）">术式拆迁<kbd>B</kbd></button><button id="walkDest" class="walkCard" data-icon="pin">切换地点</button><button class="walkCard" id="walkHelp" title="漫游操作说明" aria-label="漫游操作说明" data-icon="help"></button></div>
  </div>
  <div id="walkPhysTools" hidden aria-label="术式拆迁辅助工具栏">
   <button type="button" class="accent" data-detonate-btn hidden title="解放全部滞留「赫」咒核（V）">解放·赫 (0)</button>
@@ -812,7 +815,7 @@ body.walkFallback #perfHud{display:none}
  <div id="walkBottom">
  <div id="walkTour" hidden><div><b id="tourName"></b><span id="tourLeft"></span></div><button type="button" id="tourStop" title="停止沿路漫游（G）"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" rx="1.5" width="10" height="10"/></svg>停止</button><span><i id="tourProgress"></i></span></div>
  <button id="walkRead" hidden><span data-icon="lib"></span><strong></strong><i></i><span id="wReadText">读历史</span><kbd>E</kbd></button>
- <div id="walkHints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span><b></b><span><kbd>Shift</kbd> 快走</span><b></b><span><kbd>空格</kbd> 跳跃</span><b></b><span data-icon="mouse">移动鼠标转头 · Esc 释放</span><b></b><span data-icon="lib">点建筑看历史</span></div>
+ <div id="walkHints"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span><b></b><span><kbd>Shift</kbd> 快走</span><b></b><span><kbd>空格</kbd> 跳跃</span><b></b><span class="physHint"><kbd>B</kbd> 术式拆迁</span><b></b><span data-icon="mouse">移动鼠标转头 · Esc 释放</span><b></b><span data-icon="lib">点建筑看历史</span></div>
  <div id="touchHint">左侧摇杆移动　右侧滑动转向</div>
  </div>
  <div id="walkPad" aria-label="移动摇杆"><b class="up"></b><b class="dn"></b><b class="lt"></b><b class="rt"></b><div></div></div>
@@ -9685,7 +9688,7 @@ function instructions(){
   storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落，空中再次双击即可自由坠落。')
   storyElement(items,'b','','沿路走');storyElement(items,'span','','按 G，或在「切换地点」中选择校区并点「沿路走」。红线是路线，绿线是眼前的地形剖面。途中能转头、跳跃或快走。推摇杆、按方向键或点「停止」可接手。')
   storyElement(items,'b','','看地形');storyElement(items,'span','','点击顶部海拔，或按 H，查看前方约 40 米内的地形。小地图绿线是剖面对应的路段，遇到障碍物会截短。坡度按前方最多 5 米估算。起跳时显示离地高度。')
-  storyElement(items,'b','','原著术式拆迁 v3.7');storyElement(items,'span','','点击「术式拆迁」进入自由沙盒 / 精准定向 / 60 秒狂潮三选一（全模式实时计分）。左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子）。电脑端只需 WASD、左键、右键、滚轮、空格、X 即可畅玩；手机端左下摇杆移动、底部切术式、按住右下圆形术式键蓄力并滑动瞄准、双击「跳跃」用「上升/下降」飞行。')
+  storyElement(items,'b','','原著术式拆迁 v3.8');storyElement(items,'span','','按 B 或点击右上角「术式拆迁」进入自由沙盒 / 精准定向 / 60 秒狂潮三选一（支持声音开关与全模式实时计分）。左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子），带 PvZ 卡牌冷却与台词咏唱保护。电脑端只需 WASD、左键、右键、滚轮、空格、X 即可畅玩；手机端左下摇杆移动、底部切术式、按住右下圆形术式键蓄力并滑动瞄准、双击「跳跃」用「上升/下降」飞行。')
  }
  }
  storyElement(box,'p','','海拔显示脚下地面的估算高度，跳起时不计腾空高度。小地图等高线间隔约 '+(ci===2?2:1)+' 米。距离按各校区的地理参照估算，湖岸、桥面和平台按校园图调整。地形和建筑仅用于漫游示意。')
