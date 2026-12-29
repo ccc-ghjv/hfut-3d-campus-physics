@@ -3,7 +3,7 @@
 <title>合肥工业大学 · 3D 校园地图</title>
 <style>
 :root{--ink:#183438;--muted:#6d8080;--line:#e5ebe8;--red:#aa3733;--light:#f7f4ed;--shadow:0 8px 28px #324d5014,0 1px 3px #344b4b12;--float:rgba(255,255,255,.97);--head:72px;--side:315px;font-family:"Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-size:14px}
-*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#e9f0ed}button,input{font:inherit;color:inherit;border:none;background:none;outline:none}button{display:inline-flex;cursor:pointer;align-items:center;justify-content:center;padding:0;gap:7px;flex-shrink:0}button:focus-visible,a:focus-visible{outline:3px solid #62aaad;outline-offset:2px}button:hover{color:var(--red)}svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}b{font-weight:650}p,h1,h2,h3{margin:0}button,header,#map{-webkit-user-select:none;user-select:none}a{color:#176f73;text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#e9f0ed;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}button,input{font:inherit;color:inherit;border:none;background:none;outline:none}button{display:inline-flex;cursor:pointer;align-items:center;justify-content:center;padding:0;gap:7px;flex-shrink:0}button:focus-visible,a:focus-visible{outline:3px solid #62aaad;outline-offset:2px}button:hover{color:var(--red)}svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}b{font-weight:650}p,h1,h2,h3{margin:0}button,header,#map,#walk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}a{color:#176f73;text-decoration:none}a:hover{text-decoration:underline}[hidden]{display:none!important}
 header{height:var(--head);background:#fff;position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #dbe3e1;box-shadow:0 2px 10px #24434006}
 .ident,.mark,.nav,.meta,.tools,.find,.title,.row,.flex,.commands,.bar,.filter,.cap,.hints,.tip,.titleline,.badge{display:flex;align-items:center}
 .ident{gap:12px}.mark{background:#a53230;border-radius:11px;width:43px;height:43px;justify-content:center;color:white}.mark svg{height:35px;width:35px;stroke-width:1.35}
@@ -160,13 +160,14 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #walk.landscapeFallback #walkView{width:100%;height:100%}
 #walk.landscapeFallback #walkPad{left:var(--wedge);bottom:var(--wbot)}
 #walk.landscapeFallback #walkControls{right:var(--wedge);bottom:var(--wbot)}
-#walk.landscapeFallback #walkRadar{left:var(--wedge);right:auto;top:calc(var(--wtop) + 47px);bottom:auto;width:clamp(105px,18vw,156px)}
+#walk.landscapeFallback #walkRadar{left:auto;right:var(--wedge);top:calc(var(--wtop) + 47px);bottom:auto;width:clamp(96px,16vw,132px)}
 #walk.landscapeFallback #walkRadar .miniName{display:none}
 #walk.landscapeFallback #walkMini{aspect-ratio:1.4}
 #walk.landscapeFallback #walkBottom{left:50%;bottom:var(--wbot);transform:translateX(-50%)}
 #walk.landscapeFallback #touchHint{display:flex}
+body.walkPhysOn #walk.landscapeFallback #touchHint,body.walkPhysOn #touchHint{display:none!important}
 #walk.landscapeFallback #walkHeader{left:var(--wedge);right:var(--wedge);top:var(--wtop)}
-#walk.landscapeFallback #walkHeading{display:flex}
+#walk.landscapeFallback #walkHeading{display:flex;left:var(--wedge);top:calc(var(--wtop) + 47px)}
 #walk.landscapeFallback #walkMessage{left:50%;top:calc(var(--wtop) + 48px);transform:translateX(-50%);max-width:55%}
 #walk.landscapeFallback #walkRead{height:36px}
 #walk.landscapeFallback #walkBottom{gap:6px}
@@ -180,6 +181,8 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #walkControls #walkJump:hover{background:#902e29}
 #walkControls #walkJump.aloft{background:#71312b;box-shadow:inset 0 0 0 2px #ffdfcf9e,0 2px 9px #31231c3d}
 #walkControls #walkJump.flying{background:#197db3;box-shadow:inset 0 0 0 2px #bceeff,0 0 14px #38c6ff99}
+#walkControls #walkRun.flyDown{background:#125c73;color:#fff;box-shadow:inset 0 0 0 2px #8ce4ff99,0 2px 10px #0a2a3866;touch-action:none}
+#walkControls #walkRun.flyDown svg{transform:rotate(180deg)}
 #wHeight{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wHeight svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 #walkHeading{background:#152f42af;font-weight:550}
@@ -441,45 +444,70 @@ body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:24
 #walkTouchPhys .tSubBtn{height:32px;padding:0 10px;border-radius:10px;font-size:11.5px;background:#153140d9}
 #walkTouchPhys .tSubBtn.on{background:#1f8a7d}
 #walkTouchPhys .tSubBtn.accent{background:#e84c22;animation:pulseDet .9s infinite alternate}
-#walkTouchFire{width:64px;height:64px;border-radius:50%;font-size:13px;background:radial-gradient(circle at 35% 30%,#ff6f47,#b92b24);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-#walkTouchFire small{font-size:9.5px;font-weight:500;opacity:.88}
-#walkTouchFire:active{transform:scale(.93)}
+#walkTouchFire{width:64px;height:64px;border-radius:50%;font-size:14px;background:radial-gradient(circle at 35% 30%,#c866ff,#5c13a8);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;transition:transform .12s ease,box-shadow .16s ease}
+#walkTouchFire small{font-size:9.5px;font-weight:600;opacity:.92}
+#walkTouchFire:active,#walkTouchFire.charging{transform:scale(.93);box-shadow:0 0 0 3px #ffffff88,0 0 22px #ffffff75}
 .label.ruined{opacity:.58;background:#596468eb;color:#ebeff0;text-decoration:line-through;box-shadow:0 2px 6px #18232830}
 .label.ruined:after{border-top-color:#596468eb}
 .label.ruined:before{background:#d4776c}
 @media(pointer:coarse),(max-width:900px){
  #walkTouchPhys:not([hidden]){display:flex}
- #walkPhysTools{top:calc(var(--wtop) + 44px);max-width:min(410px,calc(100% - 310px));padding:3px 5px;gap:3px}
- #walkPhysTools button{height:25px;padding:0 7px;font-size:11px}
+ #walkPhysTools{top:calc(var(--wtop) + 44px);max-width:min(460px,calc(100% - 248px));padding:3px 5px;gap:3px;-webkit-overflow-scrolling:touch}
+ #walkPhysTools button{height:26px;padding:0 7px;font-size:11px;touch-action:manipulation}
  #walkPhysTools kbd,#walkPhysStats{display:none}
- #walkPhysBar{bottom:calc(var(--wbot) + 2px);padding:4px 5px;gap:4px;border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:min(460px,calc(100% - 266px))}
+ #walkPhysBar{bottom:calc(var(--wbot) + 2px);padding:4px 5px;gap:4px;border-radius:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:min(470px,calc(100% - 256px))}
  #walkPhysBar::-webkit-scrollbar{display:none}
- #walkPhysBar button.skillSlot{min-width:auto;height:34px;padding:0 8px 0 9px;border-radius:8px;justify-content:center}
+ #walkPhysBar button.skillSlot{min-width:auto;height:36px;padding:0 8px 0 9px;border-radius:9px;justify-content:center;touch-action:manipulation}
  #walkPhysBar button.skillSlot::before{top:5px;bottom:5px}
  #walkPhysBar .sName{font-size:11.5px}
  #walkPhysBar .sSub,#walkPhysBar kbd,#walkPhysBar .wheelHint{display:none}
- #walkKeybinds{top:auto;bottom:calc(var(--wbot) + 120px);right:var(--wedge);width:184px}
- #walkTargetHp{top:calc(var(--wtop) + 80px);width:min(230px,56%)}
- #perfHud,body.walking #perfHud{left:50%;transform:translateX(-50%);top:12px;bottom:auto;font-size:10px;padding:3px 8px;max-width:min(340px,calc(100vw - 380px));overflow:hidden;text-overflow:ellipsis}
- #gameModeHud,body.walking #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--wtop) + 84px);width:min(260px,calc(100% - 260px))}
+ #walkKeybinds{display:none!important}
+ #walkTargetHp{top:calc(var(--wtop) + 78px);width:min(230px,56%)}
+ #perfHud{left:50%;transform:translateX(-50%);top:calc(var(--head) + 56px);bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+ body.walking #perfHud{left:50%;transform:translateX(-50%);top:88px;bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+ #gameModeHud,body.walking #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--wtop) + 84px);width:min(260px,calc(100% - 24px))}
+ body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 46px)}
+}
+@media(max-width:640px){
+ /* Native Portrait Walk Mode (e.g. non-rotated mobile / narrow split screen): full-width bottom skill dock + elevated thumb zone */
+ #walk:not(.landscapeFallback) #walkPhysTools{top:calc(var(--wtop) + 46px);max-width:calc(100% - 20px)}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkHeading{top:calc(var(--wtop) + 84px)}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkRadar{top:calc(var(--wtop) + 84px)}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkTargetHp{top:calc(var(--wtop) + 120px);width:min(220px,calc(100% - 28px))}
+ #walk:not(.landscapeFallback) #walkPhysBar{left:10px;right:10px;transform:none;max-width:none;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-between;padding:4px}
+ #walk:not(.landscapeFallback) #walkPhysBar button.skillSlot{flex:1;padding:0 4px 0 7px;height:38px}
+ #walk:not(.landscapeFallback) #walkPhysBar .sName{font-size:11px}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkPad{bottom:calc(var(--wbot) + 52px);width:98px;height:98px}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkControls{bottom:calc(var(--wbot) + 52px);gap:6px}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkTouchPhys{right:calc(var(--wedge) + 54px);bottom:calc(var(--wbot) + 52px);gap:6px}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkTouchFire{width:58px;height:58px;font-size:13px}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkBottom{bottom:calc(var(--wbot) + 162px);left:50%}
 }
 @media(max-width:800px){
- #mapPhysBar{bottom:44px;padding:5px 7px}
- #mapPhysBar button{height:31px;padding:0 9px;font-size:11.5px}
+ #mapPhysBar{bottom:max(36px,calc(28px + env(safe-area-inset-bottom)));max-width:calc(100vw - 20px);padding:5px 7px;-webkit-overflow-scrolling:touch}
+ #mapPhysBar button{height:32px;padding:0 9px;font-size:11.5px;touch-action:manipulation}
+ #side.opened ~ #mapPhysBar,#side.details ~ #mapPhysBar{display:none}
+}
+@media(max-width:520px){
+ #mapPhysStats{display:none}
 }
 @media(max-height:520px){
- #walkPhysTools{top:calc(var(--wtop) + 40px);max-width:min(440px,calc(100% - 260px))}
- #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(440px,calc(100% - 260px))}
- #walkKeybinds{display:none}
- #walkTouchPhys{right:calc(var(--wedge) + 60px);bottom:var(--wbot);gap:5px}
- #walkTouchFire{width:54px;height:54px;font-size:11.5px}
+ #walkPhysTools{top:calc(var(--wtop) + 40px);max-width:min(460px,calc(100% - 240px))}
+ #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(460px,calc(100% - 246px))}
+ #walkKeybinds{display:none!important}
+ #walkTouchPhys{right:calc(var(--wedge) + 52px);bottom:var(--wbot);gap:5px}
+ #walkTouchFire{width:56px;height:56px;font-size:12.5px}
  #walkTouchPhys .tSubBtn{height:28px;padding:0 8px;font-size:11px}
+ #walkControls #walkRun.flyDown span{display:block;font-size:10px}
+ body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 46px)}
 }
-#walk.landscapeFallback #walkPhysTools{top:calc(var(--wtop) + 42px);max-width:min(460px,calc(100% - 268px))}
-#walk.landscapeFallback #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(440px,calc(100% - 268px))}
-#walk.landscapeFallback #walkKeybinds{display:none}
-#walk.landscapeFallback #walkTouchPhys:not([hidden]){display:flex;right:calc(var(--wedge) + 66px);bottom:var(--wbot);gap:5px}
-#walk.landscapeFallback #walkTouchFire{width:56px;height:56px;font-size:12px}
+#walk.landscapeFallback #walkPhysTools{top:calc(var(--wtop) + 40px);max-width:min(470px,calc(100% - 252px))}
+#walk.landscapeFallback #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(470px,calc(100% - 252px))}
+#walk.landscapeFallback #walkKeybinds{display:none!important}
+#walk.landscapeFallback #walkTouchPhys:not([hidden]){display:flex;right:calc(var(--wedge) + 54px);bottom:var(--wbot);gap:5px}
+#walk.landscapeFallback #walkTouchFire{width:58px;height:58px;font-size:12.5px}
+#walk.landscapeFallback #walkControls #walkRun.flyDown span{display:block;font-size:10px}
+body.walkPhysOn #walk.landscapeFallback #walkBottom{bottom:calc(var(--wbot) + 46px)}
 body.walkFallback #perfHud{display:none}
 
 </style></head>
@@ -597,12 +625,13 @@ body.walkFallback #perfHud{display:none}
  <div id="walkChargeWrap" hidden aria-hidden="true"><i id="walkChargeFill"></i></div>
  <div id="walkTouchPhys" hidden aria-label="移动端术式快捷操作">
   <div class="tSubRow">
+   <button type="button" class="tSubBtn" data-plant-red hidden>布核</button>
    <button type="button" class="tSubBtn accent" data-detonate-btn hidden>解放·赫 (0)</button>
    <button type="button" class="tSubBtn" data-laser-rot hidden>斩角 32°</button>
    <button type="button" class="tSubBtn" data-time-btn hidden>无量空处</button>
    <button type="button" class="tSubBtn" data-quake-btn>空裂</button>
   </div>
-  <button type="button" id="walkTouchFire" aria-label="释放术式或长按蓄力">释放<small>长按蓄力</small></button>
+  <button type="button" id="walkTouchFire" aria-label="释放术式或按住蓄力并滑动瞄准">茈<small>按住蓄力</small></button>
  </div>
  <div id="walkMessage" role="status" hidden></div>
  <div id="walkBottom">
@@ -7017,14 +7046,15 @@ if(physics){
   for(const b of document.querySelectorAll('[data-perf-btn]'))b.classList.toggle('on',!el.hidden)
   physics.updateHud()
  }
- $('mapPhysBtn').onclick=()=>{const on=physics.toggleMapMode();if(on&&$('perfHud').hidden)togglePerf()}
+ $('mapPhysBtn').onclick=()=>{const on=physics.toggleMapMode();const isTouch=matchMedia('(pointer: coarse)').matches||innerWidth<=900;if(on&&$('perfHud').hidden&&!isTouch)togglePerf()}
  $('mapPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
  $('mapPhysMute').onclick=()=>{if(audioV2){audioV2.toggleMute();syncMuteLabels()}}
  $('walkPhysBtn').onclick=()=>{
   const on=physics.toggleWalkMode()
   $('walkPhysBtn').blur()
-  if(on&&$('perfHud').hidden)togglePerf()
-  walkBridge.toast(on?'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表':'已切换回漫游浏览模式',3000)
+  const isTouch=matchMedia('(pointer: coarse)').matches||innerWidth<=900
+  if(on&&$('perfHud').hidden&&!isTouch)togglePerf()
+  walkBridge.toast(on?(isTouch?'术式拆迁已展开 · 点底部切术式 · 按住右下按钮蓄力并滑动瞄准':'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表'):'已切换回漫游浏览模式',3000)
   if(destruction)destruction.updateTargetHud(null)
   walkBridge.request()
  }
@@ -7038,6 +7068,7 @@ if(physics){
    if(meta&&walkBridge.active())walkBridge.toast(`${meta.key}/6 ${meta.name} · ${meta.tip}`,2100)
   }
  }
+ for(const btn of document.querySelectorAll('[data-plant-red]'))btn.onclick=()=>{if(walkBridge.plantRed)walkBridge.plantRed()}
  for(const btn of document.querySelectorAll('[data-detonate-btn]'))btn.onclick=()=>{if(gameplay)gameplay.detonateAllC4()}
  for(const btn of document.querySelectorAll('[data-laser-rot]'))btn.onclick=()=>{if(gameplay)gameplay.cycleLaserAngle(1)}
  for(const btn of document.querySelectorAll('[data-quake-btn]'))btn.onclick=()=>{if(gameplay)gameplay.triggerQuake()}
@@ -7794,13 +7825,27 @@ function setFlying(on,announce=true){
  const jb=$('walkJump')
  if(jb){
   jb.classList.toggle('flying',flying)
-  const sp=jb.querySelector('span');if(sp)sp.textContent=flying?'飞行中':'跳跃'
+  const sp=jb.querySelector('span');if(sp)sp.textContent=flying?'上升':'跳跃'
+  jb.title=flying?'按住上升 · 双击取消飞行坠落':'跳跃（空格键 · 双击飞行）'
+ }
+ const rb=$('walkRun')
+ if(rb){
+  rb.classList.toggle('flyDown',flying)
+  const rsp=rb.querySelector('span')
+  if(flying){
+   if(rsp)rsp.textContent='下降'
+   rb.title='按住下降高度（飞行中）'
+  }else{
+   keys.delete('ShiftLeft')
+   if(rsp)rsp.textContent=st.fast?'快走中':'快走'
+   rb.title='切换快走'
+  }
  }
  if(flying){
   airborne=true;verticalSpeed=0;st.bob=0
   feet=max(feet,floorZ(st.x,st.y)+.85)
   if(jb)jb.classList.add('aloft')
-  if(announce)toast('飞行模式已开启 · 按住空格上升 / Shift下降 / 再次双击空格坠落',2400)
+  if(announce)toast(touchDevice()?'飞行已开启 · 按住「上升 / 下降」调高度 · 双击「上升」坠落':'飞行模式已开启 · 按住空格上升 / Shift下降 / 再次双击空格坠落',2400)
  }else{
   airborne=true;verticalSpeed=min(verticalSpeed,-2.6)
   if(announce)toast('取消飞行 · 自由坠落',1300)
@@ -9381,28 +9426,38 @@ function instructions(){
  for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身，R 抬头，F 低头。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','点击建筑或朝向建筑按 E。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
  storyElement(items,'b','',a);storyElement(items,'span','',b)
  if(a==='快走'){
-  storyElement(items,'b','','跳跃');storyElement(items,'span','','按一下空格键，或点右下角「跳跃」。移动中可以起跳，落地后可再次跳跃。')
+  storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落，空中再次双击即可自由坠落。')
   storyElement(items,'b','','沿路走');storyElement(items,'span','','按 G，或在「切换地点」中选择校区并点「沿路走」。红线是路线，绿线是眼前的地形剖面。途中能转头、跳跃或快走。推摇杆、按方向键或点「停止」可接手。')
   storyElement(items,'b','','看地形');storyElement(items,'span','','点击顶部海拔，或按 H，查看前方约 40 米内的地形。小地图绿线是剖面对应的路段，遇到障碍物会截短。坡度按前方最多 5 米估算。起跳时显示离地高度。')
-  storyElement(items,'b','','原著术式拆迁 v3.2');storyElement(items,'span','','按 B 展开/收起术式拆迁（Rapier3D WASM + Additive 霓虹光晕 + 纯人声原声台词）；1–6 切换 6 大《咒术回战》原著术式（1 虚式·「茈」按住汇聚松开贯穿、2 术式反转·「赫」直轰斥力弹/右键滞留连爆、3 切断世界之斩任意方向斩出纯白刀光波、4 术式顺转·「苍」按住左键持续吸引并随准星横扫松开爆裂、5 灶·「开」宿傩炽炎之箭、6 领域展开·「伏魔御厨子」）；Z 或滚轮旋转世界斩倾角、T 展开「无量空处」子弹时间慢放、F3 开关性能监控、X 一键无损重建。')
+  storyElement(items,'b','','原著术式拆迁 v3.6');storyElement(items,'span','','按 B 或点右上角「术式拆迁」开启（支持电脑与手机全端触控）：电脑端滚轮 / 1–6 切术式、左键/Q 施放蓄力、右键/V 布核与解放、Z 切斩角、K 开关按键表；手机端点击底部快捷栏切术式，按住右下角圆形术式键可一边蓄力/横扫一边拖动手指直接瞄准，切至「反转·赫」或「世界斩」时自动显示「布核 / 解放 / 斩角」快捷按钮；X 或点「重建」一键无损复原建筑、树木与路灯。')
  }
  }
  storyElement(box,'p','','海拔显示脚下地面的估算高度，跳起时不计腾空高度。小地图等高线间隔约 '+(ci===2?2:1)+' 米。距离按各校区的地理参照估算，湖岸、桥面和平台按校园图调整。地形和建筑仅用于漫游示意。')
  appendTerrainSources(box)
  button(box,'继续漫游',()=>dial.close(),'wJump');reveal()
 }
-function setFast(){st.fast=!st.fast;setOn('walkRun',st.fast);$('walkRun').querySelector('span').textContent=st.fast?'快走中':'快走';view.focus({preventScroll:true})}
+function setFast(){if(flying)return;st.fast=!st.fast;setOn('walkRun',st.fast);$('walkRun').querySelector('span').textContent=st.fast?'快走中':'快走';view.focus({preventScroll:true})}
 function resetPos(){if(!loading&&start){spawn(start);toast('回到出发点',1400);view.focus({preventScroll:true})}}
 $('walkExit').onclick=exitWalk;$('walkDest').onclick=()=>mapDialog(true);$('walkRadar').onclick=()=>mapDialog(false)
 $('walkRead').onclick=()=>displayInfo(readTarget)
-$('walkHelp').onclick=instructions;$('walkReset').onclick=resetPos;$('walkRun').onclick=setFast
+$('walkHelp').onclick=instructions;$('walkReset').onclick=resetPos
+const runButton=$('walkRun')
+runButton.oncontextmenu=e=>e.preventDefault()
+runButton.onpointerdown=e=>{
+ if(e.button!==0)return
+ if(flying){e.preventDefault();try{runButton.setPointerCapture(e.pointerId)}catch{}keys.add('ShiftLeft');request()}
+}
+runButton.onpointerup=runButton.onpointercancel=runButton.onlostpointercapture=()=>{keys.delete('ShiftLeft')}
+runButton.onclick=()=>{if(!flying)setFast()}
 const jumpButton=$('walkJump')
+jumpButton.oncontextmenu=e=>e.preventDefault()
 jumpButton.onpointerdown=e=>{
  if(e.button!==0)return
  e.preventDefault()
+ try{jumpButton.setPointerCapture(e.pointerId)}catch{}
  view.focus({preventScroll:true});keys.add('Space');handleSpaceTap()
 }
-jumpButton.onpointerup=jumpButton.onpointercancel=jumpButton.onpointerleave=()=>{keys.delete('Space')}
+jumpButton.onpointerup=jumpButton.onpointercancel=jumpButton.onlostpointercapture=()=>{keys.delete('Space')}
 jumpButton.onclick=e=>{if(e.detail===0)handleSpaceTap()}
 $('enterWalk').onclick=()=>openWalk(selected)
 dial.addEventListener('close',()=>{dial.classList.remove('walkDialog');if(st.on){view.focus({preventScroll:true});request()}})
@@ -9493,25 +9548,42 @@ view.onpointerup=e=>{
   if(obj)displayInfo(obj)
  }
 }
-// Mobile / Touch Ergonomic Fire + Hold-to-Charge Button & Wrecking Ball Sub-button
+// Mobile / Touch Ergonomic Fire + Hold-to-Charge + Thumb Drag-to-Aim Button!
 const touchFireBtn=$('walkTouchFire')
 if(touchFireBtn){
+ let firePtr=null
+ touchFireBtn.oncontextmenu=e=>e.preventDefault()
  touchFireBtn.onpointerdown=e=>{
   if(!st.on||!physics||!gameplay)return
-  e.preventDefault();e.stopPropagation();touchFireBtn.setPointerCapture(e.pointerId)
+  e.preventDefault();e.stopPropagation();try{touchFireBtn.setPointerCapture(e.pointerId)}catch{}
   if(!physics.modeActive)physics.toggleWalkMode(true)
+  firePtr={id:e.pointerId,x:e.clientX,y:e.clientY}
   const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5)
-  if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir)
-  else gameplay.fireWalkPrimary(origin,dir)
+  if(gameplay.isHoldTool(physics.currentTool)){
+   touchFireBtn.classList.add('charging')
+   gameplay.beginCharge(origin,dir)
+  }else{
+   gameplay.fireWalkPrimary(origin,dir)
+  }
   request()
  }
- touchFireBtn.onpointerup=touchFireBtn.onpointercancel=e=>{
+ touchFireBtn.onpointermove=e=>{
+  if(!firePtr||firePtr.id!==e.pointerId)return
+  const dx=e.clientX-firePtr.x,dy=e.clientY-firePtr.y
+  firePtr.x=e.clientX;firePtr.y=e.clientY
+  if(abs(dx)>180||abs(dy)>180)return
+  if(dx||dy)turnView(dx,dy)
+ }
+ touchFireBtn.onpointerup=touchFireBtn.onpointercancel=touchFireBtn.onlostpointercapture=e=>{
+  if(firePtr&&firePtr.id===e.pointerId)firePtr=null
+  touchFireBtn.classList.remove('charging')
   if(!gameplay||!gameplay.charging)return
   e.preventDefault()
   const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5)
   gameplay.releaseCharge(origin,dir);request()
  }
 }
+controls.oncontextmenu=e=>e.preventDefault()
 view.onpointercancel=view.onlostpointercapture=e=>{if(held?.id===e.pointerId){held=null;view.classList.remove('grabbing')}}
 view.onclick=e=>{
  if(physics&&physics.modeActive)return
@@ -9631,6 +9703,7 @@ walkBridge.active=()=>st.on
 walkBridge.request=request
 walkBridge.resize=()=>{if(st.on){resize();request()}}
 walkBridge.toast=toast
+walkBridge.plantRed=()=>{if(st.on&&physics&&gameplay){gameplay.fireWalkSecondary([st.x,st.y,st.eye+st.bob],faceRay(st.w*.5,st.h*.5));request()}}
 walkBridge.syncBuildings=(s,e)=>{if(engine&&engine.syncBuildings)engine.syncBuildings(s,e)}
 walkBridge.destroyPropsInArea=destroyPropsInArea
 walkBridge.getPos=()=>[st.x,st.y,feet]
