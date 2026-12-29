@@ -179,6 +179,7 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #walkControls #walkJump svg{width:20px;height:20px}
 #walkControls #walkJump:hover{background:#902e29}
 #walkControls #walkJump.aloft{background:#71312b;box-shadow:inset 0 0 0 2px #ffdfcf9e,0 2px 9px #31231c3d}
+#walkControls #walkJump.flying{background:#197db3;box-shadow:inset 0 0 0 2px #bceeff,0 0 14px #38c6ff99}
 #wHeight{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wHeight svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 #walkHeading{background:#152f42af;font-weight:550}
@@ -565,11 +566,11 @@ body.walkFallback #perfHud{display:none}
  </div>
  <div id="walkPhysBar" hidden aria-label="第一人称术式快捷栏">
   <button type="button" class="skillSlot on" style="--sc:#b652ff" data-phys-tool="cannon" title="五条悟·虚式「茈」：长按左键/Q 汇聚苍与赫松开释放 200% 抹除波"><span class="sHead"><span class="sName">虚式·茈</span><kbd>1</kbd></span><span class="sSub">长按蓄力抹除</span></button>
-  <button type="button" class="skillSlot" style="--sc:#ff3347" data-phys-tool="c4" title="术式反转·「赫」：左键直轰炽红斥力光弹 · 右键/V 滞空布设并远程引爆"><span class="sHead"><span class="sName">反转·赫</span><kbd>2</kbd></span><span class="sSub">斥力弹·布核</span></button>
+  <button type="button" class="skillSlot" style="--sc:#ff3347" data-phys-tool="c4" title="术式反转·「赫」：左键直轰极强纯斥力冲击弹，轰飞万物百米 · 右键/V 布设斥力核"><span class="sHead"><span class="sName">反转·赫</span><kbd>2</kbd></span><span class="sSub">极强纯斥力</span></button>
   <button type="button" class="skillSlot" style="--sc:#eef6ff" data-phys-tool="laser" title="宿傩·切断世界之斩：任意方向左键斩出纯白刀光波 · Z / 右键切斩角"><span class="sHead"><span class="sName">世界斩</span><kbd>3</kbd></span><span class="sSub">纯白空间斩波</span></button>
-  <button type="button" class="skillSlot" style="--sc:#28b4ff" data-phys-tool="singularity" title="术式顺转·「苍」：按住左键/Q 持续吸引并随准星横扫 · 松开剧烈爆炸"><span class="sHead"><span class="sName">顺转·苍</span><kbd>4</kbd></span><span class="sSub">按住吸引·松开爆</span></button>
+  <button type="button" class="skillSlot" style="--sc:#28b4ff" data-phys-tool="singularity" title="术式顺转·「苍」：按住左键/Q 在准星处展开极强引力涡流，吸引建筑碎屑、树木与路灯并随准星横扫（不爆炸）"><span class="sHead"><span class="sName">顺转·苍</span><kbd>4</kbd></span><span class="sSub">极强吸引·无爆</span></button>
   <button type="button" class="skillSlot" style="--sc:#ff7a1f" data-phys-tool="meteor" title="灶·「开」：拉弓射出 3D 宿傩炽炎之箭，命中引爆涩谷冲天火柱"><span class="sHead"><span class="sName">灶·开</span><kbd>5</kbd></span><span class="sSub">3D炎箭·焚天柱</span></button>
-  <button type="button" class="skillSlot" style="--sc:#e81c30" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：百米血色结界升起 3D 伏魔神龛连斩万物"><span class="sHead"><span class="sName">伏魔御厨子</span><kbd>6</kbd></span><span class="sSub">3D神龛·连斩</span></button>
+  <button type="button" class="skillSlot" style="--sc:#e81c30" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：在玩家背后升起 3D 伏魔神龛，持久 12 秒连斩万物"><span class="sHead"><span class="sName">伏魔御厨子</span><kbd>6</kbd></span><span class="sSub">背后展开·12s斩</span></button>
   <div class="wheelHint" title="滚动鼠标滚轮可快速循环切换 6 大术式"><b>滚轮</b><span>切术式</span></div>
  </div>
  <aside id="walkKeybinds" hidden aria-label="术式拆迁按键表">
@@ -578,12 +579,12 @@ body.walkFallback #perfHud{display:none}
    <div class="kbRow"><span class="kbKeys"><kbd>滚轮</kbd><kbd>1-6</kbd></span><span class="kbDesc">循环切换术式</span></div>
    <div class="kbRow"><span class="kbKeys"><kbd>左键</kbd><kbd>Q</kbd></span><span class="kbDesc">施放 / 长按蓄力</span></div>
    <div class="kbRow"><span class="kbKeys"><kbd>右键</kbd><kbd>V</kbd></span><span class="kbDesc">赫布核·解放 / 斩角</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>双击空格</kbd></span><span class="kbDesc">飞行 / 空中坠落</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>空格</kbd><kbd>Shift</kbd></span><span class="kbDesc">飞行上升 · 下降</span></div>
    <div class="kbRow"><span class="kbKeys"><kbd>Z</kbd></span><span class="kbDesc">切换世界斩倾角</span></div>
    <div class="kbRow"><span class="kbKeys"><kbd>X</kbd></span><span class="kbDesc">一键重建全校建筑</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>B</kbd></span><span class="kbDesc">开关术式拆迁模式</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>K</kbd></span><span class="kbDesc">收起 / 展开按键表</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>WASD</kbd><kbd>空格</kbd></span><span class="kbDesc">行走 · 跳跃</span></div>
-   <div class="kbRow"><span class="kbKeys"><kbd>F3</kbd><kbd>Esc</kbd></span><span class="kbDesc">性能面板 · 释放鼠标</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>B</kbd><kbd>K</kbd></span><span class="kbDesc">术式模式 · 按键表</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>WASD</kbd><kbd>F3</kbd></span><span class="kbDesc">移动 · 性能面板</span></div>
   </div>
  </aside>
  <div id="walkTargetHp" hidden aria-live="polite"><div class="hpRow"><strong id="walkTargetName"></strong><span id="walkTargetPct"></span></div><div class="hpTrack"><i id="walkTargetFill"></i></div></div>
@@ -6899,7 +6900,7 @@ window.onresize=()=>{stop();let k=scale/base,was=small;measure()
  if(!selected&&k<1.16)resetCamera();else{fit();scale=base*k;draw()}}
 worldCanvas.onwebglcontextlost=e=>e.preventDefault()
 worldCanvas.onwebglcontextrestored=()=>{setupGL();upload();draw()}
-const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{}}
+const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},destroyPropsInArea:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{}}
 const audioV2=window.CampusAudioV2?window.CampusAudioV2.create():null
 const physics=(window.CampusPhysicsV2&&window.VoronoiShapes)?window.CampusPhysicsV2.create({
  getCampusIndex:()=>ci,
@@ -6932,6 +6933,7 @@ const destruction=(physics&&audioV2&&window.CampusDestructionV2)?window.CampusDe
  requestWalk:()=>walkBridge.request(),
  toastWalk:(msg,ms)=>walkBridge.toast(msg,ms),
  getPlayerPos:()=>walkBridge.getPos(),
+ destroyPropsInArea:(...a)=>walkBridge.destroyPropsInArea(...a),
  onCellsCleared:(place,cells)=>walkBridge.onCellsCleared(place,cells),
  onBuildingDestroyed:(place,rec)=>walkBridge.onDestroyed(place,rec),
  onCampusRebuilt:()=>walkBridge.onRebuilt()
@@ -6963,7 +6965,7 @@ function triggerAnimeFx(kind,title,sub,color='#c24dff'){
   if(dom){
    dom.classList.remove('void');dom.classList.add('shrine')
    clearTimeout(animeShrineTimer)
-   animeShrineTimer=setTimeout(()=>{dom.classList.remove('shrine');syncDomainOverlay()},4500)
+   animeShrineTimer=setTimeout(()=>{dom.classList.remove('shrine');syncDomainOverlay()},12000)
   }
  }else if(kind==='clear-shrine'){
   const dom=$('animeDomain')
@@ -7168,7 +7170,7 @@ function setupSpace(){
  function path(ps){m.beginPath();for(let [x,y] of ps)m.lineTo(x,y)}
  m.fillStyle='#fff';path(outline);m.fill()
  m.globalCompositeOperation='destination-out'
- for(let area of water){path(area);m.fill();m.lineWidth=1.4;m.stroke()}
+ for(let area of water){path(area);m.fill()}
  m.globalCompositeOperation='source-over';m.strokeStyle='white';m.lineJoin='round';m.lineCap='round'
  m.save();path(outline);m.clip()
  for(let [w,...points] of roads){path(points);m.lineWidth=max(1,w-1.4);m.stroke()}
@@ -7204,8 +7206,7 @@ function setupSpace(){
  for(let s of [-1,1])m.fillRect(-8.5,s*1.445-.45,17,.9)
  m.restore()
  }
- if(ci===0)for(let y of [169,184,203,220])for(let x of [409.5,434.5])m.fillRect(x-.85,y-2.8,1.7,5.6)
- path(outline);m.closePath();m.lineWidth=2;m.stroke()
+ if(ci===0)for(let y of [169,184,203,220])for(let x of [409.5,434.5])m.fillRect(x-.65,y-2.4,1.3,4.8)
  if(ci===1){
   // Paved approaches outside the perimeter and the two on-foot lanes.
   m.save();m.globalCompositeOperation='source-over';m.fillStyle='#fff'
@@ -7226,7 +7227,7 @@ function setupSpace(){
  if(pick)picking.push(b)
  if(walk){
  obstacles.push(b)
- m.save();m.translate(x,y);m.rotate(rad*p.r);m.fillRect(-w/2-.89,-l/2-.89,w+1.78,l+1.78);m.restore()
+ m.save();m.translate(x,y);m.rotate(rad*p.r);m.fillRect(-w/2-.34,-l/2-.34,w+.68,l+.68);m.restore()
  }
  }
  for(let p of places){
@@ -7243,7 +7244,7 @@ function setupSpace(){
  if((b.base||0)<2.4){
   obstacles.push(shape)
   m.save();m.translate(b.x,b.y);m.rotate(rad*b.r)
-  let extra=b.w<1.1||b.l<1.1?.46:.57
+  let extra=b.w<1.1||b.l<1.1?.20:.26
   m.fillRect(-b.w/2-extra,-b.l/2-extra,b.w+2*extra,b.l+2*extra)
   m.restore()
  }
@@ -7287,7 +7288,7 @@ function setupSpace(){
  for(let [x,y,s,k,kind] of trees){
  if(!walkTree(x,y))continue
  nearbyTrees.push([x,y,s,k,kind])
- m.beginPath();m.arc(x,y,.65+s*.062,0,PI2);m.fill()
+ m.beginPath();m.arc(x,y,.26+s*.02,0,PI2);m.fill()
  }
  for(let [ww,...pts] of roads){
  if(ww<8.5)continue
@@ -7301,7 +7302,7 @@ function setupSpace(){
  if(ci===0&&u>402&&u<442&&v>43&&v<237||ci===1&&abs(v-477)<6&&abs(u-448)<27||ci===2&&hypot(u-527,v-466)<19)continue
  if(nearbyTrees.some(([x,y])=>(x-u)**2+(y-v)**2<5))continue
  lamps.push([u,v,Math.atan2(dy,dx)/rad,side])
- m.beginPath();m.arc(u,v,.67,0,PI2);m.fill()
+ m.beginPath();m.arc(u,v,.20,0,PI2);m.fill()
  }}
  distance-=len
  }}
@@ -7383,16 +7384,25 @@ function clearCellsFromWalk(place,groundCells){
  }
  pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
  wm.restore()
- // Re-cut trees & lamps only inside dirty world bbox
+ // Re-cut ONLY ALIVE trees & lamps inside dirty world bbox
  wm.save();wm.setTransform(1,0,0,1,0,0);wm.scale(2,2);wm.globalCompositeOperation='destination-out';wm.fillStyle='#fff'
- for(const [tx,ty,ts] of nearbyTrees){
-  const tr=.65+ts*.062
-  if(tx+tr<cx0||tx-tr>cx1||ty+tr<cy0||ty-tr>cy1)continue
-  wm.beginPath();wm.arc(tx,ty,tr,0,PI2);wm.fill()
- }
- for(const [lx,ly] of lamps){
-  if(lx+.67<cx0||lx-.67>cx1||ly+.67<cy0||ly-.67>cy1)continue
-  wm.beginPath();wm.arc(lx,ly,.67,0,PI2);wm.fill()
+ if(destructibleProps.length){
+  for(const pr of destructibleProps){
+   if(!pr.alive)continue
+   const tr=pr.kind==='tree'?.26+pr.s*.02:.20
+   if(pr.x+tr<cx0||pr.x-tr>cx1||pr.y+tr<cy0||pr.y-tr>cy1)continue
+   wm.beginPath();wm.arc(pr.x,pr.y,tr,0,PI2);wm.fill()
+  }
+ }else{
+  for(const [tx,ty,ts] of nearbyTrees){
+   const tr=.26+ts*.02
+   if(tx+tr<cx0||tx-tr>cx1||ty+tr<cy0||ty-tr>cy1)continue
+   wm.beginPath();wm.arc(tx,ty,tr,0,PI2);wm.fill()
+  }
+  for(const [lx,ly] of lamps){
+   if(lx+.20<cx0||lx-.20>cx1||ly+.20<cy0||ly-.20>cy1)continue
+   wm.beginPath();wm.arc(lx,ly,.20,0,PI2);wm.fill()
+  }
  }
  wm.restore();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
  const px0=clamp(Math.floor(cx0*2)-2,0,W2-1),py0=clamp(Math.floor(cy0*2)-2,0,H2-1)
@@ -7413,10 +7423,38 @@ function clearCellsFromWalk(place,groundCells){
   for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++)cells.delete(gy*n+gx)
  }
 }
+function clearPropCircleFromWalk(x,y,rad){
+ if(!walkingMap||!landOnlyMap||!mask)return
+ const wm=walkingMap.getContext('2d'),W2=walkingMap.width,H2=walkingMap.height
+ const r=rad+.55
+ const px0=clamp(Math.floor((x-r)*2)-1,0,W2-1),py0=clamp(Math.floor((y-r)*2)-1,0,H2-1)
+ const px1=clamp(Math.ceil((x+r)*2)+1,0,W2),py1=clamp(Math.ceil((y+r)*2)+1,0,H2)
+ const pw=px1-px0,ph=py1-py0
+ if(pw<=0||ph<=0)return
+ wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
+ wm.beginPath();wm.arc(x*2,y*2,r*2,0,PI2);wm.clip()
+ wm.drawImage(landOnlyMap,px0,py0,pw,ph,px0,py0,pw,ph)
+ wm.restore()
+ const patch=wm.getImageData(px0,py0,pw,ph).data
+ for(let row=0;row<ph;row++)mask.set(patch.subarray(row*pw*4,(row+1)*pw*4),((py0+row)*W2+px0)*4)
+}
 function clearBuildingFromWalk(rec){
  if(!rec)return
  obstacles=obstacles.filter(b=>parentSite(b.p).id!==rec.id)
  picking=picking.filter(b=>parentSite(b.p).id!==rec.id)
+ // Also restore full building AABB (+1.5m margin) from landOnlyMap so zero invisible wall slivers remain!
+ if(walkingMap&&landOnlyMap&&mask){
+  const wm=walkingMap.getContext('2d'),W2=walkingMap.width,H2=walkingMap.height
+  const px0=clamp(Math.floor((rec.x0-1.5)*2),0,W2-1),py0=clamp(Math.floor((rec.y0-1.5)*2),0,H2-1)
+  const px1=clamp(Math.ceil((rec.x1+1.5)*2),0,W2),py1=clamp(Math.ceil((rec.y1+1.5)*2),0,H2)
+  const pw=px1-px0,ph=py1-py0
+  if(pw>0&&ph>0){
+   wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
+   wm.drawImage(landOnlyMap,px0,py0,pw,ph,px0,py0,pw,ph);wm.restore()
+   const patch=wm.getImageData(px0,py0,pw,ph).data
+   for(let row=0;row<ph;row++)mask.set(patch.subarray(row*pw*4,(row+1)*pw*4),((py0+row)*W2+px0)*4)
+  }
+ }
  if(overhead&&overhead.cells){
   const {span,n,cells}=overhead
   const gx0=Math.floor(rec.x0/span),gx1=Math.floor(rec.x1/span),gy0=Math.floor(rec.y0/span),gy1=Math.floor(rec.y1/span)
@@ -7440,6 +7478,15 @@ function restoreAllInWalk(){
  pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
  mask=wm.getImageData(0,0,walkingMap.width,walkingMap.height).data
  obstacles=intactObstacles.slice();picking=intactPicking.slice()
+ if(intactWalkFoliage&&walkFoliage&&walkFoliage.length===intactWalkFoliage.length){
+  walkFoliage.set(intactWalkFoliage)
+  if(engine&&engine.syncFoliage)engine.syncFoliage(0,walkFoliage.length)
+ }
+ if(intactPainted&&painted&&painted.length===intactPainted.length){
+  painted.set(intactPainted)
+  if(engine&&engine.syncStreet)engine.syncStreet(0,painted.length)
+ }
+ for(const pr of destructibleProps)pr.alive=true
  indexHeadroom()
  if(st.on&&!loading){
   const curGround=floorZ(st.x,st.y)
@@ -7468,7 +7515,7 @@ function restoreAllInWalk(){
  }
 }
 function clear(x,y){
- return x>0&&y>0&&x<campus.w&&y<campus.h&&mask[((y*2|0)*walkingMap.width+(x*2|0))*4+3]>185&&!bridgeContact(x,y)
+ return x>0&&y>0&&x<campus.w&&y<campus.h&&mask[((y*2|0)*walkingMap.width+(x*2|0))*4+3]>96&&!bridgeContact(x,y)
 }
 function safe(x,y,margin=0){return clear(x,y)&&(!margin||clear(x-margin,y)&&clear(x+margin,y)&&clear(x,y-margin)&&clear(x,y+margin))}
 function vacant(x,y,range=95){
@@ -7629,7 +7676,31 @@ function pickHere(x,y){
 // XY projections once, in local cells. The camera can approach a canopy from
 // below or from its open side during a running jump.
 let overhead
-const headSpace=.15,stepUp=.27
+const headSpace=.04,stepUp=.56
+function insideSolidBuilding(x,y,curFeet){
+ for(let i=0;i<obstacles.length;i++){
+  const b=obstacles[i]
+  const lo=b.p.ground+(b.base||0),hi=b.p.ground+b.z
+  if(curFeet+1.82<=lo||curFeet+.48>=hi)continue
+  const dx=x-b.x,dy=y-b.y
+  const u=dx*b.cs+dy*b.sn,v=-dx*b.sn+dy*b.cs
+  if(abs(u)<b.w*.5+.28&&abs(v)<b.l*.5+.28)return true
+ }
+ return false
+}
+function roofSupportZ(x,y,curFeet){
+ let best=-Infinity
+ for(let i=0;i<obstacles.length;i++){
+  const b=obstacles[i]
+  if(b.z<1.5)continue
+  const top=b.p.ground+b.z
+  if(top>curFeet+.65||top<=best)continue
+  const dx=x-b.x,dy=y-b.y
+  const u=dx*b.cs+dy*b.sn,v=-dx*b.sn+dy*b.cs
+  if(abs(u)<=b.w*.5+.20&&abs(v)<=b.l*.5+.20)best=top
+ }
+ return best
+}
 function indexHeadroom(){
  const span=4,n=Math.ceil(campus.w/span)+2
  const cells=new Map(),a=geometry
@@ -7669,10 +7740,14 @@ function ceilingAt(x,y,ground){
  return z
 }
 function canStepTo(x,y,current){
+ // When flying or elevated above obstacles (jumping over low curbs/trees or walking on a building roof!),
+ // use true 3D building collision instead of flat 2D walkingMap — ZERO invisible sky air walls!
+ if(flying||feet>floorZ(x,y)+.65){
+  if(x<-55||y<-55||x>campus.w+55||y>campus.h+55)return false
+  return !insideSolidBuilding(x,y,feet)
+ }
  if(!clear(x,y))return false
  const floor=floorZ(x,y)
- // A vertical edge above a normal stair riser needs an actual jump. Do
- // not lift a rising camera onto a platform until its feet clear the lip.
  if(floor>current+stepUp&&(!airborne||feet<floor-.002))return false
  const top=(airborne?max(floor,feet):floor)+eyeHeight+headSpace
  return top<=ceilingAt(x,y,floor)+.002
@@ -7683,12 +7758,12 @@ function advance(x,y){
  for(let i=0;i<count;i++){
  let dx=x/count,dy=y/count
  let u=st.x+dx,v=st.y+dy
- if(physics){
+ if(physics&&!flying){
   const res=physics.resolvePlayerStep(u,v,feet,dx,dy)
   u=res[0];v=res[1]
  }
- const here=max(floorZ(st.x,st.y),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
- const contact=bridgeContact(u,v)
+ const here=max(floorZ(st.x,st.y),roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
+ const contact=!flying?bridgeContact(u,v):null
  if(contact){
   if(canStepTo(...contact,here)){st.x=contact[0];st.y=contact[1]}
   continue
@@ -7698,43 +7773,83 @@ function advance(x,y){
  else if(y&&canStepTo(st.x,v,here))st.y=v
  }
 }
-// Absolute foot elevation keeps a jump ballistic even when the ground rises or falls.
+// Absolute foot elevation keeps jumps ballistic & supports Minecraft/Gojo double-Space flight!
 const eyeHeight=2.05,gravity=17.8,launchSpeed=6.28
-let feet=0,verticalSpeed=0,airborne=false
+let feet=0,verticalSpeed=0,airborne=false,flying=false,lastSpaceTapAt=0
+function setFlying(on,announce=true){
+ const next=!!on
+ if(flying===next)return
+ flying=next
+ const jb=$('walkJump')
+ if(jb){
+  jb.classList.toggle('flying',flying)
+  const sp=jb.querySelector('span');if(sp)sp.textContent=flying?'飞行中':'跳跃'
+ }
+ if(flying){
+  airborne=true;verticalSpeed=0;st.bob=0
+  feet=max(feet,floorZ(st.x,st.y)+.85)
+  if(jb)jb.classList.add('aloft')
+  if(announce)toast('飞行模式已开启 · 按住空格上升 / Shift下降 / 再次双击空格坠落',2400)
+ }else{
+  airborne=true;verticalSpeed=min(verticalSpeed,-2.6)
+  if(announce)toast('取消飞行 · 自由坠落',1300)
+ }
+ request()
+}
 function landOn(z){
  feet=z;verticalSpeed=0;airborne=false;st.eye=feet+eyeHeight
+ if(flying)setFlying(false,false)
  $('walkJump').classList.remove('aloft')
 }
 function jump(){
- if(!st.on||loading||paused||dial.open||airborne||document.hidden)return
- feet=max(floorZ(st.x,st.y),physics?physics.supportZ(st.x,st.y,feet):-Infinity);verticalSpeed=launchSpeed;airborne=true;st.bob=0
+ if(!st.on||loading||paused||dial.open||airborne||flying||document.hidden)return
+ feet=max(floorZ(st.x,st.y),roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity);verticalSpeed=launchSpeed;airborne=true;st.bob=0
  $('walkJump').classList.add('aloft')
  request()
+}
+function handleSpaceTap(){
+ if(!st.on||loading||paused||dial.open||document.hidden)return
+ const now=performance.now()
+ if(now-lastSpaceTapAt<320){
+  lastSpaceTapAt=0
+  setFlying(!flying,true)
+  return
+ }
+ lastSpaceTapAt=now
+ if(!flying)jump()
 }
 function update(dt){
  let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-joyY
  let s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joyX
  let t=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0)
  let pitch=(keys.has('KeyR')?1:0)-(keys.has('KeyF')?1:0)
- if(tour&&(f||s||t))stopTour()
+ const flyUp=flying&&(keys.has('Space'))?1:0
+ const flyDown=flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||keys.has('ControlLeft')||keys.has('ControlRight'))?1:0
+ if(tour&&(f||s||t||flying))stopTour()
  const route=tour?tourStep(dt):null
- let m=max(1,hypot(f,s)),d=(st.fast||keys.has('ShiftLeft')||keys.has('ShiftRight')?15.5:6.2)*dt/m
+ let m=max(1,hypot(f,s)),moveSp=flying?24:(st.fast||keys.has('ShiftLeft')||keys.has('ShiftRight')?15.5:6.2),d=moveSp*dt/m
  if(t||pitch){st.yaw+=1.65*t*dt;st.pitch=clamp(st.pitch+pitch*1.04*dt,-1.22,1.28)}
  const x=st.x,y=st.y,oldFeet0=feet,hadAir=airborne,oldBob=st.bob
  const playerAim={eye:[st.x,st.y,st.eye+st.bob],dir:faceRay(st.w*.5,st.h*.5)}
  if(gameplay&&gameplay.charging)gameplay.updateChargeAim(playerAim.eye,playerAim.dir)
  const physActive=physics?physics.step(dt,playerAim):false
  const previewActive=!!(gameplay&&gameplay.hasLiveFxPreview())
- const groundPre=max(floorZ(st.x,st.y),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
+ const groundPre=max(floorZ(st.x,st.y),roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
  const needsVert=abs(feet-groundPre)>.01
- if(f||s||airborne||route||physActive||needsVert){
+ if(f||s||airborne||flying||flyUp||flyDown||route||physActive||needsVert){
   const count=Math.ceil(dt*90),delta=dt/count
   const dx=(route?route[0]:(sin(st.yaw)*f+cos(st.yaw)*s)*d)/count,dy=(route?route[1]:(-cos(st.yaw)*f+sin(st.yaw)*s)*d)/count
   for(let j=0;j<count;j++){
    if(f||s||route)advance(dx,dy)
    const terrainFloor=floorZ(st.x,st.y)
-   const ground=max(terrainFloor,physics?physics.supportZ(st.x,st.y,feet):-Infinity)
-   if(airborne||feet-ground>stepUp){
+   const ground=max(terrainFloor,roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
+   if(flying){
+    const vz=(flyUp-flyDown)*19
+    feet=clamp(feet+vz*delta,ground,terrainFloor+220)
+    verticalSpeed=0
+    airborne=feet>ground+.08
+    st.bob=0
+   }else if(airborne||feet-ground>stepUp){
     airborne=true
     const oldFeet=feet
     feet+=(verticalSpeed-.5*gravity*delta)*delta
@@ -7755,9 +7870,9 @@ function update(dt){
  const shaking=abs(sh[0])+abs(sh[1])+abs(sh[2])>.001
  st.eye=eyeHeight+feet
  const moved=hypot(x-st.x,y-st.y)
- if(!airborne)st.step+=moved*1.8
- st.bob=airborne||moved<.0001||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.039*sin(st.step)
- return !!(f||s||t||pitch||route||hadAir||airborne||oldBob!==st.bob||physActive||previewActive||shaking||abs(feet-oldFeet0)>1e-4)
+ if(!airborne&&!flying)st.step+=moved*1.8
+ st.bob=airborne||flying||moved<.0001||matchMedia('(prefers-reduced-motion: reduce)').matches?0:.039*sin(st.step)
+ return !!(f||s||t||pitch||flyUp||flyDown||route||hadAir||airborne||oldBob!==st.bob||physActive||previewActive||shaking||abs(feet-oldFeet0)>1e-4)
 }
 
 // Plant silhouettes share the tree atlas. All sizes are in local map units.
@@ -7933,7 +8048,7 @@ function pathStones(){
  origin(0,0)
 }
 
-let signAtlas,painted,groundArt,skyArt,walkFoliage,leavesArt
+let signAtlas,painted,groundArt,skyArt,walkFoliage,leavesArt,intactWalkFoliage=null,intactPainted=null,destructibleProps=[]
 function textureArt(){
  signAtlas=siteSigns;worldSeed=553
  let a=makeDrawing(2048,2048),g=a.getContext('2d')
@@ -8018,19 +8133,25 @@ function crownArt(){
 }
 function furnishings(){
  let old=geometry;worldSeed=5245
+ destructibleProps=[]
+ const treeRecords=[]
  geometry=new Solid(786432);origin(0,0)
  if(gpu){
  leavesArt=leavesArt||crownArt()
  for(let [x,y,s,k,kind] of nearbyTrees){
- if(kind===1){willow(x,y,s,k,true);continue}
- let conifer=k>.833&&k<.925,col=conifer?0x387758:treeColor(k)
+ const fStart=geometry.length
+ const conifer=k>.833&&k<.925,col=kind===1?0x5e9c50:(conifer?0x387758:treeColor(k))
  const soil=terrainZ(x,y)
- let h=soil+s*(conifer?3.4:2.45+.47*k)+1.36,w=s*(conifer?1.35:2.16),low=soil+1.87+s*.146
- for(let j=0;j<3;j++){
- let angle=k*pi+j*pi/3,dx=cos(angle)*w/2,dy=sin(angle)*w/2
- surface=conifer?10:7+Math.floor(k*12+j)%3
- face([x-dx,y-dy,low],[x+dx,y+dy,low],[x+dx,y+dy,h],[x-dx,y-dy,h],col,1.07+.082*j,1,1)
+ if(kind===1){willow(x,y,s,k,true)}
+ else{
+  let h=soil+s*(conifer?3.4:2.45+.47*k)+1.36,w=s*(conifer?1.35:2.16),low=soil+1.87+s*.146
+  for(let j=0;j<3;j++){
+   let angle=k*pi+j*pi/3,dx=cos(angle)*w/2,dy=sin(angle)*w/2
+   surface=conifer?10:7+Math.floor(k*12+j)%3
+   face([x-dx,y-dy,low],[x+dx,y+dy,low],[x+dx,y+dy,h],[x-dx,y-dy,h],col,1.07+.082*j,1,1)
+  }
  }
+ treeRecords.push({kind:'tree',x,y,z:soil,s,ht:1.93+s*.96,leafColor:col,trunkColor:k<.4?0x71503b:0x63503c,fStart,fEnd:geometry.length,sStart:0,sEnd:0,alive:true})
  }
  plantBanks()
  walkFoliage=geometry.take();geometry=new Solid(1572864)
@@ -8044,17 +8165,22 @@ function furnishings(){
  for(let k=0;k<n;k++)face(pt(k,0),pt(k+1,0),pt(k+1,h),pt(k,h),col,.8+.17*sin(k*PI2/n))
  }
 
- if(gpu)for(let [x,y,s,k,kind] of nearbyTrees){
- if(kind===1){willow(x,y,s,k,false);continue}
- let startTree=geometry.length,ht=1.93+s*.96
- trunk(x,y,ht,max(.145,s*.041),k<.4?0x71503b:0x63503c)
- for(let j=0;j<3;j++){
- let a=k*23+j*2*pi/3,b=ht*.52+.23*j,d=s*(.24+.17*k)
- let dx=cos(a)*d,dy=sin(a)*d,r=s*.024
- face([x-r,y, b],[x+r,y,b],[x+dx+.04,y+dy,ht],[x+dx-.04,y+dy,ht],0x624734,.86)
- face([x,y-r,b],[x,y+r,b],[x+dx,y+dy+.04,ht],[x+dx,y+dy-.04,ht],0x60442f)
+ if(gpu)for(let ti=0;ti<nearbyTrees.length;ti++){
+ const [x,y,s,k,kind]=nearbyTrees[ti],tr=treeRecords[ti]
+ const startTree=geometry.length
+ if(kind===1){willow(x,y,s,k,false)}
+ else{
+  let ht=1.93+s*.96
+  trunk(x,y,ht,max(.145,s*.041),k<.4?0x71503b:0x63503c)
+  for(let j=0;j<3;j++){
+   let a=k*23+j*2*pi/3,b=ht*.52+.23*j,d=s*(.24+.17*k)
+   let dx=cos(a)*d,dy=sin(a)*d,r=s*.024
+   face([x-r,y, b],[x+r,y,b],[x+dx+.04,y+dy,ht],[x+dx-.04,y+dy,ht],0x624734,.86)
+   face([x,y-r,b],[x,y+r,b],[x+dx,y+dy+.04,ht],[x+dx,y+dy-.04,ht],0x60442f)
+  }
+  shiftRecent(startTree,terrainZ(x,y)-.038)
  }
- shiftRecent(startTree,terrainZ(x,y)-.038)
+ if(tr){tr.sStart=startTree;tr.sEnd=geometry.length;destructibleProps.push(tr)}
  }
  for(let [x,y,a,side] of lamps){
  let startLamp=geometry.length
@@ -8065,6 +8191,7 @@ function furnishings(){
  for(let i of [-.27,.27])for(let j of [-.27,.27])box(i,j,5.91,.052,.052,1,0x34484c)
  pitched(0,0,6.84,.98,.98,.34,0x31454b)
  shiftRecent(startLamp,terrainZ(x,y)-.06)
+ destructibleProps.push({kind:'lamp',x,y,z:terrainZ(x,y),a,ht:7.0,fStart:0,fEnd:0,sStart:startLamp,sEnd:geometry.length,alive:true})
  }
 
  if(ci===0){
@@ -8088,7 +8215,95 @@ function furnishings(){
  origin(0,0)
  pathStones()
  painted=geometry.take()
+ intactWalkFoliage=walkFoliage?walkFoliage.slice():null
+ intactPainted=painted?painted.slice():null
  geometry=old
+}
+function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,strength=30){
+ if(!destructibleProps.length||!physics||!physics.available)return 0
+ const PROTO=physics.PROTO
+ let fMin=Infinity,fMax=0,sMin=Infinity,sMax=0,count=0
+ for(let i=0;i<destructibleProps.length;i++){
+  const pr=destructibleProps[i]
+  if(!pr.alive)continue
+  const dx=pr.x-cx,dy=pr.y-cy,dz=(pr.z+pr.ht*.5)-cz
+  const d=hypot(dx,dy,dz*.55)
+  if(d>radius)continue
+  pr.alive=false;count++
+  if(pr.fEnd>pr.fStart&&walkFoliage){
+   walkFoliage.fill(0,pr.fStart,pr.fEnd)
+   if(pr.fStart<fMin)fMin=pr.fStart;if(pr.fEnd>fMax)fMax=pr.fEnd
+  }
+  if(pr.sEnd>pr.sStart&&painted){
+   painted.fill(0,pr.sStart,pr.sEnd)
+   if(pr.sStart<sMin)sMin=pr.sStart;if(pr.sEnd>sMax)sMax=pr.sEnd
+  }
+  clearPropCircleFromWalk(pr.x,pr.y,pr.kind==='tree'?.26+pr.s*.02:.24)
+  // Compute physically authentic launch vector (Lapse Blue sucks INWARD, Reversal Red rockets AWAY!)
+  let vx=0,vy=0,vz=4
+  if(mode==='vortex'){
+   const tx=dirOrTarget?dirOrTarget[0]:cx,ty=dirOrTarget?dirOrTarget[1]:cy,tz=dirOrTarget?dirOrTarget[2]:cz
+   const px=tx-pr.x,py=ty-pr.y,pz=tz-(pr.z+2.5),pd=hypot(px,py,pz)||1
+   vx=(px/pd)*strength-(py/pd)*(strength*.45)
+   vy=(py/pd)*strength+(px/pd)*(strength*.45)
+   vz=(pz/pd)*strength*.8+7
+  }else if(mode==='repulse'){
+   const hasD=Array.isArray(dirOrTarget)&&hypot(dirOrTarget[0],dirOrTarget[1],dirOrTarget[2])<=1.5
+   const inv=1/(hypot(dx,dy)||1)
+   const rx=hasD?(dirOrTarget[0]*.72+dx*inv*.52):(dx*inv)
+   const ry=hasD?(dirOrTarget[1]*.72+dy*inv*.52):(dy*inv)
+   const rl=hypot(rx,ry)||1
+   vx=(rx/rl)*strength;vy=(ry/rl)*strength;vz=14+Math.random()*14
+  }else{
+   const inv=1/(hypot(dx,dy)||1)
+   vx=dx*inv*strength*(.6+Math.random()*.5);vy=dy*inv*strength*(.6+Math.random()*.5);vz=6+Math.random()*10
+  }
+  if(pr.kind==='tree'){
+   // Tumbling wooden trunk + 2 leafy canopy polyhedra + leaf burst particles!
+   physics.spawnBody({
+    protoId:PROTO.MASONRY_START,
+    pos:[pr.x,pr.y,pr.z+pr.ht*.55],
+    sx:.28,sy:.28,sz:max(1.1,pr.ht*.45),
+    vel:[vx,vy,vz],angVel:[(Math.random()-.5)*9,(Math.random()-.5)*9,(Math.random()-.5)*5],
+    mass:28,color:pr.trunkColor,kind:'debris',material:'brick',useCuboid:true
+   })
+   const cs=clamp(pr.s*.38,.65,1.85)
+   for(let c=0;c<2;c++){
+    physics.spawnBody({
+     protoId:PROTO.MASONRY_START+1+c,
+     pos:[pr.x+(c-.5)*cs,pr.y+(c-.5)*cs*.6,pr.z+pr.ht+cs*.6],
+     sx:cs,sy:cs,sz:cs*.85,
+     vel:[vx*(1.08+c*.12)+(Math.random()-.5)*5,vy*(1.08+c*.12)+(Math.random()-.5)*5,vz+3+c*2],
+     angVel:[(Math.random()-.5)*11,(Math.random()-.5)*11,(Math.random()-.5)*11],
+     mass:14,color:pr.leafColor,kind:'debris',material:'brick'
+    })
+   }
+   physics.spawnParticles(pr.x,pr.y,pr.z+pr.ht+1.2,8,pr.leafColor,{kind:0,speed:10,size:1.35,life:1.4,alpha:.62,spread:pr.s*.8})
+  }else{
+   // Snapped steel street-lamp pole + glowing shattered lantern head + electric sparks!
+   physics.spawnBody({
+    protoId:PROTO.CRATE,
+    pos:[pr.x,pr.y,pr.z+3.1],
+    sx:.16,sy:.16,sz:2.65,
+    vel:[vx*1.05,vy*1.05,vz+2],angVel:[(Math.random()-.5)*12,(Math.random()-.5)*12,(Math.random()-.5)*6],
+    mass:22,color:0x3a5056,kind:'debris',material:'concrete',useCuboid:true
+   })
+   physics.spawnBody({
+    protoId:PROTO.GLASS_START,
+    pos:[pr.x,pr.y,pr.z+6.3],
+    sx:.36,sy:.36,sz:.42,
+    vel:[vx*1.25+(Math.random()-.5)*6,vy*1.25+(Math.random()-.5)*6,vz+5],
+    angVel:[(Math.random()-.5)*16,(Math.random()-.5)*16,(Math.random()-.5)*16],
+    mass:8,color:0xffe6aa,emissive:1.8,faceTypeOverride:4,kind:'debris',material:'glass'
+   })
+   physics.spawnParticles(pr.x,pr.y,pr.z+6.2,10,0xffe488,{kind:2,speed:18,size:.65,life:.72,spread:.9})
+  }
+  if(count>=14)break
+ }
+ if(fMax>fMin&&engine&&engine.syncFoliage)engine.syncFoliage(fMin,fMax)
+ if(sMax>sMin&&engine&&engine.syncStreet)engine.syncStreet(sMin,sMax)
+ if(count>0)request()
+ return count
 }
 
 // The walk camera visits the same wall from both sides. Keep its tangent
@@ -8539,6 +8754,16 @@ uniform bool facadeBatch;
   const clampedEnd=min(endFloat,facadeEnd)
   g.bindBuffer(g.ARRAY_BUFFER,buildings.buf)
   g.bufferSubData(g.ARRAY_BUFFER,startFloat*4,geometry.subarray(startFloat,clampedEnd))
+ },syncFoliage(startFloat,endFloat){
+  if(!walkFoliage||endFloat<=startFloat||startFloat>=walkFoliage.length)return
+  const clampedEnd=min(endFloat,walkFoliage.length)
+  g.bindBuffer(g.ARRAY_BUFFER,foliage.buf)
+  g.bufferSubData(g.ARRAY_BUFFER,startFloat*4,walkFoliage.subarray(startFloat,clampedEnd))
+ },syncStreet(startFloat,endFloat){
+  if(!painted||endFloat<=startFloat||startFloat>=painted.length)return
+  const clampedEnd=min(endFloat,painted.length)
+  g.bindBuffer(g.ARRAY_BUFFER,street.buf)
+  g.bufferSubData(g.ARRAY_BUFFER,startFloat*4,painted.subarray(startFloat,clampedEnd))
  },dispose(){
  g.deleteRenderbuffer(depth);g.deleteFramebuffer(target)
  if(walkInst)walkInst.dispose()
@@ -9017,6 +9242,7 @@ function openWalk(p=null,opening=null,travel=false){
 function exitWalk(){
  if(!st.on)return
  stopTour()
+ if(flying)setFlying(false,false)
  st.on=false;loading=false;runId++;cancelAnimationFrame(animation);animation=0;resetInputs()
  if(physics){physics.hidePlayer();if(physics.hasActiveBodies())physics.wakeLoop()}
  landscapeRun++
@@ -9160,9 +9386,10 @@ const jumpButton=$('walkJump')
 jumpButton.onpointerdown=e=>{
  if(e.button!==0)return
  e.preventDefault()
- view.focus({preventScroll:true});jump()
+ view.focus({preventScroll:true});keys.add('Space');handleSpaceTap()
 }
-jumpButton.onclick=e=>{if(e.detail===0)jump()}
+jumpButton.onpointerup=jumpButton.onpointercancel=jumpButton.onpointerleave=()=>{keys.delete('Space')}
+jumpButton.onclick=e=>{if(e.detail===0)handleSpaceTap()}
 $('enterWalk').onclick=()=>openWalk(selected)
 dial.addEventListener('close',()=>{dial.classList.remove('walkDialog');if(st.on){view.focus({preventScroll:true});request()}})
 view.oncontextmenu=e=>e.preventDefault()
@@ -9295,9 +9522,10 @@ controls.onpointerup=controls.onlostpointercapture=controls.onpointercancel=e=>{
  if(joy!==e.pointerId)return
  joy=null;joyX=joyY=0;thumb.style.transform='none';request()
 }
-const keysMove=new Set(['KeyW','KeyA','KeyD','KeyS','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','KeyR','KeyF'])
+const keysMove=new Set(['KeyW','KeyA','KeyD','KeyS','ArrowLeft','ArrowRight','ArrowDown','ArrowUp','ShiftLeft','ShiftRight','ControlLeft','ControlRight','KeyR','KeyF'])
 document.addEventListener('keydown',e=>{
- if(!st.on||dial.open||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return
+ if(!st.on||dial.open||e.metaKey||e.altKey||e.isComposing)return
+ if(e.ctrlKey&&e.code!=='ControlLeft'&&e.code!=='ControlRight')return
  if(e.key==='Escape'){
   e.preventDefault()
   if(document.pointerLockElement===view){document.exitPointerLock();return}
@@ -9307,8 +9535,9 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Space'||e.key===' '){
  if(e.target?.tagName==='BUTTON'&&e.target!==jumpButton)return
  e.preventDefault()
- if(!e.repeat)jump()
- return
+ keys.add('Space')
+ if(!e.repeat)handleSpaceTap()
+ request();return
  }
  if(keysMove.has(e.code)){
  e.preventDefault();keys.add(e.code);request();return
@@ -9358,6 +9587,7 @@ walkBridge.request=request
 walkBridge.resize=()=>{if(st.on){resize();request()}}
 walkBridge.toast=toast
 walkBridge.syncBuildings=(s,e)=>{if(engine&&engine.syncBuildings)engine.syncBuildings(s,e)}
+walkBridge.destroyPropsInArea=destroyPropsInArea
 walkBridge.getPos=()=>[st.x,st.y,feet]
 walkBridge.raycast=(o,d)=>{
  const hit=surfaceHit(o[0],o[1],o[2],d[0],d[1],d[2],420)
@@ -9375,7 +9605,7 @@ walkBridge.raycastSurface=(o,d,maxD=280)=>{
 walkBridge.onCellsCleared=(place,cells)=>{clearCellsFromWalk(place,cells);request()}
 walkBridge.onDestroyed=(place,rec)=>{clearBuildingFromWalk(rec);request()}
 walkBridge.onRebuilt=()=>{restoreAllInWalk();request()}
-return {enter:openWalk,exit:exitWalk,get active(){return st.on},get position(){return [st.x,st.y,st.yaw,st.pitch]},get motion(){return {ground:floorZ(st.x,st.y),feet,eye:st.eye,verticalSpeed,airborne,altitude:relief.datum+floorZ(st.x,st.y)}},get ready(){return st.on&&!loading&&!!engine}}
+return {enter:openWalk,exit:exitWalk,get active(){return st.on},get position(){return [st.x,st.y,st.yaw,st.pitch]},get motion(){return {ground:floorZ(st.x,st.y),feet,eye:st.eye,verticalSpeed,airborne,flying,altitude:relief.datum+floorZ(st.x,st.y)}},get props(){let alive=0;for(const p of destructibleProps)if(p.alive)alive++;return {total:destructibleProps.length,alive,destroyed:destructibleProps.length-alive}},get ready(){return st.on&&!loading&&!!engine}}
 
 })();
 window.__hfutV2={physics,destruction,gameplay,audio:audioV2,walk,loadCampus,getCampusIndex:()=>ci,getPlaces:()=>places}
