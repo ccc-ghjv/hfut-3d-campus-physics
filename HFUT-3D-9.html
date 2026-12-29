@@ -656,7 +656,7 @@ body.walkFallback #perfHud{display:none}
 <button class="card" id="expand" data-icon="search" hidden>查找地点</button>
 <section id="control" aria-label="地图工具">
 <button class="card" id="compass" title="正北朝上"><div id="needle"><small>N</small><svg viewBox="0 0 42 42" style="stroke:none"><path d="M21 5 29 22 21 19 13 22Z" fill="#bb4234"/><path d="M21 37 29 22 21 25 13 22Z" fill="#648183"/><path d="M21 5 21 19 13 22Z" fill="#e7896c"/></svg></div></button>
-<div class="tools card"><button id="mode3" class="on" title="三维视角">3D</button><button id="mode2" title="俯视平面图">2D</button><button id="topo" aria-pressed="false" aria-keyshortcuts="H" title="显示地形图（H）">地形</button><button id="mapPhysBtn" aria-pressed="false" aria-keyshortcuts="P" title="物理拆迁与碰撞模式（P）">拆迁</button><button id="tags" class="on" data-icon="tag" title="显示或隐藏地名"></button></div>
+<div class="tools card"><button id="mode3" class="on" title="三维视角">3D</button><button id="mode2" title="俯视平面图">2D</button><button id="topo" aria-pressed="false" aria-keyshortcuts="H" title="显示地形图（H）">地形</button><!-- [Temporarily disabled: 3D overview map demolition mode hidden for performance] --><button id="mapPhysBtn" hidden aria-pressed="false" title="物理拆迁请进入第一人称体验">拆迁</button><button id="tags" class="on" data-icon="tag" title="显示或隐藏地名"></button></div>
 <div class="tools card"><button id="up" data-icon="plus" title="放大"></button><button id="down" data-icon="minus" title="缩小"></button><button id="home" data-icon="home" title="恢复全景"></button></div>
 <button class="card" id="spin" data-icon="rotate" title="环绕浏览"></button>
 </section>
@@ -7063,7 +7063,7 @@ wrap.onpointercancel=e=>{pointers.delete(e.pointerId);moving=true;paint()}
 wrap.onpointerleave=()=>{if(hover){hover=null;paint()}}
 function help(){
  $('dlg').querySelector('h2').textContent='地图说明';$('dlg').classList.remove('storyDlg');
- $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>v3.7 原著咒术拆迁（全模式实时计分 + 三模式弹窗）：</strong>点击「拆迁」或按 <strong>P</strong> 可在<strong>自由沙盒 / 精准定向 / 60 秒狂潮</strong>三种玩法中任选其一；左三为五条悟术式（<strong>1 顺转·苍、2 反转·赫、3 虚式·茈</strong>），右三为两面宿傩术式（<strong>4 世界斩、5 灶·开、6 伏魔御厨子</strong>），按 <strong>X</strong> 一键无损重建。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
+ $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>v3.8 原著咒术拆迁（全模式实时计分 + 声音开关 + PvZ 卡牌冷却）：</strong>请先点击右上角「第一人称」进入校园漫游，再点击「术式拆迁」或按 <strong>B</strong>，即可在<strong>自由沙盒 / 精准定向 / 60 秒狂潮</strong>三种玩法中任选其一并选择是否开启声音；左三为五条悟术式（<strong>1 顺转·苍、2 反转·赫、3 虚式·茈</strong>），右三为两面宿傩术式（<strong>4 世界斩、5 灶·开、6 伏魔御厨子</strong>），按 <strong>X</strong> 一键无损重建（3D 总览预览暂关闭拆迁以保证流畅度）。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 $('about').onclick=$('source').onclick=$('notice').onclick=help
@@ -7075,7 +7075,8 @@ document.addEventListener('keydown',e=>{
   return
  }
  if(walk.active||$('dlg').open||e.target===q)return
- if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&physics){e.preventDefault();if(physics.mapModeActive){physics.toggleMapMode(false)}else{openModePicker('map')}return}
+ // [Temporarily disabled: 3D overview map demolition mode disabled due to performance]
+ // if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&physics){e.preventDefault();if(physics.mapModeActive){physics.toggleMapMode(false)}else{openModePicker('map')}return}
  if(e.code==='F3'&&!e.repeat){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;if(physics)physics.updateHud();return}
  if(physics&&physics.mapModeActive&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   const mapTools={'1':'singularity','2':'c4','3':'cannon','4':'laser','5':'meteor','6':'domino'}
@@ -7240,6 +7241,7 @@ if(physics){
   if(modeModal)modeModal.hidden=true
  }
  openModePicker=(target='walk')=>{
+  if(target==='map')return // 3D overview map demolition temporarily disabled
   modePickerTarget=target
   if(document.pointerLockElement){try{document.exitPointerLock()}catch{}}
   if(gameplay){
@@ -7260,8 +7262,7 @@ if(physics){
  function enterDemolitionWithMode(mode){
   closeModePicker()
   if(modePickerTarget==='map'){
-   if(!physics.mapModeActive)physics.toggleMapMode(true)
-   if(gameplay)gameplay.setGameMode(mode)
+   return // 3D overview map demolition temporarily disabled
   }else{
    if(!physics.modeActive)physics.toggleWalkMode(true)
    if(gameplay)gameplay.setGameMode(mode)
@@ -7277,8 +7278,8 @@ if(physics){
  if($('gmSwitchBtn'))$('gmSwitchBtn').onclick=()=>openModePicker(walkBridge.active()?'walk':'map')
  if($('gmReplayBtn'))$('gmReplayBtn').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
  $('mapPhysBtn').onclick=()=>{
-  if(physics.mapModeActive){physics.toggleMapMode(false);return}
-  openModePicker('map')
+  // 3D overview map demolition temporarily disabled
+  if(physics.mapModeActive)physics.toggleMapMode(false)
  }
  $('mapPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
  $('mapPhysMute').onclick=()=>{if(audioV2){setSoundMuted(!audioV2.muted)}}
