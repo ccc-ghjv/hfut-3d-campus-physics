@@ -378,8 +378,8 @@ body.walkPhysOn #walk.landscapeFallback #touchHint,body.walkPhysOn #touchHint{di
 #walkPhysBar .factionSep{width:2px;align-self:stretch;margin:5px 2px;border-radius:2px;flex-shrink:0;background:linear-gradient(180deg,#3cc2ff 0%,#ffffffaa 50%,#ff4d2e 100%);opacity:.85}
 body.walkPhysOn #walkHints{display:none!important}
 body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 72px)}
-body.walkPhysOn #walkMessage{top:calc(var(--wtop) + 92px)}
-body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) + 144px)}
+body.walkPhysOn #walkMessage{top:calc(var(--wtop) + 150px)}
+body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) + 202px)}
 /* Collapsible Right-Edge Keybind Reference Panel */
 #walkKeybinds{position:absolute;right:var(--wedge);top:calc(var(--wtop) + 96px);z-index:6;width:214px;border-radius:13px;background:#0b1a25d9;color:#e6f2f5;backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 8px 26px #040d1552;pointer-events:auto;overflow:hidden;transition:width .18s ease}
 #walkKeybinds.collapsed{width:auto}
@@ -399,7 +399,7 @@ body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) 
 #walkDot.physAim::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff}
 #walkChargeWrap{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);width:74px;height:6px;border-radius:6px;background:#091720b8;border:1px solid #ffffff38;overflow:hidden;pointer-events:none;z-index:6}
 #walkChargeFill{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#f7b731;transition:background .12s}
-#walkTargetHp{position:absolute;left:50%;top:calc(var(--wtop) + 92px);transform:translateX(-50%);z-index:5;width:min(264px,74vw);padding:7px 12px 9px;border-radius:11px;background:#102632e3;color:#fff;backdrop-filter:blur(10px);border:1px solid #ffffff26;box-shadow:0 4px 16px #0b1c2640;pointer-events:none}
+#walkTargetHp{position:absolute;left:50%;top:calc(var(--wtop) + 148px);transform:translateX(-50%);z-index:5;width:min(264px,74vw);padding:7px 12px 9px;border-radius:11px;background:#102632e3;color:#fff;backdrop-filter:blur(10px);border:1px solid #ffffff26;box-shadow:0 4px 16px #0b1c2640;pointer-events:none}
 #walkTargetHp .hpRow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:5px}
 #walkTargetHp strong{font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #walkTargetPct{font-variant-numeric:tabular-nums;color:#c9f2e1;flex-shrink:0}
@@ -429,23 +429,21 @@ body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) 
 /* Perf & Game Mode Overlays */
 #perfHud{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:75;padding:4px 10px;border-radius:9px;background:#0d1f2ae6;color:#9cf2d6;font:600 11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;border:1px solid #ffffff26;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #00000038}
 body.walking #perfHud{left:18px;top:68px;transform:none}
-#gameModeHud{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:75;width:min(320px,calc(100vw - 32px));padding:9px 12px 10px;border-radius:13px;background:linear-gradient(155deg,#0d202ded 0%,#08141ef2 100%);color:#fff;border:1px solid #ffffff2b;backdrop-filter:blur(14px);box-shadow:0 8px 26px #040d1562;pointer-events:none}
-body.walking #gameModeHud{left:18px;right:auto;top:112px;transform:none;width:266px}
-#gameModeHud .gmTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
-#gameModeHud strong{font-size:12.5px;font-weight:700;color:#eef8f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#gameModeHud .gmBadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#206d67;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
-#gameModeHud .gmBadge.hot{background:linear-gradient(90deg,#e85d22,#ff911a);box-shadow:0 0 10px #ff781e66}
+#gameModeHud{position:fixed;left:50%;top:calc(var(--head) + 12px);transform:translateX(-50%);z-index:75;width:auto;min-width:290px;max-width:min(540px,calc(100vw - 32px));padding:7px 14px 8px;border-radius:14px;background:linear-gradient(180deg,#0c1e2be8 0%,#07131df2 100%);color:#fff;border:1px solid #ffffff2b;backdrop-filter:blur(14px);box-shadow:0 8px 28px #040d1566,inset 0 1px 0 #ffffff1a;pointer-events:none;text-align:center}
+body.walking #gameModeHud{left:50%;right:auto;top:112px;transform:translateX(-50%);min-width:300px;max-width:min(540px,calc(100vw - 440px))}
+#gameModeHud .gmMain{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:nowrap}
+#gameModeHud strong{font-size:12px;font-weight:750;color:#bce2e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:165px}
+#gameModeHud .gmScore{display:inline-flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
+#gameModeHud .gmScore b{font-size:25px;line-height:1.05;font-weight:900;letter-spacing:.4px;background:linear-gradient(180deg,#fffff6 0%,#ffd25a 65%,#ff9f24 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 6px #ff9d1c44)}
+#gameModeHud .gmScore small{font-size:11px;color:#b8d7d6;font-weight:650}
+#gameModeHud .gmBadge{font-size:11px;font-weight:750;padding:2px 8px;border-radius:99px;background:#1e736b;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+#gameModeHud .gmBadge.hot{background:linear-gradient(90deg,#e85d22,#ff911a);box-shadow:0 0 12px #ff781e77}
 #gameModeHud .gmBadge.win{background:#2ea06b}
 #gameModeHud .gmBadge.fail{background:#c83c31}
-#gameModeHud .gmScoreRow{display:flex;align-items:baseline;gap:8px;margin:2px 0 5px;flex-wrap:wrap}
-#gameModeHud .gmScore{display:inline-flex;align-items:baseline;gap:3px;font-variant-numeric:tabular-nums}
-#gameModeHud .gmScore b{font-size:24px;line-height:1.05;font-weight:850;letter-spacing:.3px;background:linear-gradient(180deg,#fffef5 0%,#ffd26a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-#gameModeHud .gmScore small{font-size:11px;color:#b8d7d6;font-weight:600}
-#gameModeHud .gmDelta{font-size:11px;font-weight:750;color:#ffe478;background:#ff8c1a2b;border:1px solid #ffb23855;padding:1px 6px;border-radius:6px;white-space:nowrap}
-#gameModeHud .gmActBtn{pointer-events:auto;margin-left:auto;height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:650;color:#e6f4f2;background:#ffffff1a;border:1px solid #ffffff2a;cursor:pointer;transition:background .15s}
+#gameModeHud .gmDelta{font-size:11px;font-weight:800;color:#ffe478;background:#ff8c1a2e;border:1px solid #ffb23866;padding:1px 6px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+#gameModeHud .gmActBtn{pointer-events:auto;height:22px;padding:0 8px;border-radius:6px;font-size:10.5px;font-weight:650;color:#e6f4f2;background:#ffffff1a;border:1px solid #ffffff2a;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .15s}
 #gameModeHud .gmActBtn:hover{background:#ffffff32;color:#fff}
-#gameModeHud .gmActBtn+#gmSwitchBtn{margin-left:4px}
-#gameModeHud .gmBody{font-size:11px;color:#bedad6;line-height:1.45;font-variant-numeric:tabular-nums}
+#gameModeHud .gmBody{margin-top:3px;font-size:11px;color:#b9d7d3;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Mode Selection Modal when entering Demolition Mode */
 #modeSelectModal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:16px;background:#050d14a6;backdrop-filter:blur(10px);pointer-events:auto}
 #modeSelectModal .msDialog{width:min(760px,100%);max-height:min(90dvh,620px);overflow-y:auto;border-radius:20px;padding:20px 22px 18px;background:linear-gradient(165deg,#0f2230f5 0%,#09151ff7 100%);color:#eef7f6;border:1px solid #ffffff28;box-shadow:0 22px 64px #02080ec2}
@@ -471,9 +469,9 @@ body.walking #gameModeHud{left:18px;right:auto;top:112px;transform:none;width:26
 #modeSelectModal.rotatedModal .msName{font-size:14px}
 #modeSelectModal.rotatedModal .msDesc,#modeSelectModal.rotatedModal .msRule{font-size:10.5px;line-height:1.4}
 #modeSelectModal.rotatedModal .msGo{height:28px;font-size:11.5px}
-body.walkFallback #gameModeHud{left:calc(100vw - 88px);top:12px;right:auto;width:228px;transform:rotate(90deg);transform-origin:top left;padding:5px 9px}
-body.walkFallback #gameModeHud .gmScore b{font-size:16px}
-body.walkFallback #gameModeHud .gmBody{font-size:10px}
+body.walkFallback #gameModeHud{left:calc(100vw - 84px);top:50dvh;right:auto;min-width:210px;max-width:min(380px,calc(100dvh - 280px));transform:rotate(90deg) translateX(-50%);transform-origin:top left;padding:4px 10px 5px}
+body.walkFallback #gameModeHud .gmScore b{font-size:17px}
+body.walkFallback #gameModeHud .gmBody{font-size:9.5px}
 @media(max-width:700px){
  #modeSelectModal:not(.rotatedModal) .msGrid{grid-template-columns:1fr;gap:9px}
  #modeSelectModal:not(.rotatedModal) .msCard{padding:12px}
@@ -513,13 +511,15 @@ body.walkFallback #gameModeHud .gmBody{font-size:10px}
  #walkPhysBar .sName{font-size:11.5px}
  #walkPhysBar .sSub,#walkPhysBar kbd,#walkPhysBar .wheelHint{display:none}
  #walkKeybinds{display:none!important}
- #walkTargetHp{top:calc(var(--wtop) + 78px);width:min(230px,56%)}
+ #walkTargetHp{top:calc(var(--wtop) + 126px);width:min(230px,56%)}
  #perfHud{left:50%;transform:translateX(-50%);top:calc(var(--head) + 56px);bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
- body.walking #perfHud{left:50%;transform:translateX(-50%);top:88px;bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
- #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--head) + 56px);width:min(280px,calc(100% - 24px));padding:6px 10px}
- body.walking #gameModeHud{left:12px;right:auto;transform:none;top:88px;width:min(238px,calc(100vw - 140px));padding:6px 9px}
- body.walking #gameModeHud .gmScore b{font-size:17px}
- body.walking #gameModeHud .gmBody{font-size:10px}
+ body.walking #perfHud{left:50%;transform:translateX(-50%);top:134px;bottom:auto;font-size:10px;padding:3px 8px;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+ #gameModeHud{left:50%;right:auto;transform:translateX(-50%);top:calc(var(--head) + 56px);min-width:220px;max-width:min(360px,calc(100vw - 24px));padding:5px 10px 6px}
+ body.walking #gameModeHud{left:50%;right:auto;transform:translateX(-50%);top:86px;min-width:210px;max-width:min(390px,calc(100vw - 270px));padding:4px 10px 5px}
+ body.walking #gameModeHud .gmMain{gap:6px}
+ body.walking #gameModeHud .gmScore b{font-size:18px}
+ body.walking #gameModeHud strong{font-size:11px;max-width:110px}
+ body.walking #gameModeHud .gmBody{font-size:9.5px}
  body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 46px)}
 }
 @media(max-width:640px){
@@ -527,8 +527,8 @@ body.walkFallback #gameModeHud .gmBody{font-size:10px}
  #walk:not(.landscapeFallback) #walkPhysTools{top:calc(var(--wtop) + 46px);max-width:calc(100% - 20px)}
  body.walkPhysOn #walk:not(.landscapeFallback) #walkHeading{top:calc(var(--wtop) + 84px)}
  body.walkPhysOn #walk:not(.landscapeFallback) #walkRadar{top:calc(var(--wtop) + 84px)}
- body.walkPhysOn #walk:not(.landscapeFallback) #walkTargetHp{top:calc(var(--wtop) + 120px);width:min(220px,calc(100% - 28px))}
- body.walking:not(.walkFallback) #gameModeHud{left:12px;top:132px;width:min(224px,calc(100vw - 148px))}
+ body.walkPhysOn #walk:not(.landscapeFallback) #walkTargetHp{top:calc(var(--wtop) + 178px);width:min(220px,calc(100% - 28px))}
+ body.walking:not(.walkFallback) #gameModeHud{left:50%;transform:translateX(-50%);top:132px;min-width:220px;max-width:calc(100vw - 24px)}
  #walk:not(.landscapeFallback) #walkPhysBar{left:10px;right:10px;transform:none;max-width:none;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-between;padding:4px}
  #walk:not(.landscapeFallback) #walkPhysBar button.skillSlot{flex:1;padding:0 4px 0 7px;height:38px}
  #walk:not(.landscapeFallback) #walkPhysBar .sName{font-size:11px}
@@ -625,8 +625,7 @@ body.walkFallback #perfHud{display:none}
 <div id="skillCutIn" aria-hidden="true"><div class="cutTitle" id="cutTitle"></div><div class="cutSub" id="cutSub"></div></div>
 <div id="perfHud" hidden aria-live="off">Rapier3D WASM 初始化中…</div>
 <aside id="gameModeHud" hidden aria-live="polite">
- <div class="gmTop"><strong id="gmTitle">自由沙盒</strong><span id="gmBadge" class="gmBadge">畅玩计分</span></div>
- <div class="gmScoreRow"><span class="gmScore"><b id="gmScoreVal">0</b><small>分</small></span><span id="gmDelta" class="gmDelta" hidden></span><button type="button" id="gmReplayBtn" class="gmActBtn" hidden>再来一局</button><button type="button" id="gmSwitchBtn" class="gmActBtn" title="切换拆迁玩法模式">换模式</button></div>
+ <div class="gmMain"><strong id="gmTitle">自由沙盒</strong><span class="gmScore"><b id="gmScoreVal">0</b><small>分</small></span><span id="gmDelta" class="gmDelta" hidden></span><span id="gmBadge" class="gmBadge">畅玩计分</span><button type="button" id="gmReplayBtn" class="gmActBtn" hidden>再来一局</button><button type="button" id="gmSwitchBtn" class="gmActBtn" title="切换拆迁玩法模式">换模式</button></div>
  <div class="gmBody" id="gmBody"></div>
 </aside>
 <div id="modeSelectModal" hidden role="dialog" aria-modal="true" aria-labelledby="msModalTitle">
@@ -8407,13 +8406,22 @@ function furnishings(){
 function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,strength=30){
  if(!destructibleProps.length||!physics||!physics.available)return 0
  const PROTO=physics.PROTO
- let fMin=Infinity,fMax=0,sMin=Infinity,sMax=0,count=0
+ const hits=[]
  for(let i=0;i<destructibleProps.length;i++){
   const pr=destructibleProps[i]
   if(!pr.alive)continue
   const dx=pr.x-cx,dy=pr.y-cy,dz=(pr.z+pr.ht*.5)-cz
   const d=hypot(dx,dy,dz*.55)
-  if(d>radius)continue
+  if(d<=radius)hits.push({pr,dx,dy,dz,d})
+ }
+ if(!hits.length)return 0
+ // Sort closest-first so nearest trees & lamps get full tumbling Rapier3D rigid bodies, while 100% of props inside the blast are cleanly destroyed!
+ if(hits.length>16)hits.sort((a,b)=>a.d-b.d)
+ let fMin=Infinity,fMax=0,sMin=Infinity,sMax=0,count=0,spawnedBodies=0,particleBursts=0
+ const maxBodies=mode==='fuga'?18:14
+ const maxParticleBursts=mode==='fuga'?28:18
+ for(let i=0;i<hits.length;i++){
+  const {pr,dx,dy}=hits[i]
   pr.alive=false;count++
   if(pr.fEnd>pr.fStart&&walkFoliage){
    walkFoliage.fill(0,pr.fStart,pr.fEnd)
@@ -8425,7 +8433,7 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
   }
   clearPropCircleFromWalk(pr.x,pr.y,pr.kind==='tree'?.26+pr.s*.02:.24)
   if(pr.kind==='tree'&&physics.removeTreeColliderAt)physics.removeTreeColliderAt(pr.x,pr.y,2.2)
-  // Compute physically authentic launch vector (Lapse Blue sucks INWARD, Reversal Red rockets AWAY!)
+  // Compute physically authentic launch vector (Lapse Blue sucks INWARD, Reversal Red rockets AWAY, Fuga blasts outward & incinerates!)
   let vx=0,vy=0,vz=4
   if(mode==='vortex'){
    const tx=dirOrTarget?dirOrTarget[0]:cx,ty=dirOrTarget?dirOrTarget[1]:cy,tz=dirOrTarget?dirOrTarget[2]:cz
@@ -8444,47 +8452,56 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
    const inv=1/(hypot(dx,dy)||1)
    vx=dx*inv*strength*(.6+Math.random()*.5);vy=dy*inv*strength*(.6+Math.random()*.5);vz=6+Math.random()*10
   }
-  if(pr.kind==='tree'){
-   // Tumbling wooden trunk + 2 leafy canopy polyhedra + leaf burst particles!
-   physics.spawnBody({
-    protoId:PROTO.MASONRY_START,
-    pos:[pr.x,pr.y,pr.z+pr.ht*.55],
-    sx:.28,sy:.28,sz:max(1.1,pr.ht*.45),
-    vel:[vx,vy,vz],angVel:[(Math.random()-.5)*9,(Math.random()-.5)*9,(Math.random()-.5)*5],
-    mass:28,color:pr.trunkColor,kind:'debris',material:'brick',useCuboid:true
-   })
-   const cs=clamp(pr.s*.38,.65,1.85)
-   for(let c=0;c<2;c++){
+  if(spawnedBodies<maxBodies){
+   spawnedBodies++
+   if(pr.kind==='tree'){
     physics.spawnBody({
-     protoId:PROTO.MASONRY_START+1+c,
-     pos:[pr.x+(c-.5)*cs,pr.y+(c-.5)*cs*.6,pr.z+pr.ht+cs*.6],
-     sx:cs,sy:cs,sz:cs*.85,
-     vel:[vx*(1.08+c*.12)+(Math.random()-.5)*5,vy*(1.08+c*.12)+(Math.random()-.5)*5,vz+3+c*2],
-     angVel:[(Math.random()-.5)*11,(Math.random()-.5)*11,(Math.random()-.5)*11],
-     mass:14,color:pr.leafColor,kind:'debris',material:'brick'
+     protoId:PROTO.MASONRY_START,
+     pos:[pr.x,pr.y,pr.z+pr.ht*.55],
+     sx:.28,sy:.28,sz:max(1.1,pr.ht*.45),
+     vel:[vx,vy,vz],angVel:[(Math.random()-.5)*9,(Math.random()-.5)*9,(Math.random()-.5)*5],
+     mass:28,color:mode==='fuga'?0x2a1d18:pr.trunkColor,kind:'debris',material:'brick',useCuboid:true
+    })
+    const cs=clamp(pr.s*.38,.65,1.85)
+    for(let c=0;c<2;c++){
+     physics.spawnBody({
+      protoId:PROTO.MASONRY_START+1+c,
+      pos:[pr.x+(c-.5)*cs,pr.y+(c-.5)*cs*.6,pr.z+pr.ht+cs*.6],
+      sx:cs,sy:cs,sz:cs*.85,
+      vel:[vx*(1.08+c*.12)+(Math.random()-.5)*5,vy*(1.08+c*.12)+(Math.random()-.5)*5,vz+3+c*2],
+      angVel:[(Math.random()-.5)*11,(Math.random()-.5)*11,(Math.random()-.5)*11],
+      mass:14,color:mode==='fuga'?0x4a2414:pr.leafColor,kind:'debris',material:'brick'
+     })
+    }
+   }else{
+    physics.spawnBody({
+     protoId:PROTO.CRATE,
+     pos:[pr.x,pr.y,pr.z+3.1],
+     sx:.16,sy:.16,sz:2.65,
+     vel:[vx*1.05,vy*1.05,vz+2],angVel:[(Math.random()-.5)*12,(Math.random()-.5)*12,(Math.random()-.5)*6],
+     mass:22,color:0x3a5056,kind:'debris',material:'concrete',useCuboid:true
+    })
+    physics.spawnBody({
+     protoId:PROTO.GLASS_START,
+     pos:[pr.x,pr.y,pr.z+6.3],
+     sx:.36,sy:.36,sz:.42,
+     vel:[vx*1.25+(Math.random()-.5)*6,vy*1.25+(Math.random()-.5)*6,vz+5],
+     angVel:[(Math.random()-.5)*16,(Math.random()-.5)*16,(Math.random()-.5)*16],
+     mass:8,color:0xffe6aa,emissive:1.8,faceTypeOverride:4,kind:'debris',material:'glass'
     })
    }
-   physics.spawnParticles(pr.x,pr.y,pr.z+pr.ht+1.2,8,pr.leafColor,{kind:0,speed:10,size:1.35,life:1.4,alpha:.62,spread:pr.s*.8})
-  }else{
-   // Snapped steel street-lamp pole + glowing shattered lantern head + electric sparks!
-   physics.spawnBody({
-    protoId:PROTO.CRATE,
-    pos:[pr.x,pr.y,pr.z+3.1],
-    sx:.16,sy:.16,sz:2.65,
-    vel:[vx*1.05,vy*1.05,vz+2],angVel:[(Math.random()-.5)*12,(Math.random()-.5)*12,(Math.random()-.5)*6],
-    mass:22,color:0x3a5056,kind:'debris',material:'concrete',useCuboid:true
-   })
-   physics.spawnBody({
-    protoId:PROTO.GLASS_START,
-    pos:[pr.x,pr.y,pr.z+6.3],
-    sx:.36,sy:.36,sz:.42,
-    vel:[vx*1.25+(Math.random()-.5)*6,vy*1.25+(Math.random()-.5)*6,vz+5],
-    angVel:[(Math.random()-.5)*16,(Math.random()-.5)*16,(Math.random()-.5)*16],
-    mass:8,color:0xffe6aa,emissive:1.8,faceTypeOverride:4,kind:'debris',material:'glass'
-   })
-   physics.spawnParticles(pr.x,pr.y,pr.z+6.2,10,0xffe488,{kind:2,speed:18,size:.65,life:.72,spread:.9})
   }
-  if(count>=14)break
+  if(particleBursts<maxParticleBursts){
+   particleBursts++
+   if(mode==='fuga'){
+    physics.spawnParticles(pr.x,pr.y,pr.z+pr.ht*.85,5,0xff6a14,{kind:1,speed:16,size:2.1,life:.85,alpha:.72,gravityScale:-.22,spread:pr.s*.7})
+    physics.spawnParticles(pr.x,pr.y,pr.z+pr.ht,4,0xffe478,{kind:2,speed:24,size:.75,life:.95,spread:.9})
+   }else if(pr.kind==='tree'){
+    physics.spawnParticles(pr.x,pr.y,pr.z+pr.ht+1.2,7,pr.leafColor,{kind:0,speed:10,size:1.35,life:1.35,alpha:.62,spread:pr.s*.8})
+   }else{
+    physics.spawnParticles(pr.x,pr.y,pr.z+6.2,8,0xffe488,{kind:2,speed:18,size:.65,life:.72,spread:.9})
+   }
+  }
  }
  if(fMax>fMin&&engine&&engine.syncFoliage)engine.syncFoliage(fMin,fMax)
  if(sMax>sMin&&engine&&engine.syncStreet)engine.syncStreet(sMin,sMax)
