@@ -252,5 +252,10 @@
   1. **严禁把空中碎屑烘焙进静态 VBO**：`trimDynamicBudget()` 满额淘汰时绝不能按 `age > 3.5` 直接调用 `bakeEntryToStatic()`，必须校验 `isGroundedForBake()`（已休眠 + 贴地距离 `<= 1.45m`），未着地的满额直接回收最老远端碎片，避免把飞在半空的碎屑永久冻成“空中雕塑”。
   2. **静态废墟动态反烘焙（`unbakeInRadius`）**：为每个烘焙进 `bakedVerts` 的碎片保留轻量 `bakedRecords` 元数据；当「苍」吸引或「赫」斥力作用时，实时把半径内已烘焙的地面碎石清零顶点并还原为活体 Rapier3D 刚体，彻底解决“落定一会儿就吸不动/吹不动”的痛点。
   3. **消除悬空伪障碍与休眠残留**：拆除建筑单元格或摧毁树木时同步移除对应 Rapier 静态碰撞体并唤醒周围刚体（`wakeDynamicNear`），移除容易悬空卡在破口外的静态 `rimVisual` 假碎块，并在 `step()` 中用向下射线看门狗自动唤醒任何失去下方支撑的空中休眠刚体。
+- **根治 Windows/Chromium 第一人称 Pointer Lock 视角随机乱跳**：
+  1. 优先请求原始无加速鼠标输入：`view.requestPointerLock({ unadjustedMovement: true })`（不支持时平滑回退默认调用），避开 Windows DPI 缩放下的光标居中瞬移毛刺。
+  2. 锁定瞬间（`pointerlockchange` 后 `90ms` 内）丢弃浏览器自动居中产生的首帧伪偏移；并在 `mousemove` 中过滤单帧 `|dx|>200 / |dy|>160` 及突发性光标回弹尖峰。
+  3. 消除左键点击触发 `requestPointerLock` 与 `onpointermove` 拖拽状态之间的竞态（`pointerLockPending` 期间禁用拖拽转头），并将相机受击震屏由纯随机白噪改为平滑多频阻尼正弦振荡。
+
 
 

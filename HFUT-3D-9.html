@@ -8875,7 +8875,7 @@ function walkSoft(c){
 }
 
 
-let noticeTimer=0,readTarget=null,prevMap=0,lastGPU=null,lastCampusSeq=0,paused=false,pointerLockEnteredAt=0,landscapeRun=0
+let noticeTimer=0,readTarget=null,prevMap=0,lastGPU=null,lastCampusSeq=0,paused=false,pointerLockEnteredAt=0,pointerLockPending=false,smoothLookDelta=0,landscapeRun=0
 const controls=$('walkPad'),thumb=controls.querySelector('div')
 const gpu=view.getContext('webgl',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false})
 function toast(message,time=2300){
@@ -9192,7 +9192,9 @@ function lookPoint(x,y){
  const r=view.getBoundingClientRect();return [x-r.left,y-r.top]
 }
 function turnView(dx,dy){
+ if(!Number.isFinite(dx)||!Number.isFinite(dy)||!st.w)return
  if(container.classList.contains('landscapeFallback'))[dx,dy]=[dy,-dx]
+ dx=clamp(dx,-140,140);dy=clamp(dy,-110,110)
  const sensitivity=2.75/min(1200,max(440,st.w))
  st.yaw=normalize(st.yaw+dx*sensitivity)
  st.pitch=clamp(st.pitch-dy*sensitivity,-1.22,1.28)
@@ -9410,12 +9412,24 @@ view.onpointerdown=e=>{
   return
  }
  if(loading||held||e.button>0&&e.button!==2)return
- view.focus({preventScroll:true});view.setPointerCapture(e.pointerId)
+ view.focus({preventScroll:true})
+ if(e.pointerType==='mouse'&&e.button===0&&!touchDevice()&&view.requestPointerLock){
+  // Request raw unadjusted mouse input (prevents Windows DPI cursor-warp jumps) without triggering held-drag race!
+  pointerLockPending=true
+  setTimeout(()=>{pointerLockPending=false},280)
+  try{
+   const result=view.requestPointerLock({unadjustedMovement:true})
+   if(result?.catch)result.catch(()=>{
+    try{const r2=view.requestPointerLock();if(r2?.catch)r2.catch(()=>{pointerLockPending=false})}catch{pointerLockPending=false}
+   })
+  }catch{
+   try{const r2=view.requestPointerLock();if(r2?.catch)r2.catch(()=>{pointerLockPending=false})}catch{pointerLockPending=false}
+  }
+  return
+ }
+ view.setPointerCapture(e.pointerId)
  held={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false,button:e.button}
  view.classList.add('grabbing')
- if(e.pointerType==='mouse'&&e.button===0&&!touchDevice()&&view.requestPointerLock){
-  try{const result=view.requestPointerLock();if(result?.catch)result.catch(()=>{})}catch{}
- }
 }
 let lastWheelSwitchAt=0
 function handleWalkWheel(e){
@@ -9442,11 +9456,15 @@ if(kbToggleBtn){
  if(innerWidth<=900||touchDevice())setKeybindsCollapsed(true)
 }
 view.onpointermove=e=>{
+ if(document.pointerLockElement===view||pointerLockPending){held=null;view.classList.remove('grabbing');return}
  if(held?.id!==e.pointerId)return
  let x=e.clientX,y=e.clientY
  if(!held.moved&&hypot(x-held.startX,y-held.startY)<4)return
- turnView(x-held.x,y-held.y)
- held.x=x;held.y=y;held.moved=true;request()
+ const dx=x-held.x,dy=y-held.y
+ held.x=x;held.y=y;held.moved=true
+ // Reject impossible single-frame pointer teleport jumps
+ if(abs(dx)>180||abs(dy)>180)return
+ turnView(dx,dy)
 }
 view.onpointerup=e=>{
  if(document.pointerLockElement===view&&e.button===0&&gameplay&&gameplay.charging){
@@ -9488,17 +9506,32 @@ view.onclick=e=>{
  if(physics&&physics.modeActive)return
  if(document.pointerLockElement===view&&performance.now()-pointerLockEnteredAt>400&&e.button===0&&readTarget)displayInfo(readTarget)
 }
+let lastLookAt=0
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==view||!st.on||dial.open)return
- turnView(e.movementX,e.movementY)
+ const now=performance.now()
+ // Ignore initial 90ms settle window right after pointer lock engages (Chromium center-warp artifact!)
+ if(now-pointerLockEnteredAt<90)return
+ const dx=e.movementX,dy=e.movementY
+ if(!Number.isFinite(dx)||!Number.isFinite(dy))return
+ if(now-lastLookAt>180)smoothLookDelta=0
+ lastLookAt=now
+ const mag=hypot(dx,dy)
+ // Reject Windows/Chromium Pointer Lock cursor-recenter glitch spikes (sudden +/-200..1500px warps!)
+ if(abs(dx)>200||abs(dy)>160)return
+ if(mag>145&&smoothLookDelta<12){smoothLookDelta=24;return}
+ smoothLookDelta=smoothLookDelta*.72+mag*.28
+ turnView(dx,dy)
 })
 document.addEventListener('pointerlockchange',()=>{
  const locked=document.pointerLockElement===view
+ pointerLockPending=false
+ smoothLookDelta=0
  view.classList.toggle('pointerLocked',locked)
  if(locked){pointerLockEnteredAt=performance.now();held=null;view.classList.remove('grabbing');toast('鼠标已锁定 · Esc 释放鼠标',2400)}
  else{if(gameplay&&gameplay.charging)gameplay.releaseCharge([st.x,st.y,st.eye+st.bob],faceRay(st.w*.5,st.h*.5));held=null;view.classList.remove('grabbing');if(st.on)request()}
 })
-document.addEventListener('pointerlockerror',()=>toast('鼠标锁定不可用，可按住画面拖动转头'))
+document.addEventListener('pointerlockerror',()=>{pointerLockPending=false;toast('鼠标锁定不可用，可按住画面拖动转头')})
 function joystick(e){
  let x,y,r
  if(container.classList.contains('landscapeFallback')){
