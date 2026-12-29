@@ -486,6 +486,20 @@ body.walking #gameModeHud{left:50%;right:auto;top:112px;transform:translateX(-50
 #modeSelectModal .msHead p{font-size:12.5px;color:#a8cad0;margin-top:4px;line-height:1.5}
 #modeSelectModal .msClose{width:32px;height:32px;border-radius:9px;background:#ffffff14;color:#d6ecec;font-size:18px;line-height:1;flex-shrink:0}
 #modeSelectModal .msClose:hover{background:#ffffff2b;color:#fff}
+#modeSelectModal .msSoundBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;padding:9px 13px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff1c}
+#modeSelectModal .msSoundInfo{display:flex;align-items:center;gap:9px;min-width:0}
+#modeSelectModal .msSoundIcon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#1ea68d26;color:#62e8cb;flex-shrink:0;transition:background .15s,color .15s}
+#modeSelectModal .msSoundIcon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#modeSelectModal .msSoundBar.isMuted .msSoundIcon{background:#ffffff14;color:#9eb5be}
+#modeSelectModal .msSoundBar.isMuted .sndWave{opacity:.16}
+#modeSelectModal .msSoundTxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+#modeSelectModal .msSoundTxt b{font-size:13px;font-weight:750;color:#fff;line-height:1.25}
+#modeSelectModal .msSoundTxt small{font-size:11px;color:#9ec0c7;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modeSelectModal .msSoundSeg{display:flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:#061019b8;border:1px solid #ffffff1a;flex-shrink:0}
+#modeSelectModal .msSoundOpt{height:30px;padding:0 12px;border-radius:7px;font-size:12px;font-weight:700;color:#a9c7cf;background:transparent;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+#modeSelectModal .msSoundOpt:hover{color:#fff;background:#ffffff12}
+#modeSelectModal .msSoundOpt.on[data-sound-opt="on"]{background:linear-gradient(135deg,#1ca389,#167d70);color:#fff;box-shadow:0 2px 10px #1ca38955}
+#modeSelectModal .msSoundOpt.on[data-sound-opt="off"]{background:linear-gradient(135deg,#5a6f7c,#3e505c);color:#fff;box-shadow:0 2px 8px #00000044}
 #modeSelectModal .msGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 #modeSelectModal .msCard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:15px 14px 14px;border-radius:15px;background:#ffffff0c;border:1px solid #ffffff20;color:#e8f4f5;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .18s ease}
 #modeSelectModal .msCard:hover,#modeSelectModal .msCard:focus-visible{transform:translateY(-3px);border-color:var(--mc,#35c2a8);background:color-mix(in srgb,var(--mc,#35c2a8) 16%,#0d1e2b);box-shadow:0 10px 28px color-mix(in srgb,var(--mc,#35c2a8) 32%,transparent)}
@@ -496,9 +510,14 @@ body.walking #gameModeHud{left:50%;right:auto;top:112px;transform:translateX(-50
 #modeSelectModal .msGo{width:100%;margin-top:4px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:750;background:var(--mc,#1f8d7a);color:#fff}
 #modeSelectModal.rotatedModal{width:100dvh;height:100dvw;inset:auto;left:100vw;top:0;transform:rotate(90deg);transform-origin:top left;padding:10px}
 #modeSelectModal.rotatedModal .msDialog{max-height:calc(100dvw - 20px);padding:10px 14px}
-#modeSelectModal.rotatedModal .msHead{margin-bottom:8px}
+#modeSelectModal.rotatedModal .msHead{margin-bottom:6px}
 #modeSelectModal.rotatedModal .msHead h2{font-size:15.5px}
 #modeSelectModal.rotatedModal .msHead p{font-size:11px;margin-top:2px}
+#modeSelectModal.rotatedModal .msSoundBar{margin-bottom:7px;padding:5px 10px;border-radius:10px}
+#modeSelectModal.rotatedModal .msSoundIcon{width:24px;height:24px}
+#modeSelectModal.rotatedModal .msSoundTxt b{font-size:11.5px}
+#modeSelectModal.rotatedModal .msSoundTxt small{display:none}
+#modeSelectModal.rotatedModal .msSoundOpt{height:24px;padding:0 9px;font-size:11px}
 #modeSelectModal.rotatedModal .msCard{padding:9px 10px;gap:4px}
 #modeSelectModal.rotatedModal .msName{font-size:14px}
 #modeSelectModal.rotatedModal .msDesc,#modeSelectModal.rotatedModal .msRule{font-size:10.5px;line-height:1.4}
@@ -509,12 +528,18 @@ body.walkFallback #gameModeHud .gmBody{font-size:9.5px}
 @media(max-width:700px){
  #modeSelectModal:not(.rotatedModal) .msGrid{grid-template-columns:1fr;gap:9px}
  #modeSelectModal:not(.rotatedModal) .msCard{padding:12px}
+ #modeSelectModal:not(.rotatedModal) .msSoundBar{flex-wrap:wrap;gap:8px;padding:8px 10px}
 }
 @media(max-height:520px){
  #modeSelectModal .msDialog{padding:12px 14px}
- #modeSelectModal .msHead{margin-bottom:8px}
+ #modeSelectModal .msHead{margin-bottom:6px}
  #modeSelectModal .msHead h2{font-size:15.5px}
  #modeSelectModal .msHead p{font-size:11px;margin-top:2px}
+ #modeSelectModal .msSoundBar{margin-bottom:7px;padding:5px 10px}
+ #modeSelectModal .msSoundIcon{width:24px;height:24px}
+ #modeSelectModal .msSoundTxt b{font-size:11.5px}
+ #modeSelectModal .msSoundTxt small{display:none}
+ #modeSelectModal .msSoundOpt{height:24px;padding:0 9px;font-size:11px}
  #modeSelectModal .msCard{padding:10px;gap:5px}
  #modeSelectModal .msName{font-size:14px}
  #modeSelectModal .msDesc,#modeSelectModal .msRule{font-size:11px;line-height:1.42}
@@ -679,6 +704,16 @@ body.walkFallback #perfHud{display:none}
   <div class="msHead">
    <div><h2 id="msModalTitle">选择术式拆迁模式</h2><p>三种玩法均配备实时破坏计分与最高分纪录；左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子）。</p></div>
    <button type="button" class="msClose" id="msCloseBtn" aria-label="取消">×</button>
+  </div>
+  <div class="msSoundBar" id="msSoundBar">
+   <div class="msSoundInfo">
+    <span class="msSoundIcon" id="msSoundIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="sndWave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+    <span class="msSoundTxt"><b>声音设置</b><small id="msSoundSub">开启原声动漫台词与多材质破坏音效（进入后也可随时切换）</small></span>
+   </div>
+   <div class="msSoundSeg" role="group" aria-label="是否开启声音">
+    <button type="button" class="msSoundOpt on" data-sound-opt="on" aria-pressed="true">开启声音</button>
+    <button type="button" class="msSoundOpt" data-sound-opt="off" aria-pressed="false">静音模式</button>
+   </div>
   </div>
   <div class="msGrid">
    <button type="button" class="msCard" style="--mc:#1ea68d" data-pick-mode="sandbox">
@@ -7168,11 +7203,30 @@ const gameplay=(physics&&destruction&&audioV2&&window.CampusGameplay)?window.Cam
  setVoidDomain:(on)=>{voidDomainActive=!!on;syncDomainOverlay()}
 }):null
 if(physics){
+ try{if(audioV2&&localStorage.getItem('hfut3d_sound_muted')==='1')audioV2.setMuted(true)}catch{}
  const syncMuteLabels=()=>{
   if(!audioV2)return
   const m=audioV2.muted
   $('mapPhysMute').textContent=m?'音:关':'音:开'
   $('walkPhysMute').textContent=m?'音:关':'音:开'
+  const bar=$('msSoundBar'),sub=$('msSoundSub')
+  if(bar)bar.classList.toggle('isMuted',m)
+  if(sub)sub.textContent=m?'已设为静音，仅保留视觉特效与物理破坏（进入后可随时开启）':'开启原声动漫台词与多材质破坏音效（进入后也可随时切换）'
+  for(const b of document.querySelectorAll('[data-sound-opt]')){
+   const active=(b.dataset.soundOpt==='off')===m
+   b.classList.toggle('on',active)
+   b.setAttribute('aria-pressed',String(active))
+  }
+ }
+ const setSoundMuted=(m)=>{
+  if(!audioV2)return
+  audioV2.setMuted(m)
+  try{localStorage.setItem('hfut3d_sound_muted',m?'1':'0')}catch{}
+  syncMuteLabels()
+ }
+ syncMuteLabels()
+ for(const b of document.querySelectorAll('[data-sound-opt]')){
+  b.onclick=()=>setSoundMuted(b.dataset.soundOpt==='off')
  }
  const togglePerf=()=>{
   const el=$('perfHud')
@@ -7197,6 +7251,7 @@ if(physics){
    if(rm)rm.textContent=`最高纪录：${s.bestRampage.toLocaleString()} 分`
   }
   if(modeModal){
+   syncMuteLabels()
    const rot=$('walk')?.classList.contains('landscapeFallback')&&target==='walk'
    modeModal.classList.toggle('rotatedModal',!!rot)
    modeModal.hidden=false
@@ -7226,7 +7281,7 @@ if(physics){
   openModePicker('map')
  }
  $('mapPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
- $('mapPhysMute').onclick=()=>{if(audioV2){audioV2.toggleMute();syncMuteLabels()}}
+ $('mapPhysMute').onclick=()=>{if(audioV2){setSoundMuted(!audioV2.muted)}}
  $('walkPhysBtn').onclick=()=>{
   $('walkPhysBtn').blur()
   if(physics.modeActive){
@@ -7239,7 +7294,7 @@ if(physics){
   openModePicker('walk')
  }
  $('walkPhysClear').onclick=()=>{if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild()}
- $('walkPhysMute').onclick=()=>{if(audioV2){const m=audioV2.toggleMute();syncMuteLabels();walkBridge.toast(m?'已静音物理音效':'已开启多材质物理音效',1200)}}
+ $('walkPhysMute').onclick=()=>{if(audioV2){const m=setSoundMuted(!audioV2.muted)||audioV2.muted;walkBridge.toast(m?'已静音物理音效':'已开启多材质物理音效',1200)}}
  for(const btn of document.querySelectorAll('[data-phys-tool]')){
   btn.onclick=()=>{
    physics.setTool(btn.dataset.physTool)
