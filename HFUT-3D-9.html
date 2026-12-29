@@ -367,6 +367,25 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #walkTargetPct{font-variant-numeric:tabular-nums;color:#c9f2e1;flex-shrink:0}
 #walkTargetHp .hpTrack{height:6px;border-radius:6px;background:#ffffff24;overflow:hidden}
 #walkTargetFill{display:block;height:100%;width:100%;transform-origin:0 50%;background:#6ad49e;transition:transform .12s ease-out,background .2s}
+/* Anime VFX Screen-Space Overlays (Impact Frame, Calligraphy Cut-In, Domain Filters, Air Crack) */
+#animeImpact{position:fixed;inset:0;z-index:82;pointer-events:none;opacity:0;transition:opacity .06s ease-out}
+#animeImpact.slash{background:radial-gradient(circle at 50% 50%,#ffffffc0 0%,#0c0408d8 66%,#1a0206ec 100%);mix-blend-mode:difference;opacity:1}
+#animeImpact.purple{background:radial-gradient(circle at 50% 50%,transparent 16%,#9d30ff78 52%,#0c0218d8 100%);mix-blend-mode:hard-light;opacity:.92}
+#animeDomain{position:fixed;inset:0;z-index:71;pointer-events:none;opacity:0;transition:opacity .32s ease}
+#animeDomain.void{opacity:1;background:radial-gradient(ellipse at 50% 50%,transparent 48%,#0a1e4866 80%,#1a08389e 100%);box-shadow:inset 0 0 90px #38b6ff55}
+#animeDomain.shrine{opacity:1;background:radial-gradient(ellipse at 50% 50%,transparent 35%,#3d040c55 72%,#180004b0 100%);box-shadow:inset 0 0 110px #ff1e326e}
+#animeAirCrack{position:fixed;inset:0;z-index:78;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
+#animeAirCrack.show{opacity:1;transition:none}
+#animeAirCrack svg{width:100%;height:100%;filter:drop-shadow(0 0 8px #c8f2ff) drop-shadow(0 0 18px #ffffff)}
+#skillCutIn{position:fixed;left:28px;top:50%;transform:translateY(-50%) translateX(-24px);z-index:80;pointer-events:none;opacity:0;padding:12px 20px 12px 16px;border-radius:12px;background:linear-gradient(105deg,#070d16eb 0%,#121c2ce0 72%,transparent 100%);border-left:4px solid var(--cut-col,#c24dff);box-shadow:0 8px 34px #00000075,0 0 24px color-mix(in srgb,var(--cut-col,#c24dff) 45%,transparent);transition:opacity .22s ease,transform .24s cubic-bezier(.16,1,.3,1)}
+#skillCutIn.show{opacity:1;transform:translateY(-50%) translateX(0)}
+#skillCutIn .cutTitle{font:900 22px/1.15 "Microsoft YaHei","PingFang SC",serif;letter-spacing:3px;color:#fff;text-shadow:0 0 14px var(--cut-col,#c24dff),0 2px 6px #000}
+#skillCutIn .cutSub{margin-top:4px;font-size:11.5px;font-weight:600;letter-spacing:1px;color:#d6e9f2;opacity:.92}
+@media(max-width:900px){
+ #skillCutIn{left:14px;padding:8px 14px 8px 12px}
+ #skillCutIn .cutTitle{font-size:16px;letter-spacing:2px}
+ #skillCutIn .cutSub{font-size:10px}
+}
 /* Perf & Game Mode Overlays */
 #perfHud{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:75;padding:4px 10px;border-radius:9px;background:#0d1f2ae6;color:#9cf2d6;font:600 11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;border:1px solid #ffffff26;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #00000038}
 body.walking #perfHud{left:18px;top:68px;transform:none}
@@ -447,64 +466,68 @@ body.walkFallback #perfHud{display:none}
  <div class="probeActions"><span id="topoStatus" aria-live="polite">点空地选漫游起点</span><button id="hereStart" hidden>从这里漫游</button></div>
 </section>
 <section class="card" id="mapPhysBar" hidden aria-label="物理拆迁工具栏">
- <button type="button" class="on" data-phys-tool="cannon" title="点击发射重型穿甲炮（1）">穿甲炮</button>
- <button type="button" data-phys-tool="c4" title="贴装遥控 C4 炸药，按 V 或点引爆（2）">遥控C4</button>
- <button type="button" data-phys-tool="laser" title="3D 等离子斜切整栋建筑（3）">激光切</button>
- <button type="button" data-phys-tool="singularity" title="引力黑洞撕裂建筑并超新星爆发（4）">黑洞</button>
- <button type="button" data-phys-tool="grapple" title="连点两处拉设高压物理绞盘索（5）">绞盘索</button>
- <button type="button" data-phys-tool="meteor" title="召唤天降炽热陨石砸毁楼群（6）">陨石</button>
- <button type="button" data-phys-tool="domino" title="铺设 10 块巨型多米诺骨牌链（7）">多米诺</button>
+ <button type="button" class="on" data-phys-tool="cannon" title="五条悟·虚式「茈」：贯穿空间抹除波（1）">虚式·茈</button>
+ <button type="button" data-phys-tool="c4" title="术式反转·「赫」：烙印赤红咒核，按 V 序列斥力引爆（2）">反转·赫</button>
+ <button type="button" data-phys-tool="laser" title="宿傩·切断世界之斩：3D 空间断层斜切大楼（3）">世界斩</button>
+ <button type="button" data-phys-tool="singularity" title="术式顺转·「苍」：深蓝负无穷引力涡流内爆（4）">顺转·苍</button>
+ <button type="button" data-phys-tool="grapple" title="万象天引：连点两栋建筑拉设高压束缚咒锁（5）">万象天引</button>
+ <button type="button" data-phys-tool="meteor" title="灶·「开」：苍穹赤炎天碍震星轰落（6）">灶·开</button>
+ <button type="button" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：百米血色结界连斩万物（7）">伏魔御厨子</button>
  <i class="pSep"></i>
- <button type="button" class="accent" data-detonate-btn hidden title="按序列引爆全部 C4（V）">引爆 C4 (0)</button>
- <button type="button" data-laser-rot hidden title="旋转激光切割面角度（Z）">切角 32°</button>
- <button type="button" data-quake-btn title="触发全校区 7.5 级地震共振波">地震</button>
- <button type="button" data-time-btn title="切换子弹时间慢动作（T）">慢放 1.0×</button>
+ <button type="button" class="accent" data-detonate-btn hidden title="解放全部赤红「赫」咒核（V）">解放·赫 (0)</button>
+ <button type="button" data-laser-rot hidden title="旋转空间斩倾角（Z）">斩角 32°</button>
+ <button type="button" data-quake-btn title="震震·大气碎裂：全校区空震波">空裂</button>
+ <button type="button" data-time-btn title="领域展开·无量空处（T）">无量空处</button>
  <i class="pSep"></i>
- <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由创意物理沙盒">沙盒</button>
- <button type="button" class="modeBtn" data-game-mode="precision" title="定向工程爆破挑战">定向</button>
- <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒连锁拆迁得分赛">狂潮</button>
+ <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由创意术式沙盒">沙盒</button>
+ <button type="button" class="modeBtn" data-game-mode="precision" title="四校区精准定向拆解">定向</button>
+ <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒涉谷事变狂潮得分赛">狂潮</button>
  <i class="pSep"></i>
- <button type="button" data-qual-btn title="切换多端性能画质档位">画质:极致</button>
+ <button type="button" data-qual-btn title="多端性能画质档位">画质:极致</button>
  <button type="button" data-perf-btn title="显示/隐藏实时性能监控（F3）">性能</button>
- <button type="button" id="mapPhysMute" title="开关物理音效">音:开</button>
+ <button type="button" id="mapPhysMute" title="开关物理与术式音效">音:开</button>
  <button type="button" id="mapPhysClear" class="danger" title="一键无损重建所有建筑并清空废墟（X）">重建</button>
  <span id="mapPhysStats">毁楼 0/0 · 碎片 0</span>
 </section>
+<div id="animeDomain" aria-hidden="true"></div>
+<div id="animeImpact" aria-hidden="true"></div>
+<div id="animeAirCrack" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><defs><radialGradient id="crackGlow" cx="50%" cy="48%" r="42%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".75"/><stop offset="28%" stop-color="#8be6ff" stop-opacity=".22"/><stop offset="100%" stop-color="#8be6ff" stop-opacity="0"/></radialGradient></defs><circle cx="500" cy="288" r="240" fill="url(#crackGlow)" stroke="none"/><g fill="#ffffff" stroke="none" opacity=".20"><polygon points="500,288 452,248 492,226"/><polygon points="500,288 548,252 572,296"/><polygon points="500,288 468,334 426,312"/><polygon points="500,288 538,342 505,368"/><polygon points="452,248 394,228 424,186"/><polygon points="548,252 618,224 596,178"/></g><g fill="#e8f9ff" stroke="none"><polygon points="500,288 496,284 432,238 358,214 252,138 148,84 260,152 362,223 438,247 500,292"/><polygon points="500,288 504,284 568,242 652,216 764,142 872,76 756,154 648,225 562,251 500,292"/><polygon points="500,288 496,292 442,346 368,396 248,488 158,548 256,496 376,404 450,352 500,292"/><polygon points="500,288 504,292 562,352 648,402 778,494 878,554 770,502 640,410 554,358 500,292"/><polygon points="500,288 497,288 492,196 476,104 468,28 483,106 501,196 503,288"/><polygon points="500,288 497,288 506,384 522,476 544,572 514,478 499,384 503,288"/><polygon points="500,288 500,285 386,296 274,292 126,306 274,300 386,303 500,291"/><polygon points="500,288 500,285 622,298 738,286 894,302 738,294 622,305 500,291"/></g><g stroke="#ffffff" stroke-linecap="round" fill="none"><path d="M432,238 L412,172 L386,98 M432,238 L472,212 L528,218 L568,242 L582,312 L554,358 L488,366 L442,346 L422,296 Z" stroke-width="1.6" opacity=".90"/><path d="M568,242 L612,174 L656,82 M442,346 L434,438 L398,534 M562,352 L592,442 L646,542 M358,214 L326,274 L368,396 M652,216 L688,284 L648,402" stroke-width="1.15" opacity=".78"/><path d="M472,212 L456,144 M528,218 L556,154 M422,296 L354,322 M582,312 L658,332 M368,396 L312,412 M648,402 L718,424 M488,366 L464,424" stroke-width=".75" opacity=".62"/></g></svg></div>
+<div id="skillCutIn" aria-hidden="true"><div class="cutTitle" id="cutTitle"></div><div class="cutSub" id="cutSub"></div></div>
 <div id="perfHud" hidden aria-live="off">Rapier3D WASM 初始化中…</div>
-<aside id="gameModeHud" hidden aria-live="polite"><div class="gmTop"><strong id="gmTitle"></strong><span id="gmBadge" class="gmBadge"></span></div><div id="gmBody" class="gmBody"></div></aside>
+<aside id="gameModeHud" hidden aria-live="polite"><div class="gmTop"><strong id="gmTitle"></strong><span id="gmBadge" class="gmBadge"></span></div><div class="gmBody" id="gmBody"></div></aside>
 <footer><button id="source" data-icon="layers">资料来源</button><div class="hints"><span class="hint" data-icon="move">拖动平移</span><span class="sep"></span><span class="hint" data-icon="rotate">右键旋转</span><span class="sep"></span><span class="hint" data-icon="mouse">滚轮缩放</span></div><button id="notice"></button></footer>
 <section id="walk" hidden aria-label="校园第一人称漫游">
  <canvas id="walkView" tabindex="0" aria-label="电脑端点击画面锁定鼠标，按 Escape 释放，移动鼠标转头。手机横屏时用左侧摇杆移动，滑动右侧画面转头。按空格或点击跳跃，点击建筑阅读历史。"></canvas>
  <div class="wShade"></div>
  <div id="walkHeader">
   <div class="walkCard wLeft"><button id="walkExit" title="返回地图（Esc）"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-7-7 7 7 7"/></svg>返回地图</button><i></i><span id="walkCampus"></span></div>
-  <div class="wRight"><button id="walkPhysBtn" class="walkCard" aria-pressed="false" aria-keyshortcuts="B" title="切换物理拆迁模式（B）">拆迁模式</button><button id="walkDest" class="walkCard" data-icon="pin">切换地点</button><button class="walkCard" id="walkHelp" title="漫游操作说明" aria-label="漫游操作说明" data-icon="help"></button></div>
+  <div class="wRight"><button id="walkPhysBtn" class="walkCard" aria-pressed="false" aria-keyshortcuts="B" title="切换术式拆迁模式（B）">术式拆迁</button><button id="walkDest" class="walkCard" data-icon="pin">切换地点</button><button class="walkCard" id="walkHelp" title="漫游操作说明" aria-label="漫游操作说明" data-icon="help"></button></div>
  </div>
- <div id="walkPhysBar" hidden aria-label="第一人称物理拆迁工具栏">
+ <div id="walkPhysBar" hidden aria-label="第一人称术式拆迁工具栏">
   <div class="pRow">
-   <button type="button" class="on" data-phys-tool="cannon" title="点按速射 · 按住 Q / 左键蓄力并显示 3D 弹道抛物线">穿甲炮<kbd>1</kbd></button>
-   <button type="button" data-phys-tool="c4" title="点击建筑柱子/墙面粘附 C4 · 按 V / 右键依次引爆">遥控C4<kbd>2</kbd></button>
-   <button type="button" data-phys-tool="laser" title="显示 3D 激光切面 · 按 Z / 滚轮旋转切角，点击斜切大楼">激光切<kbd>3</kbd></button>
-   <button type="button" data-phys-tool="singularity" title="投放引力黑洞撕裂建筑，3.2秒后超新星逆向爆发">黑洞<kbd>4</kbd></button>
-   <button type="button" data-phys-tool="grapple" title="对碎片点击抓取抛射 · 对建筑连点两点拉设绞盘索">重力索<kbd>5</kbd></button>
-   <button type="button" data-phys-tool="meteor" title="主开火召唤天降陨石 · 按 V 释放巨型拆迁钢球摆锤">陨石锤<kbd>6</kbd></button>
-   <button type="button" data-phys-tool="domino" title="一键铺设10块巨型多米诺骨牌 · 按 C 搭建可攀爬箱塔">多米诺<kbd>7</kbd></button>
+   <button type="button" class="on" data-phys-tool="cannon" title="五条悟·虚式「茈」：长按左键/Q 融合苍与赫释放贯穿抹除波">虚式·茈<kbd>1</kbd></button>
+   <button type="button" data-phys-tool="c4" title="术式反转·「赫」：点击承重柱烙印赤红咒核，按 V / 右键依次引爆">反转·赫<kbd>2</kbd></button>
+   <button type="button" data-phys-tool="laser" title="宿傩·切断世界之斩：按 Z / 滚轮旋转倾角，斜切整栋大楼滑落崩塌">世界斩<kbd>3</kbd></button>
+   <button type="button" data-phys-tool="singularity" title="术式顺转·「苍」：最大输出深蓝引力涡流撕裂大楼后内爆">顺转·苍<kbd>4</kbd></button>
+   <button type="button" data-phys-tool="grapple" title="万象天引：念力抓取抛射残骸 · 连点两处架设束缚咒锁">万象天引<kbd>5</kbd></button>
+   <button type="button" data-phys-tool="meteor" title="灶·「开」：苍穹赤炎天碍震星轰落 · 按 V 释放巨神摆锤">灶·开<kbd>6</kbd></button>
+   <button type="button" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：160米血色结界连斩万物（C 键建多米诺/箱塔）">伏魔御厨子<kbd>7</kbd></button>
   </div>
   <div class="pRow">
-   <button type="button" class="accent" data-detonate-btn hidden title="按序列引爆所有 C4（V）">引爆 C4 (0)</button>
-   <button type="button" data-laser-rot hidden title="旋转激光切面倾角（Z）">切角 32°</button>
-   <button type="button" data-wreck-btn hidden title="投放高空巨型钢球摆锤（V）">投放摆锤</button>
-   <button type="button" data-quake-btn title="触发全校区 7.5 级地震波">地震波</button>
-   <button type="button" data-time-btn title="切换子弹时间 1.0× / 0.18× / 0.05×（T）">慢放 1.0×</button>
+   <button type="button" class="accent" data-detonate-btn hidden title="解放全部「赫」咒核（V）">解放·赫 (0)</button>
+   <button type="button" data-laser-rot hidden title="旋转空间斩倾角（Z）">斩角 32°</button>
+   <button type="button" data-wreck-btn hidden title="释放巨神斩铁摆锤（V）">巨神铁锤</button>
+   <button type="button" data-quake-btn title="震震·大气碎裂：全校区空震冲击波">空裂震</button>
+   <button type="button" data-time-btn title="领域展开·无量空处 1.0× / 0.18× / 0.05×（T）">无量空处</button>
    <i class="pSep"></i>
-   <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由物理沙盒">沙盒</button>
-   <button type="button" class="modeBtn" data-game-mode="precision" title="定向爆破挑战任务">定向</button>
-   <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒连锁拆迁得分赛">狂潮</button>
+   <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由术式沙盒">沙盒</button>
+   <button type="button" class="modeBtn" data-game-mode="precision" title="四校区精准定向拆解">定向</button>
+   <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒涉谷事变狂潮">狂潮</button>
    <i class="pSep"></i>
    <button type="button" data-qual-btn title="多端性能档位：极速 / 均衡 / 极致">画质:极致</button>
    <button type="button" data-perf-btn title="实时 FPS/物理耗时监控（F3）">性能</button>
-   <button type="button" id="walkPhysMute" title="开关多材质物理音效">音:开</button>
-   <button type="button" id="walkPhysClear" class="danger" title="一键重建所有建筑与废墟（X）">重建<kbd>X</kbd></button>
+   <button type="button" id="walkPhysMute" title="开关动漫术式与多材质音效">音:开</button>
+   <button type="button" id="walkPhysClear" class="danger" title="一键无损重建所有建筑与废墟（X）">重建<kbd>X</kbd></button>
    <span id="walkPhysStats">毁楼 0/0 · 单元 0</span>
   </div>
  </div>
@@ -514,15 +537,15 @@ body.walkFallback #perfHud{display:none}
  <button id="walkRadar" class="walkCard" aria-label="小地图，点击选择位置" title="展开地图，选择落脚点"><canvas id="walkMini"></canvas><span class="miniName"><span data-icon="pin" id="wMiniPin"></span><b id="walkNearName"></b><span data-icon="full"></span></span></button>
  <span id="walkDot" aria-hidden="true"></span>
  <div id="walkChargeWrap" hidden aria-hidden="true"><i id="walkChargeFill"></i></div>
- <div id="walkTouchPhys" hidden aria-label="移动端物理拆迁快捷操作">
+ <div id="walkTouchPhys" hidden aria-label="移动端术式快捷操作">
   <div class="tSubRow">
-   <button type="button" class="tSubBtn accent" data-detonate-btn hidden>引爆 C4 (0)</button>
-   <button type="button" class="tSubBtn" data-laser-rot hidden>切角 32°</button>
-   <button type="button" class="tSubBtn" data-wreck-btn hidden>摆锤</button>
-   <button type="button" class="tSubBtn" data-time-btn>慢放 1.0×</button>
-   <button type="button" class="tSubBtn" data-quake-btn>地震</button>
+   <button type="button" class="tSubBtn accent" data-detonate-btn hidden>解放·赫 (0)</button>
+   <button type="button" class="tSubBtn" data-laser-rot hidden>斩角 32°</button>
+   <button type="button" class="tSubBtn" data-wreck-btn hidden>铁锤</button>
+   <button type="button" class="tSubBtn" data-time-btn>无量空处</button>
+   <button type="button" class="tSubBtn" data-quake-btn>空裂</button>
   </div>
-  <button type="button" id="walkTouchFire" aria-label="开火或按住蓄力">开火<small>长按蓄力</small></button>
+  <button type="button" id="walkTouchFire" aria-label="释放术式或长按蓄力">释放<small>长按蓄力</small></button>
  </div>
  <div id="walkMessage" role="status" hidden></div>
  <div id="walkBottom">
@@ -1251,8 +1274,8 @@ function face(a,b,c,d,col,light=1,wu=0,wv=0){
  if(d&&identity>=0&&wu>=0&&wv>=0){
   const lenU=max(hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),hypot(c[0]-d[0],c[1]-d[1],c[2]-d[2]))
   const lenV=max(hypot(d[0]-a[0],d[1]-a[1],d[2]-a[2]),hypot(c[0]-b[0],c[1]-b[1],c[2]-b[2]))
-  if(lenU>16||lenV>12){
-   const nu=min(6,max(1,Math.ceil(lenU/12))),nv=min(4,max(1,Math.ceil(lenV/10)))
+  if(lenU>11||lenV>9){
+   const nu=min(8,max(1,Math.ceil(lenU/10))),nv=min(5,max(1,Math.ceil(lenV/8.5)))
    const pt=(s,r)=>{
     const w0=(1-s)*(1-r),w1=s*(1-r),w2=s*r,w3=(1-s)*r
     return [a[0]*w0+b[0]*w1+c[0]*w2+d[0]*w3,a[1]*w0+b[1]*w1+c[1]*w2+d[1]*w3,a[2]*w0+b[2]*w1+c[2]*w2+d[2]*w3]
@@ -6144,7 +6167,7 @@ function mapFaces(transMat){
  gl.drawArrays(gl.TRIANGLES,0,(topoOn?facadeEnd:geometry.length)/9)
  if(mapInstanced&&physics&&transMat){
   const fd=physics.getFrameData()
-  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0||(fd.fallingChunks&&fd.fallingChunks.length>0)){
+  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0||fd.fxAddVertCount>0||(fd.fallingChunks&&fd.fallingChunks.length>0)){
    const dc=mapInstanced.draw(fd,{
     trans:transMat,
     eyeX:cx+sa*ce*600,eyeY:cy+ca*ce*600,eyeZ:se*600,
@@ -6512,8 +6535,11 @@ const named=db.flat().filter(p=>p.name)
 const tabs=campuses.map((d,i)=>button($('nav'),d.name,()=>loadCampus(i)))
 const filters=groups.map((g,i)=>button($('groups'),'<span class="iconbox" style="--color:'+g.color+'">'+icon(g.types[0])+'</span>'+g.name,()=>{category=i===category?-1:i;expanded=category!==-1;tags=true;setOn('tags',true);content();if(small)side.classList.remove('opened');resetCamera()},'filter'))
 function setOn(id,on){let b=typeof id==='string'?$(id):id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+let mapQualityKey='ultra'
 function measure(){
- W=wrap.clientWidth;H=wrap.clientHeight;small=innerWidth<=800;dpi=min(2,max(1.35,window.devicePixelRatio))
+ W=wrap.clientWidth;H=wrap.clientHeight;small=innerWidth<=800
+ const maxMapDpr=mapQualityKey==='fast'?1.15:mapQualityKey==='balanced'?1.4:1.65
+ dpi=min(maxMapDpr,max(1.0,window.devicePixelRatio||1))
  for(let c of [ground,worldCanvas]){let w=round(W*dpi),h=round(H*dpi);if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
  let l=small?5:collapsed?28:side.offsetWidth+44,r=small?38:100
  ox=(W+l-r)/2;oy=small?(selected?H*.285:H*.53):H*.495
@@ -6785,7 +6811,7 @@ wrap.onpointercancel=e=>{pointers.delete(e.pointerId);moving=true;paint()}
 wrap.onpointerleave=()=>{if(hover){hover=null;paint()}}
 function help(){
  $('dlg').querySelector('h2').textContent='地图说明';$('dlg').classList.remove('storyDlg');
- $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>物理与建筑拆迁 v2.0（Rapier3D WASM）：</strong>按 <strong>P</strong> 或点击「拆迁」开启；按 <strong>1–7</strong> 切换 7 种创意工具（1 穿甲炮、2 遥控C4、3 3D激光切面刀、4 引力黑洞、5 绞盘索、6 陨石/摆锤、7 多米诺），按 <strong>V</strong> 引爆 C4，按 <strong>Z</strong> 旋转激光切角，按 <strong>T</strong> 切换子弹时间慢放，按 <strong>F3</strong> 开关性能监控，按 <strong>X</strong> 一键无损重建。支持沙盒 / 定向爆破挑战 / 60秒连锁狂潮三种模式。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
+ $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」可在它附近出发。</p><p>电脑上拖动地图平移，滚轮缩放，按住右键左右旋转、上下调整俯角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>v3.0 动漫级术式拆迁（Rapier3D WASM + Additive 霓虹光晕）：</strong>按 <strong>P</strong> 或点击「术式」开启；按 <strong>1–7</strong> 切换 7 大术式（1 虚式·「茈」、2 术式反转·「赫」、3 切断世界之斩、4 术式顺转·「苍」、5 万象天引、6 灶·「开」/巨神铁锤、7 领域展开·「伏魔御厨子」），按 <strong>V</strong> 解放「赫」/投放铁锤，按 <strong>Z</strong> 旋转世界斩切角，按 <strong>T</strong> 展开「无量空处」子弹时间慢放，按 <strong>F3</strong> 开关性能监控，按 <strong>X</strong> 一键无损重建。支持沙盒 / 定向爆破挑战 / 60秒涉谷事变狂潮三大模式。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+campus.name+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+campus.note+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+s+'">'+t+' ↗</a>').join('')
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 $('about').onclick=$('source').onclick=$('notice').onclick=help
@@ -6816,7 +6842,7 @@ window.onresize=()=>{stop();let k=scale/base,was=small;measure()
  if(!selected&&k<1.16)resetCamera();else{fit();scale=base*k;draw()}}
 worldCanvas.onwebglcontextlost=e=>e.preventDefault()
 worldCanvas.onwebglcontextrestored=()=>{setupGL();upload();draw()}
-const walkBridge={active:()=>false,request:()=>{},toast:()=>{},syncBuildings:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{}}
+const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{}}
 const audioV2=window.CampusAudioV2?window.CampusAudioV2.create():null
 const physics=(window.CampusPhysicsV2&&window.VoronoiShapes)?window.CampusPhysicsV2.create({
  getCampusIndex:()=>ci,
@@ -6853,6 +6879,47 @@ const destruction=(physics&&audioV2&&window.CampusDestructionV2)?window.CampusDe
  onBuildingDestroyed:(place,rec)=>walkBridge.onDestroyed(place,rec),
  onCampusRebuilt:()=>walkBridge.onRebuilt()
 }):null
+let animeCutTimer=0,animeImpactTimer=0,animeShrineTimer=0,animeCrackTimer=0,voidDomainActive=false
+function syncDomainOverlay(){
+ const dom=$('animeDomain')
+ if(!dom)return
+ dom.classList.toggle('void',voidDomainActive&&!dom.classList.contains('shrine'))
+}
+function triggerAnimeFx(kind,title,sub,color='#c24dff'){
+ const cut=$('skillCutIn'),ct=$('cutTitle'),cs=$('cutSub')
+ if(cut&&ct&&cs&&title){
+  cut.style.setProperty('--cut-col',color)
+  ct.textContent=title;cs.textContent=sub||''
+  cut.classList.add('show')
+  clearTimeout(animeCutTimer)
+  animeCutTimer=setTimeout(()=>cut.classList.remove('show'),1350)
+ }
+ if(kind==='impact-slash'||kind==='impact-purple'){
+  const imp=$('animeImpact')
+  if(imp){
+   imp.className=kind==='impact-slash'?'slash':'purple'
+   clearTimeout(animeImpactTimer)
+   animeImpactTimer=setTimeout(()=>{imp.className=''},kind==='impact-slash'?68:65)
+  }
+ }else if(kind==='domain-shrine'){
+  const dom=$('animeDomain')
+  if(dom){
+   dom.classList.remove('void');dom.classList.add('shrine')
+   clearTimeout(animeShrineTimer)
+   animeShrineTimer=setTimeout(()=>{dom.classList.remove('shrine');syncDomainOverlay()},4500)
+  }
+ }else if(kind==='clear-shrine'){
+  const dom=$('animeDomain')
+  if(dom){clearTimeout(animeShrineTimer);dom.classList.remove('shrine');syncDomainOverlay()}
+ }else if(kind==='air-crack'){
+  const cr=$('animeAirCrack')
+  if(cr){
+   cr.classList.add('show')
+   clearTimeout(animeCrackTimer)
+   animeCrackTimer=setTimeout(()=>cr.classList.remove('show'),680)
+  }
+ }
+}
 const gameplay=(physics&&destruction&&audioV2&&window.CampusGameplay)?window.CampusGameplay.create(physics,destruction,audioV2,{
  getCampusIndex:()=>ci,
  getCampus:()=>campus,
@@ -6863,7 +6930,9 @@ const gameplay=(physics&&destruction&&audioV2&&window.CampusGameplay)?window.Cam
  toastWalk:(msg,ms)=>walkBridge.toast(msg,ms),
  getPlayerPos:()=>walkBridge.getPos(),
  raycastWalk:(o,d)=>walkBridge.raycast(o,d),
- raycastSurface:(o,d,maxD)=>walkBridge.raycastSurface(o,d,maxD)
+ raycastSurface:(o,d,maxD)=>walkBridge.raycastSurface(o,d,maxD),
+ triggerAnimeFx,
+ setVoidDomain:(on)=>{voidDomainActive=!!on;syncDomainOverlay()}
 }):null
 if(physics){
  const syncMuteLabels=()=>{
@@ -6884,7 +6953,7 @@ if(physics){
  $('walkPhysBtn').onclick=()=>{
   const on=physics.toggleWalkMode()
   if(on&&$('perfHud').hidden)togglePerf()
-  walkBridge.toast(on?'v2.0 物理拆迁已开启 · 1-7 创意武器 · 长按左键/Q 蓄力 · T 子弹时间 · V 引爆 C4':'已切换回漫游浏览模式',3000)
+  walkBridge.toast(on?'v3.0 术式拆迁已展开 · 1 虚式茈 / 2 反转赫 / 3 世界斩 / 4 顺转苍 / 7 伏魔御厨子 · T 无量空处':'已切换回漫游浏览模式',3200)
   if(destruction)destruction.updateTargetHud(null)
   walkBridge.request()
  }
@@ -6901,7 +6970,8 @@ if(physics){
  for(const btn of document.querySelectorAll('[data-laser-rot]'))btn.onclick=()=>{if(gameplay)gameplay.cycleLaserAngle(1)}
  for(const btn of document.querySelectorAll('[data-quake-btn]'))btn.onclick=()=>{if(gameplay)gameplay.triggerQuake()}
  for(const btn of document.querySelectorAll('[data-time-btn]'))btn.onclick=()=>{if(gameplay)gameplay.toggleBulletTime()}
- for(const btn of document.querySelectorAll('[data-qual-btn]'))btn.onclick=()=>{const k=physics.cycleQuality();walkBridge.toast(`性能档位已切换为：${k==='fast'?'极速':k==='balanced'?'均衡':'极致'}`,1400)}
+ if(physics)mapQualityKey=physics.qualityKey
+ for(const btn of document.querySelectorAll('[data-qual-btn]'))btn.onclick=()=>{const k=physics.cycleQuality();mapQualityKey=k;walkBridge.resize();if(!walkBridge.active()){measure();draw()}walkBridge.toast(`性能档位已切换为：${k==='fast'?'极速':k==='balanced'?'均衡':'极致'}`,1400)}
  for(const btn of document.querySelectorAll('[data-perf-btn]'))btn.onclick=togglePerf
  for(const btn of document.querySelectorAll('[data-game-mode]'))btn.onclick=()=>{if(gameplay)gameplay.setGameMode(btn.dataset.gameMode)}
 }
@@ -7240,9 +7310,14 @@ function clearCellsFromWalk(place,groundCells){
   const ex=hw*cs+hl*sn,ey=hw*sn+hl*cs
   if(c.x-ex<cx0)cx0=c.x-ex;if(c.x+ex>cx1)cx1=c.x+ex
   if(c.y-ey<cy0)cy0=c.y-ey;if(c.y+ey>cy1)cy1=c.y+ey
-  wm.save();wm.beginPath();wm.scale(2,2);wm.translate(c.x,c.y);wm.rotate((c.r||0)*rad)
-  wm.rect(-hw,-hl,hw*2,hl*2);wm.clip();wm.setTransform(1,0,0,1,0,0)
-  wm.drawImage(landOnlyMap,0,0);wm.restore()
+  // 2,250x faster cropped blit: copy ONLY this cell's pixel rect instead of blitting 3.6MP full canvas per cell!
+  const sx=clamp(Math.floor((c.x-ex)*2)-2,0,W2-1),sy=clamp(Math.floor((c.y-ey)*2)-2,0,H2-1)
+  const sw=clamp(Math.ceil((c.x+ex)*2)+2,0,W2)-sx,sh=clamp(Math.ceil((c.y+ey)*2)+2,0,H2)-sy
+  if(sw>0&&sh>0){
+   wm.save();wm.beginPath();wm.scale(2,2);wm.translate(c.x,c.y);wm.rotate((c.r||0)*rad)
+   wm.rect(-hw,-hl,hw*2,hl*2);wm.clip();wm.setTransform(1,0,0,1,0,0)
+   wm.drawImage(landOnlyMap,sx,sy,sw,sh,sx,sy,sw,sh);wm.restore()
+  }
   pm.save();pm.scale(2,2);pm.translate(c.x,c.y);pm.rotate((c.r||0)*rad)
   pm.fillStyle='#b6afa3';pm.strokeStyle='#8a8175';pm.lineWidth=.7
   pm.fillRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.strokeRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.restore()
@@ -8367,7 +8442,7 @@ uniform bool facadeBatch;
  function drawWalkInst(invert=false,skipUpload=false){
   if(!walkInst||!physics)return 0
   const fd=physics.getFrameData()
-  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount&&(!fd.fallingChunks||!fd.fallingChunks.length))return 0
+  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount&&!fd.fxAddVertCount&&(!fd.fallingChunks||!fd.fallingChunks.length))return 0
   const cyaw=cos(st.yaw),syaw=sin(st.yaw),cp=cos(st.pitch),sp=sin(st.pitch)
   return walkInst.draw(fd,{
    eyeX:st.x+st.shakeX,eyeY:st.y+st.shakeY,eyeZ:st.eye+st.bob+st.shakeZ,
@@ -8525,7 +8600,10 @@ function toast(message,time=2300){
 function resize(){
  st.w=view.clientWidth;st.h=view.clientHeight
  if(!st.w||!st.h)return
- const d=gpu?min(window.devicePixelRatio||1,1.65,sqrt(2380000/(st.w*st.h))):min(1,1140/st.w)
+ const qk=physics?physics.qualityKey:'balanced'
+ const maxDpr=qk==='fast'?1.0:qk==='balanced'?1.25:1.5
+ const maxPx=qk==='fast'?1100000:qk==='balanced'?1650000:2250000
+ const d=gpu?min(window.devicePixelRatio||1,maxDpr,sqrt(maxPx/(st.w*st.h))):min(1,1140/st.w)
  view.width=round(st.w*d);view.height=round(st.h*d)
  st.focal=max(st.w*.443,st.h*.77)
  mini.width=max(180,round(mini.clientWidth*2));mini.height=max(120,round(mini.clientHeight*2))
@@ -9007,7 +9085,7 @@ function instructions(){
   storyElement(items,'b','','跳跃');storyElement(items,'span','','按一下空格键，或点右下角「跳跃」。移动中可以起跳，落地后可再次跳跃。')
   storyElement(items,'b','','沿路走');storyElement(items,'span','','按 G，或在「切换地点」中选择校区并点「沿路走」。红线是路线，绿线是眼前的地形剖面。途中能转头、跳跃或快走。推摇杆、按方向键或点「停止」可接手。')
   storyElement(items,'b','','看地形');storyElement(items,'span','','点击顶部海拔，或按 H，查看前方约 40 米内的地形。小地图绿线是剖面对应的路段，遇到障碍物会截短。坡度按前方最多 5 米估算。起跳时显示离地高度。')
-  storyElement(items,'b','','物理拆迁 v2.0');storyElement(items,'span','','按 B 开启/退出拆迁模式（Rapier3D WASM + GPU 实例化渲染）；1–7 切换 7 种创意工具（1 蓄力穿甲炮、2 遥控C4、3 3D激光切面刀、4 引力黑洞、5 绞盘索/重力枪、6 天降陨石/摆锤、7 多米诺工坊）；长按左键或 Q 蓄力、V 引爆 C4 / 投放摆锤、Z 或滚轮旋转激光切角、T 切换子弹时间慢放、C 生成可攀爬木箱塔、F3 开关实时性能监控、X 一键无损重建。支持沙盒 / 定向爆破挑战 / 60秒连锁狂潮三大模式，触屏自动弹出拇指区操作键。')
+  storyElement(items,'b','','术式拆迁 v3.0');storyElement(items,'span','','按 B 展开/收起术式拆迁（Rapier3D WASM + Additive 霓虹光晕 + 整段楼体倾覆物理）；1–7 切换 7 大动漫级术式（1 虚式·「茈」苍赫汇聚蓄力、2 术式反转·「赫」咒核连爆、3 切断世界之斩延迟滑落、4 术式顺转·「苍」引力漩涡、5 万象天引/束缚咒锁、6 灶·「开」烈焰流星/巨神铁锤、7 领域展开·「伏魔御厨子」）；长按左键或 Q 蓄力、V 解放「赫」/投放巨神铁锤/多米诺、Z 或滚轮旋转世界斩切角、T 展开「无量空处」子弹时间慢放、C 生成可攀爬木箱塔、F3 开关实时性能监控、X 一键无损重建。支持沙盒 / 定向爆破挑战 / 60秒涉谷事变狂潮三大模式，触屏自动弹出拇指区操作键。')
  }
  }
  storyElement(box,'p','','海拔显示脚下地面的估算高度，跳起时不计腾空高度。小地图等高线间隔约 '+(ci===2?2:1)+' 米。距离按各校区的地理参照估算，湖岸、桥面和平台按校园图调整。地形和建筑仅用于漫游示意。')
@@ -9166,7 +9244,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return
  if(physics&&gameplay){
-  if(e.code==='KeyB'){e.preventDefault();const on=physics.toggleWalkMode();if(on&&$('perfHud').hidden){$('perfHud').hidden=false;physics.updateHud()}toast(on?'v2.0 物理拆迁已开启 · 1-7 创意武器 · 长按左键/Q 蓄力 · T 慢放 · V 引爆':'已切换回漫游浏览模式',3000);if(destruction)destruction.updateTargetHud(null);request();return}
+  if(e.code==='KeyB'){e.preventDefault();const on=physics.toggleWalkMode();if(on&&$('perfHud').hidden){$('perfHud').hidden=false;physics.updateHud()}toast(on?'v3.0 术式拆迁已展开 · 1 虚式茈 / 2 反转赫 / 3 世界斩 / 4 顺转苍 / 7 伏魔御厨子 · T 无量空处':'已切换回漫游浏览模式',3200);if(destruction)destruction.updateTargetHud(null);request();return}
   if(e.code==='F3'){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;physics.updateHud();return}
   if(e.code==='KeyQ'){e.preventDefault();if(!physics.modeActive)physics.toggleWalkMode(true);const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);if(physics.currentTool==='cannon')gameplay.beginCharge(origin,dir);else gameplay.fireWalkPrimary(origin,dir);request();return}
   if(e.code==='KeyV'){e.preventDefault();const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);gameplay.fireWalkSecondary(origin,dir);request();return}
@@ -9204,6 +9282,7 @@ view.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;rese
 view.addEventListener('webglcontextrestored',()=>{paused=false;engine=null;lastGPU=null;if(st.on){engine=walkGL(gpu);lastGPU=ci;lastCampusSeq=campusLoadSeq;request()}})
 walkBridge.active=()=>st.on
 walkBridge.request=request
+walkBridge.resize=()=>{if(st.on){resize();request()}}
 walkBridge.toast=toast
 walkBridge.syncBuildings=(s,e)=>{if(engine&&engine.syncBuildings)engine.syncBuildings(s,e)}
 walkBridge.getPos=()=>[st.x,st.y,feet]
