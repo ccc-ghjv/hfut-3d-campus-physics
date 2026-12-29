@@ -342,26 +342,59 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #mapPhysStats{font-size:11.5px;color:#4f6967;padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
 #walkPhysBtn{color:#214042}
 #walkPhysBtn.on{background:#a53230;color:#fff;border-color:#c95853}
-#walkPhysBar{position:absolute;left:50%;top:calc(var(--wtop) + 54px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 8px;border-radius:14px;background:#102532eb;color:#fff;backdrop-filter:blur(14px);border:1px solid #ffffff29;box-shadow:0 8px 26px #07151e5c;pointer-events:auto;max-width:min(940px,calc(100% - 24px))}
-#walkPhysBar .pRow{display:flex;align-items:center;gap:5px;max-width:100%;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-#walkPhysBar .pRow::-webkit-scrollbar{display:none}
-#walkPhysBar button{height:30px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:600;color:#e7f1ef;background:#ffffff17;flex-shrink:0;transition:background .15s,transform .1s}
-#walkPhysBar button:hover{background:#ffffff2e;color:#fff}
-#walkPhysBar button.on{background:#c83c31;color:#fff;box-shadow:0 2px 10px #a6221878}
-#walkPhysBar button.modeBtn{background:#ffffff12;color:#b7d9d4}
-#walkPhysBar button.modeBtn.on{background:#1e8679;color:#fff}
-#walkPhysBar button.accent{background:#e84c22;color:#fff;box-shadow:0 0 12px #ff5c2880;animation:pulseDet .9s infinite alternate}
-#walkPhysBar button.danger{background:#a532306e;color:#ffdeda}
-#walkPhysBar button.danger:hover{background:#c83c31;color:#fff}
-#walkPhysBar kbd{font:600 10px Arial;padding:1px 4px;border-radius:4px;background:#ffffff22;border:1px solid #ffffff36;color:#fff;margin-left:2px}
-#walkPhysBar .pSep{width:1px;height:18px;background:#ffffff26;flex-shrink:0;margin:0 1px}
-#walkPhysStats{font-size:11.5px;color:#b8e5d8;padding:0 5px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+/* Slim Top Utility Strip (Modes, Quality, Stats, Rebuild — keeps sky & buildings 100% open) */
+#walkPhysTools{position:absolute;left:50%;top:calc(var(--wtop) + 48px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:4px;padding:4px 7px;border-radius:12px;background:#0d1f2be0;color:#fff;backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 6px 20px #050f1752;pointer-events:auto;max-width:min(860px,calc(100% - 24px));overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+#walkPhysTools::-webkit-scrollbar{display:none}
+#walkPhysTools button{height:27px;padding:0 8px;border-radius:7px;font-size:11.5px;font-weight:600;color:#dcebe8;background:#ffffff14;flex-shrink:0;transition:background .15s,color .15s,transform .1s}
+#walkPhysTools button:hover{background:#ffffff2a;color:#fff}
+#walkPhysTools button.on{background:#c83c31;color:#fff;box-shadow:0 2px 8px #a6221870}
+#walkPhysTools button.modeBtn{background:#ffffff10;color:#b2d7d2}
+#walkPhysTools button.modeBtn.on{background:#1c8477;color:#fff}
+#walkPhysTools button.accent{background:#e84c22;color:#fff;box-shadow:0 0 12px #ff5c2880;animation:pulseDet .9s infinite alternate}
+#walkPhysTools button.danger{background:#a532306e;color:#ffdeda}
+#walkPhysTools button.danger:hover{background:#c83c31;color:#fff}
+#walkPhysTools kbd{font:600 9.5px Arial;padding:1px 4px;border-radius:4px;background:#ffffff22;border:1px solid #ffffff36;color:#fff;margin-left:2px}
+#walkPhysTools .pSep{width:1px;height:16px;background:#ffffff24;flex-shrink:0;margin:0 1px}
+#walkPhysStats{font-size:11px;color:#b3e4d6;padding:0 5px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+/* Bottom-Center Game-Style 6-Slot Skill Hotbar */
+#walkPhysBar{position:absolute;left:50%;bottom:calc(var(--wbot) + 2px);transform:translateX(-50%);z-index:7;display:flex;align-items:stretch;gap:6px;padding:6px 8px;border-radius:16px;background:linear-gradient(180deg,#0b1925e8 0%,#08121cf2 100%);color:#fff;backdrop-filter:blur(16px);border:1px solid #ffffff26;box-shadow:0 10px 34px #040b1275,inset 0 1px 0 #ffffff1a;pointer-events:auto;max-width:min(740px,calc(100% - 390px))}
+#walkPhysBar button.skillSlot{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:88px;height:50px;padding:5px 10px 5px 11px;border-radius:11px;background:#ffffff0d;border:1px solid #ffffff1c;color:#e3eff2;text-align:left;flex-shrink:0;transition:transform .14s ease,background .15s ease,border-color .15s ease,box-shadow .18s ease}
+#walkPhysBar button.skillSlot::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--sc,#ff5252);opacity:.72;transition:opacity .15s,width .15s}
+#walkPhysBar button.skillSlot:hover{background:#ffffff1d;border-color:#ffffff3c;transform:translateY(-2px)}
+#walkPhysBar button.skillSlot.on{background:linear-gradient(150deg,color-mix(in srgb,var(--sc,#ff5252) 34%,#0d1b28) 0%,#0f1e2cf0 100%);border-color:var(--sc,#ff5252);color:#fff;transform:translateY(-3px);box-shadow:0 6px 18px color-mix(in srgb,var(--sc,#ff5252) 45%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--sc,#ff5252) 45%,transparent)}
+#walkPhysBar button.skillSlot.on::before{opacity:1;width:4px}
+#walkPhysBar .sHead{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+#walkPhysBar .sName{font-size:12.5px;font-weight:750;letter-spacing:.3px;white-space:nowrap}
+#walkPhysBar .sSub{font-size:10px;color:#b2cad4;font-weight:500;white-space:nowrap;opacity:.92}
+#walkPhysBar button.skillSlot.on .sSub{color:#eef7fb}
+#walkPhysBar kbd{font:700 10px/1 Arial;padding:2px 5px;border-radius:4px;background:#ffffff1f;border:1px solid #ffffff36;color:#fff;flex-shrink:0}
+#walkPhysBar button.skillSlot.on kbd{background:var(--sc,#ff5252);border-color:#ffffff66;color:#0a1118}
+#walkPhysBar .wheelHint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 6px;border-left:1px solid #ffffff1c;color:#9fc4cf;font-size:10px;line-height:1.25;white-space:nowrap;user-select:none}
+#walkPhysBar .wheelHint b{font-size:11px;color:#dff3f8;font-weight:700}
+body.walkPhysOn #walkHints{display:none!important}
+body.walkPhysOn #walkBottom{bottom:calc(var(--wbot) + 72px)}
+body.walkPhysOn #walkMessage{top:calc(var(--wtop) + 92px)}
+body.walkPhysOn #walkTargetHp:not([hidden]) ~ #walkMessage{top:calc(var(--wtop) + 144px)}
+/* Collapsible Right-Edge Keybind Reference Panel */
+#walkKeybinds{position:absolute;right:var(--wedge);top:calc(var(--wtop) + 96px);z-index:6;width:214px;border-radius:13px;background:#0b1a25d9;color:#e6f2f5;backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 8px 26px #040d1552;pointer-events:auto;overflow:hidden;transition:width .18s ease}
+#walkKeybinds.collapsed{width:auto}
+#walkKeybinds .kbHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#ffffff0d;border-bottom:1px solid #ffffff16}
+#walkKeybinds.collapsed .kbHead{border-bottom:none;padding:6px 10px}
+#walkKeybinds .kbTitle{font-size:12px;font-weight:700;letter-spacing:.5px;color:#fff;white-space:nowrap}
+#walkKeybinds .kbToggle{height:22px;padding:0 7px;border-radius:6px;background:#ffffff1a;color:#d6ecf0;font-size:10.5px;font-weight:600;border:1px solid #ffffff28;cursor:pointer;white-space:nowrap}
+#walkKeybinds .kbToggle:hover{background:#ffffff30;color:#fff}
+#walkKeybinds .kbBody{padding:7px 10px 9px;display:flex;flex-direction:column;gap:5px}
+#walkKeybinds.collapsed .kbBody{display:none}
+#walkKeybinds .kbRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.35}
+#walkKeybinds .kbKeys{display:flex;align-items:center;gap:3px;flex-shrink:0}
+#walkKeybinds .kbRow kbd{font:700 10px/1.1 Arial;padding:2px 5px;border-radius:4px;background:#ffffff1f;border:1px solid #ffffff38;color:#fff}
+#walkKeybinds .kbDesc{color:#bdd8e0;text-align:right;font-size:11px;white-space:nowrap}
 @keyframes pulseDet{from{box-shadow:0 0 6px #ff5a2a66}to{box-shadow:0 0 18px #ff5a2acc}}
 #walkDot.physAim{width:20px;height:20px;background:transparent;border:2px solid #ff5a47;box-shadow:0 0 0 2px #00000044,0 0 12px #ff5a4788}
 #walkDot.physAim::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:#fff}
 #walkChargeWrap{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);width:74px;height:6px;border-radius:6px;background:#091720b8;border:1px solid #ffffff38;overflow:hidden;pointer-events:none;z-index:6}
 #walkChargeFill{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:#f7b731;transition:background .12s}
-#walkTargetHp{position:absolute;left:50%;top:calc(var(--wtop) + 132px);transform:translateX(-50%);z-index:5;width:min(264px,74vw);padding:7px 12px 9px;border-radius:11px;background:#102632e3;color:#fff;backdrop-filter:blur(10px);border:1px solid #ffffff26;box-shadow:0 4px 16px #0b1c2640;pointer-events:none}
+#walkTargetHp{position:absolute;left:50%;top:calc(var(--wtop) + 92px);transform:translateX(-50%);z-index:5;width:min(264px,74vw);padding:7px 12px 9px;border-radius:11px;background:#102632e3;color:#fff;backdrop-filter:blur(10px);border:1px solid #ffffff26;box-shadow:0 4px 16px #0b1c2640;pointer-events:none}
 #walkTargetHp .hpRow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:5px}
 #walkTargetHp strong{font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #walkTargetPct{font-variant-numeric:tabular-nums;color:#c9f2e1;flex-shrink:0}
@@ -390,7 +423,7 @@ dialog.storyDlg .storyLead{margin:0 0 19px;font-size:13px}
 #perfHud{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:75;padding:4px 10px;border-radius:9px;background:#0d1f2ae6;color:#9cf2d6;font:600 11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;border:1px solid #ffffff26;backdrop-filter:blur(8px);pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px #00000038}
 body.walking #perfHud{left:18px;top:68px;transform:none}
 #gameModeHud{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:75;width:min(300px,calc(100vw - 32px));padding:9px 12px;border-radius:12px;background:#102633eb;color:#fff;border:1px solid #ffffff2b;backdrop-filter:blur(12px);box-shadow:0 6px 22px #07141d52;pointer-events:none}
-body.walking #gameModeHud{left:auto;right:18px;top:68px;transform:none}
+body.walking #gameModeHud{left:18px;right:auto;top:102px;transform:none;width:246px}
 #gameModeHud .gmTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 #gameModeHud strong{font-size:12.5px;font-weight:700;color:#eef8f5}
 #gameModeHud .gmBadge{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:#206d67;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -413,25 +446,35 @@ body.walking #gameModeHud{left:auto;right:18px;top:68px;transform:none}
 .label.ruined:before{background:#d4776c}
 @media(pointer:coarse),(max-width:900px){
  #walkTouchPhys:not([hidden]){display:flex}
- #walkPhysBar{top:calc(var(--wtop) + 46px);flex-direction:row;padding:4px 6px;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:min(480px,calc(100% - 260px))}
- #walkPhysBar .pRow{overflow:visible}
- #walkPhysBar button{height:28px;padding:0 8px;font-size:11.5px}
- #walkPhysBar kbd{display:none}
- #walkTargetHp{top:calc(var(--wtop) + 86px);width:min(230px,56%)}
- #perfHud,body.walking #perfHud{left:50%;transform:translateX(-50%);top:auto;bottom:6px;font-size:10px;padding:3px 7px;max-width:calc(100vw - 16px);overflow:hidden;text-overflow:ellipsis}
- #gameModeHud,body.walking #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--wtop) + 88px);width:min(260px,calc(100% - 260px))}
+ #walkPhysTools{top:calc(var(--wtop) + 44px);max-width:min(410px,calc(100% - 310px));padding:3px 5px;gap:3px}
+ #walkPhysTools button{height:25px;padding:0 7px;font-size:11px}
+ #walkPhysTools kbd,#walkPhysStats{display:none}
+ #walkPhysBar{bottom:calc(var(--wbot) + 2px);padding:4px 5px;gap:4px;border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:min(460px,calc(100% - 266px))}
+ #walkPhysBar::-webkit-scrollbar{display:none}
+ #walkPhysBar button.skillSlot{min-width:auto;height:34px;padding:0 8px 0 9px;border-radius:8px;justify-content:center}
+ #walkPhysBar button.skillSlot::before{top:5px;bottom:5px}
+ #walkPhysBar .sName{font-size:11.5px}
+ #walkPhysBar .sSub,#walkPhysBar kbd,#walkPhysBar .wheelHint{display:none}
+ #walkKeybinds{top:auto;bottom:calc(var(--wbot) + 120px);right:var(--wedge);width:184px}
+ #walkTargetHp{top:calc(var(--wtop) + 80px);width:min(230px,56%)}
+ #perfHud,body.walking #perfHud{left:50%;transform:translateX(-50%);top:12px;bottom:auto;font-size:10px;padding:3px 8px;max-width:min(340px,calc(100vw - 380px));overflow:hidden;text-overflow:ellipsis}
+ #gameModeHud,body.walking #gameModeHud{right:auto;left:50%;transform:translateX(-50%);top:calc(var(--wtop) + 84px);width:min(260px,calc(100% - 260px))}
 }
 @media(max-width:800px){
  #mapPhysBar{bottom:44px;padding:5px 7px}
  #mapPhysBar button{height:31px;padding:0 9px;font-size:11.5px}
 }
 @media(max-height:520px){
- #walkPhysBar{top:calc(var(--wtop) + 42px);max-width:min(460px,calc(100% - 280px))}
+ #walkPhysTools{top:calc(var(--wtop) + 40px);max-width:min(440px,calc(100% - 260px))}
+ #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(440px,calc(100% - 260px))}
+ #walkKeybinds{display:none}
  #walkTouchPhys{right:calc(var(--wedge) + 60px);bottom:var(--wbot);gap:5px}
  #walkTouchFire{width:54px;height:54px;font-size:11.5px}
  #walkTouchPhys .tSubBtn{height:28px;padding:0 8px;font-size:11px}
 }
-#walk.landscapeFallback #walkPhysBar{top:calc(var(--wtop) + 44px);max-width:min(480px,calc(100% - 268px))}
+#walk.landscapeFallback #walkPhysTools{top:calc(var(--wtop) + 42px);max-width:min(460px,calc(100% - 268px))}
+#walk.landscapeFallback #walkPhysBar{bottom:calc(var(--wbot) + 2px);max-width:min(440px,calc(100% - 268px))}
+#walk.landscapeFallback #walkKeybinds{display:none}
 #walk.landscapeFallback #walkTouchPhys:not([hidden]){display:flex;right:calc(var(--wedge) + 66px);bottom:var(--wbot);gap:5px}
 #walk.landscapeFallback #walkTouchFire{width:56px;height:56px;font-size:12px}
 body.walkFallback #perfHud{display:none}
@@ -476,7 +519,8 @@ body.walkFallback #perfHud{display:none}
  <button type="button" class="accent" data-detonate-btn hidden title="解放全部赤红「赫」咒核（V）">解放·赫 (0)</button>
  <button type="button" data-laser-rot hidden title="旋转世界斩倾角（Z）">斩角 32°</button>
  <button type="button" data-quake-btn title="震震·大气碎裂：全校区空震波">空裂</button>
- <button type="button" data-time-btn title="领域展开·无量空处（T）">无量空处</button>
+ <!-- [Reserved: Unlimited Void UI hidden temporarily, underlying code preserved] -->
+ <button type="button" data-time-btn hidden title="领域展开·无量空处">无量空处</button>
  <i class="pSep"></i>
  <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由创意术式沙盒">沙盒</button>
  <button type="button" class="modeBtn" data-game-mode="precision" title="四校区精准定向拆解">定向</button>
@@ -502,32 +546,46 @@ body.walkFallback #perfHud{display:none}
   <div class="walkCard wLeft"><button id="walkExit" title="返回地图（Esc）"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-7-7 7 7 7"/></svg>返回地图</button><i></i><span id="walkCampus"></span></div>
   <div class="wRight"><button id="walkPhysBtn" class="walkCard" aria-pressed="false" aria-keyshortcuts="B" title="切换术式拆迁模式（B）">术式拆迁</button><button id="walkDest" class="walkCard" data-icon="pin">切换地点</button><button class="walkCard" id="walkHelp" title="漫游操作说明" aria-label="漫游操作说明" data-icon="help"></button></div>
  </div>
- <div id="walkPhysBar" hidden aria-label="第一人称术式拆迁工具栏">
-  <div class="pRow">
-   <button type="button" class="on" data-phys-tool="cannon" title="五条悟·虚式「茈」：长按左键/Q 汇聚苍与赫松开释放贯穿抹除波">虚式·茈<kbd>1</kbd></button>
-   <button type="button" data-phys-tool="c4" title="术式反转·「赫」：左键直轰炽红斥力光弹 · 右键/V 滞空布设并远程引爆">反转·赫<kbd>2</kbd></button>
-   <button type="button" data-phys-tool="laser" title="宿傩·切断世界之斩：任意方向左键斩出纯白刀光波 · Z / 滚轮切斩角">世界斩<kbd>3</kbd></button>
-   <button type="button" data-phys-tool="singularity" title="术式顺转·「苍」：按住左键/Q 持续吸引并随准星横扫 · 松开剧烈爆炸">顺转·苍<kbd>4</kbd></button>
-   <button type="button" data-phys-tool="meteor" title="灶·「开」：拉弓射出宿傩炽炎之箭，命中引爆涩谷冲天火柱">灶·开<kbd>5</kbd></button>
-   <button type="button" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：160米血色结界升起鸟居神龛连斩万物">伏魔御厨子<kbd>6</kbd></button>
-  </div>
-  <div class="pRow">
-   <button type="button" class="accent" data-detonate-btn hidden title="解放全部滞留「赫」咒核（V）">解放·赫 (0)</button>
-   <button type="button" data-laser-rot hidden title="旋转世界斩刀光倾角（Z）">斩角 32°</button>
-   <button type="button" data-quake-btn title="震震·大气碎裂：全校区空震冲击波">空裂震</button>
-   <button type="button" data-time-btn title="领域展开·无量空处 1.0× / 0.18× / 0.05×（T）">无量空处</button>
-   <i class="pSep"></i>
-   <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由术式沙盒">沙盒</button>
-   <button type="button" class="modeBtn" data-game-mode="precision" title="四校区精准定向拆解">定向</button>
-   <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒涉谷事变狂潮">狂潮</button>
-   <i class="pSep"></i>
-   <button type="button" data-qual-btn title="多端性能档位：极速 / 均衡 / 极致">画质:极致</button>
-   <button type="button" data-perf-btn title="实时 FPS/物理耗时监控（F3）">性能</button>
-   <button type="button" id="walkPhysMute" title="开关动漫术式与多材质音效">音:开</button>
-   <button type="button" id="walkPhysClear" class="danger" title="一键无损重建所有建筑与废墟（X）">重建<kbd>X</kbd></button>
-   <span id="walkPhysStats">毁楼 0/0 · 单元 0</span>
-  </div>
+ <div id="walkPhysTools" hidden aria-label="术式拆迁辅助工具栏">
+  <button type="button" class="accent" data-detonate-btn hidden title="解放全部滞留「赫」咒核（V）">解放·赫 (0)</button>
+  <button type="button" data-laser-rot hidden title="旋转世界斩刀光倾角（Z / 右键）">斩角 32°</button>
+  <button type="button" data-quake-btn title="震震·大气碎裂：全校区空震冲击波">空裂震</button>
+  <!-- [Reserved: Unlimited Void UI hidden temporarily, underlying code preserved] -->
+  <button type="button" data-time-btn hidden title="领域展开·无量空处">无量空处</button>
+  <i class="pSep"></i>
+  <button type="button" class="modeBtn on" data-game-mode="sandbox" title="自由术式沙盒">沙盒</button>
+  <button type="button" class="modeBtn" data-game-mode="precision" title="四校区精准定向拆解">定向</button>
+  <button type="button" class="modeBtn" data-game-mode="rampage" title="60 秒涉谷事变狂潮">狂潮</button>
+  <i class="pSep"></i>
+  <button type="button" data-qual-btn title="多端性能档位：极速 / 均衡 / 极致">画质:极致</button>
+  <button type="button" data-perf-btn title="实时 FPS/物理耗时监控（F3）">性能</button>
+  <button type="button" id="walkPhysMute" title="开关动漫术式与多材质音效">音:开</button>
+  <button type="button" id="walkPhysClear" class="danger" title="一键无损重建所有建筑与废墟（X）">重建<kbd>X</kbd></button>
+  <span id="walkPhysStats">毁楼 0/0 · 单元 0</span>
  </div>
+ <div id="walkPhysBar" hidden aria-label="第一人称术式快捷栏">
+  <button type="button" class="skillSlot on" style="--sc:#b652ff" data-phys-tool="cannon" title="五条悟·虚式「茈」：长按左键/Q 汇聚苍与赫松开释放 200% 抹除波"><span class="sHead"><span class="sName">虚式·茈</span><kbd>1</kbd></span><span class="sSub">长按蓄力抹除</span></button>
+  <button type="button" class="skillSlot" style="--sc:#ff3347" data-phys-tool="c4" title="术式反转·「赫」：左键直轰炽红斥力光弹 · 右键/V 滞空布设并远程引爆"><span class="sHead"><span class="sName">反转·赫</span><kbd>2</kbd></span><span class="sSub">斥力弹·布核</span></button>
+  <button type="button" class="skillSlot" style="--sc:#eef6ff" data-phys-tool="laser" title="宿傩·切断世界之斩：任意方向左键斩出纯白刀光波 · Z / 右键切斩角"><span class="sHead"><span class="sName">世界斩</span><kbd>3</kbd></span><span class="sSub">纯白空间斩波</span></button>
+  <button type="button" class="skillSlot" style="--sc:#28b4ff" data-phys-tool="singularity" title="术式顺转·「苍」：按住左键/Q 持续吸引并随准星横扫 · 松开剧烈爆炸"><span class="sHead"><span class="sName">顺转·苍</span><kbd>4</kbd></span><span class="sSub">按住吸引·松开爆</span></button>
+  <button type="button" class="skillSlot" style="--sc:#ff7a1f" data-phys-tool="meteor" title="灶·「开」：拉弓射出 3D 宿傩炽炎之箭，命中引爆涩谷冲天火柱"><span class="sHead"><span class="sName">灶·开</span><kbd>5</kbd></span><span class="sSub">3D炎箭·焚天柱</span></button>
+  <button type="button" class="skillSlot" style="--sc:#e81c30" data-phys-tool="domino" title="领域展开·「伏魔御厨子」：百米血色结界升起 3D 伏魔神龛连斩万物"><span class="sHead"><span class="sName">伏魔御厨子</span><kbd>6</kbd></span><span class="sSub">3D神龛·连斩</span></button>
+  <div class="wheelHint" title="滚动鼠标滚轮可快速循环切换 6 大术式"><b>滚轮</b><span>切术式</span></div>
+ </div>
+ <aside id="walkKeybinds" hidden aria-label="术式拆迁按键表">
+  <div class="kbHead"><span class="kbTitle">术式按键表</span><button type="button" class="kbToggle" id="kbToggle" title="收起或展开按键表（K）">收起 K</button></div>
+  <div class="kbBody">
+   <div class="kbRow"><span class="kbKeys"><kbd>滚轮</kbd><kbd>1-6</kbd></span><span class="kbDesc">循环切换术式</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>左键</kbd><kbd>Q</kbd></span><span class="kbDesc">施放 / 长按蓄力</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>右键</kbd><kbd>V</kbd></span><span class="kbDesc">赫布核·解放 / 斩角</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>Z</kbd></span><span class="kbDesc">切换世界斩倾角</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>X</kbd></span><span class="kbDesc">一键重建全校建筑</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>B</kbd></span><span class="kbDesc">开关术式拆迁模式</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>K</kbd></span><span class="kbDesc">收起 / 展开按键表</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>WASD</kbd><kbd>空格</kbd></span><span class="kbDesc">行走 · 跳跃</span></div>
+   <div class="kbRow"><span class="kbKeys"><kbd>F3</kbd><kbd>Esc</kbd></span><span class="kbDesc">性能面板 · 释放鼠标</span></div>
+  </div>
+ </aside>
  <div id="walkTargetHp" hidden aria-live="polite"><div class="hpRow"><strong id="walkTargetName"></strong><span id="walkTargetPct"></span></div><div class="hpTrack"><i id="walkTargetFill"></i></div></div>
  <div id="walkHeading"><span id="wDirection"></span><i></i><span id="wDegrees"></span><i></i><button type="button" id="wHeight" aria-expanded="false" aria-controls="walkProfile" aria-keyshortcuts="H" title="展开前方地形剖面（H）"><svg viewBox="0 0 24 24"><path d="m2 19 8-15 5 9 3-5 5 11H2Zm5-9 3 2 2-3"/></svg><span id="walkAltitude"></span><svg class="slopeChevron" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button></div>
  <section id="walkProfile" hidden aria-label="前方地形剖面"><div><strong>前方地形</strong><span id="walkGrade"></span></div><canvas id="profilePlot" aria-hidden="true"></canvas><div><span id="walkAhead"></span><span id="walkRise"></span></div></section>
@@ -538,7 +596,7 @@ body.walkFallback #perfHud{display:none}
   <div class="tSubRow">
    <button type="button" class="tSubBtn accent" data-detonate-btn hidden>解放·赫 (0)</button>
    <button type="button" class="tSubBtn" data-laser-rot hidden>斩角 32°</button>
-   <button type="button" class="tSubBtn" data-time-btn>无量空处</button>
+   <button type="button" class="tSubBtn" data-time-btn hidden>无量空处</button>
    <button type="button" class="tSubBtn" data-quake-btn>空裂</button>
   </div>
   <button type="button" id="walkTouchFire" aria-label="释放术式或长按蓄力">释放<small>长按蓄力</small></button>
@@ -558,6 +616,7 @@ body.walkFallback #perfHud{display:none}
 <dialog id="dlg"><div class="flex"><h2>地图说明</h2><button id="closeDialog" data-icon="close" title="关闭"></button></div><div id="text"></div></dialog>
 <script src="lib/rapier3d.umd.js"></script>
 <script src="lib/voronoi-shapes.js"></script>
+<script src="lib/campus-models.js"></script>
 <script src="lib/instanced-renderer.js"></script>
 <script src="lib/campus-voices.js"></script>
 <script src="lib/campus-audio-v2.js"></script>
@@ -6164,7 +6223,7 @@ function mapFaces(transMat){
  gl.drawArrays(gl.TRIANGLES,0,(topoOn?facadeEnd:geometry.length)/9)
  if(mapInstanced&&physics&&transMat){
   const fd=physics.getFrameData()
-  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0||fd.fxAddVertCount>0||(fd.fallingChunks&&fd.fallingChunks.length>0)){
+  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0||fd.fxAddVertCount>0||(fd.fallingChunks&&fd.fallingChunks.length>0)||(fd.customModels&&fd.customModels.length>0)){
    const dc=mapInstanced.draw(fd,{
     trans:transMat,
     eyeX:cx+sa*ce*600,eyeY:cy+ca*ce*600,eyeZ:se*600,
@@ -6823,7 +6882,8 @@ document.addEventListener('keydown',e=>{
   if(mapTools[e.key]){physics.setTool(mapTools[e.key]);return}
   if(e.code==='KeyV'&&gameplay){gameplay.detonateAllC4();return}
   if(e.code==='KeyZ'&&gameplay){gameplay.cycleLaserAngle(1);return}
-  if(e.code==='KeyT'&&gameplay){gameplay.toggleBulletTime();return}
+  // [Reserved: Unlimited Void temporarily hidden — gameplay.toggleBulletTime() preserved]
+  // if(e.code==='KeyT'&&gameplay){gameplay.toggleBulletTime();return}
   if(e.code==='KeyX'){if(destruction)destruction.rebuildAll();if(gameplay)gameplay.onRebuild();return}
  }
  if(e.code==='KeyH'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();toggleSurface();return}
@@ -6949,8 +7009,9 @@ if(physics){
  $('mapPhysMute').onclick=()=>{if(audioV2){audioV2.toggleMute();syncMuteLabels()}}
  $('walkPhysBtn').onclick=()=>{
   const on=physics.toggleWalkMode()
+  $('walkPhysBtn').blur()
   if(on&&$('perfHud').hidden)togglePerf()
-  walkBridge.toast(on?'术式拆迁已展开 · 1 虚式茈 / 2 反转赫 / 3 纯白世界斩 / 4 顺转苍(按住吸引松开爆) / 5 灶开 / 6 伏魔御厨子':'已切换回漫游浏览模式',3400)
+  walkBridge.toast(on?'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表':'已切换回漫游浏览模式',3000)
   if(destruction)destruction.updateTargetHud(null)
   walkBridge.request()
  }
@@ -6959,8 +7020,9 @@ if(physics){
  for(const btn of document.querySelectorAll('[data-phys-tool]')){
   btn.onclick=()=>{
    physics.setTool(btn.dataset.physTool)
+   btn.blur()
    const meta=gameplay?.TOOL_META?.[btn.dataset.physTool]
-   if(meta&&walkBridge.active())walkBridge.toast(`${meta.name} · ${meta.tip}`,2100)
+   if(meta&&walkBridge.active())walkBridge.toast(`${meta.key}/6 ${meta.name} · ${meta.tip}`,2100)
   }
  }
  for(const btn of document.querySelectorAll('[data-detonate-btn]'))btn.onclick=()=>{if(gameplay)gameplay.detonateAllC4()}
@@ -8439,7 +8501,7 @@ uniform bool facadeBatch;
  function drawWalkInst(invert=false,skipUpload=false){
   if(!walkInst||!physics)return 0
   const fd=physics.getFrameData()
-  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount&&!fd.fxAddVertCount&&(!fd.fallingChunks||!fd.fallingChunks.length))return 0
+  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount&&!fd.fxAddVertCount&&(!fd.fallingChunks||!fd.fallingChunks.length)&&(!fd.customModels||!fd.customModels.length))return 0
   const cyaw=cos(st.yaw),syaw=sin(st.yaw),cp=cos(st.pitch),sp=sin(st.pitch)
   return walkInst.draw(fd,{
    eyeX:st.x+st.shakeX,eyeY:st.y+st.shakeY,eyeZ:st.eye+st.bob+st.shakeZ,
@@ -9127,10 +9189,29 @@ view.onpointerdown=e=>{
   try{const result=view.requestPointerLock();if(result?.catch)result.catch(()=>{})}catch{}
  }
 }
-view.onwheel=e=>{
- if(st.on&&physics&&physics.modeActive&&physics.currentTool==='laser'&&gameplay){
-  e.preventDefault();gameplay.cycleLaserAngle(e.deltaY>0?1:-1);request()
- }
+let lastWheelSwitchAt=0
+function handleWalkWheel(e){
+ if(!st.on||dial.open||!physics||!physics.modeActive||!gameplay)return
+ if(document.pointerLockElement!==view&&e.target?.closest?.('#walkPhysTools,#walkKeybinds'))return
+ e.preventDefault()
+ const now=performance.now()
+ if(now-lastWheelSwitchAt<90||abs(e.deltaY)<4)return
+ lastWheelSwitchAt=now
+ const t=physics.cycleTool(e.deltaY>0?1:-1)
+ const meta=gameplay.TOOL_META[t]
+ if(meta)toast(`${meta.key}/6 ${meta.name} · ${meta.tip}`,1700)
+ request()
+}
+container.addEventListener('wheel',handleWalkWheel,{passive:false})
+const kbPanel=$('walkKeybinds'),kbToggleBtn=$('kbToggle')
+function setKeybindsCollapsed(col){
+ if(!kbPanel||!kbToggleBtn)return
+ kbPanel.classList.toggle('collapsed',!!col)
+ kbToggleBtn.textContent=col?'按键表 K':'收起 K'
+}
+if(kbToggleBtn){
+ kbToggleBtn.onclick=()=>setKeybindsCollapsed(!kbPanel.classList.contains('collapsed'))
+ if(innerWidth<=900||touchDevice())setKeybindsCollapsed(true)
 }
 view.onpointermove=e=>{
  if(held?.id!==e.pointerId)return
@@ -9234,12 +9315,14 @@ document.addEventListener('keydown',e=>{
  }
  if(e.repeat)return
  if(physics&&gameplay){
-  if(e.code==='KeyB'){e.preventDefault();const on=physics.toggleWalkMode();if(on&&$('perfHud').hidden){$('perfHud').hidden=false;physics.updateHud()}toast(on?'术式拆迁已展开 · 1 虚式茈 / 2 反转赫 / 3 纯白世界斩 / 4 顺转苍(按住吸引松开爆) / 5 灶开 / 6 伏魔御厨子':'已切换回漫游浏览模式',3400);if(destruction)destruction.updateTargetHud(null);request();return}
+  if(e.code==='KeyB'){e.preventDefault();const on=physics.toggleWalkMode();if(on&&$('perfHud').hidden){$('perfHud').hidden=false;physics.updateHud()}toast(on?'术式拆迁已展开 · 滚轮 / 1-6 切换术式 · K 开关按键表':'已切换回漫游浏览模式',3000);if(destruction)destruction.updateTargetHud(null);request();return}
+  if(e.code==='KeyK'){e.preventDefault();if(kbPanel&&!kbPanel.hidden)setKeybindsCollapsed(!kbPanel.classList.contains('collapsed'));return}
   if(e.code==='F3'){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;physics.updateHud();return}
   if(e.code==='KeyQ'){e.preventDefault();if(!physics.modeActive)physics.toggleWalkMode(true);const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir);else gameplay.fireWalkPrimary(origin,dir);request();return}
   if(e.code==='KeyV'){e.preventDefault();const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);gameplay.fireWalkSecondary(origin,dir);request();return}
   if(e.code==='KeyZ'){e.preventDefault();gameplay.cycleLaserAngle(1);request();return}
-  if(e.code==='KeyT'){e.preventDefault();gameplay.toggleBulletTime();request();return}
+  // [Reserved: Unlimited Void temporarily hidden — gameplay.toggleBulletTime() preserved]
+  // if(e.code==='KeyT'){e.preventDefault();gameplay.toggleBulletTime();request();return}
   if(e.code==='KeyC'){e.preventDefault();const dir=faceRay(st.w*.5,st.h*.5),fl=hypot(dir[0],dir[1])||1;gameplay.spawnCratePyramid(st.x+(dir[0]/fl)*7,st.y+(dir[1]/fl)*7);request();return}
   if(e.code==='KeyX'){e.preventDefault();if(destruction)destruction.rebuildAll();gameplay.onRebuild();return}
   const walkTools={'1':'cannon','2':'c4','3':'laser','4':'singularity','5':'meteor','6':'domino'}
