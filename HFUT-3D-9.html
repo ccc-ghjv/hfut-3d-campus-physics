@@ -1700,17 +1700,6 @@ function mainBuilding(p){
  beam([x,17.58,37.07],[x,13.72,37.02],.12,0x80776a)
  }
  sign(0,17.89,37.92,37,5.02,246)
- rod(0,9,37.2,.118,.069,15.3,0x999e98,8)
- for(let j=0;j<8;j++){
- const a=j/8,b=(j+1)/8
- let corner=(u,v)=>world(5.3*u,9+.7*sin(u*6.1),52.4-u*.65+.15*cos(u*6)-v*3.36)
- face(corner(a,0),corner(b,0),corner(b,1),corner(a,1),0xda2621,.92+.12*cos(a*6.1))
- }
- for(let [a,b,r,tilt] of [[.167,.249,.485,0],[.334,.102,.161,.38],[.4,.206,.16,.15],[.4,.32,.16,.92],[.334,.414,.16,.64]]){
- let star=(x,y)=>world(5.3*x,9+.7*sin(x*6.1)+.066,52.4-x*.65+.15*cos(x*6)-y*3.36)
- let point=i=>{let d=r*(i%2?.38:1),t=pi*i/5+tilt;return star(a+sin(t)*d/5.3,b-cos(t)*d/3.36)}
- for(let i=0;i<10;i++)face(star(a,b),point(i),point(i+1),null,0xffdc38)
- }
  box(0,-6,37.16,15,5.2,1.5,0xc7c6bd,0,0xddd9d1)
 }
 
