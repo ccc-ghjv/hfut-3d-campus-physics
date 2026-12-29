@@ -8239,6 +8239,7 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
    if(pr.sStart<sMin)sMin=pr.sStart;if(pr.sEnd>sMax)sMax=pr.sEnd
   }
   clearPropCircleFromWalk(pr.x,pr.y,pr.kind==='tree'?.26+pr.s*.02:.24)
+  if(pr.kind==='tree'&&physics.removeTreeColliderAt)physics.removeTreeColliderAt(pr.x,pr.y,2.2)
   // Compute physically authentic launch vector (Lapse Blue sucks INWARD, Reversal Red rockets AWAY!)
   let vx=0,vy=0,vz=4
   if(mode==='vortex'){
