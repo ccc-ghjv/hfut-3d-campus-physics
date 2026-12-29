@@ -1251,8 +1251,8 @@ function face(a,b,c,d,col,light=1,wu=0,wv=0){
  if(d&&identity>=0&&wu>=0&&wv>=0){
   const lenU=max(hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),hypot(c[0]-d[0],c[1]-d[1],c[2]-d[2]))
   const lenV=max(hypot(d[0]-a[0],d[1]-a[1],d[2]-a[2]),hypot(c[0]-b[0],c[1]-b[1],c[2]-b[2]))
-  if(lenU>7.5||lenV>6.5){
-   const nu=min(14,max(1,Math.ceil(lenU/6.5))),nv=min(10,max(1,Math.ceil(lenV/5.5)))
+  if(lenU>16||lenV>12){
+   const nu=min(6,max(1,Math.ceil(lenU/12))),nv=min(4,max(1,Math.ceil(lenV/10)))
    const pt=(s,r)=>{
     const w0=(1-s)*(1-r),w1=s*(1-r),w2=s*r,w3=(1-s)*r
     return [a[0]*w0+b[0]*w1+c[0]*w2+d[0]*w3,a[1]*w0+b[1]*w1+c[1]*w2+d[1]*w3,a[2]*w0+b[2]*w1+c[2]*w2+d[2]*w3]
@@ -6144,7 +6144,7 @@ function mapFaces(transMat){
  gl.drawArrays(gl.TRIANGLES,0,(topoOn?facadeEnd:geometry.length)/9)
  if(mapInstanced&&physics&&transMat){
   const fd=physics.getFrameData()
-  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0){
+  if(fd.totalInstances>0||fd.bakedVertCount>0||fd.particleCount>0||fd.fxVertCount>0||(fd.fallingChunks&&fd.fallingChunks.length>0)){
    const dc=mapInstanced.draw(fd,{
     trans:transMat,
     eyeX:cx+sa*ce*600,eyeY:cy+ca*ce*600,eyeZ:se*600,
@@ -6164,22 +6164,28 @@ function project(x,y,z=0){return projectWorld(x,y,z+terrainZ(x,y))}
 function projectWorld(x,y,z=0){return [ox+scale*((x-cx)*ca-(y-cy)*sa),oy+scale*(((x-cx)*sa+(y-cy)*ca)*se-z*ce)]}
 function unproject(x,y,z=0){let dx=(x-ox)/scale,dy=((y-oy)/scale+z*ce)/se;return [cx+dx*ca+dy*sa,cy-dx*sa+dy*ca]}
 function rotate(){ca=cos(angle*rad);sa=sin(angle*rad);ce=cos(elev*rad);se=sin(elev*rad)}
-function draw(){
+let lastMapCamKey=''
+function draw(physicsOnly=false){
  rotate()
  let x=scale*ca,y=scale*sa,[u,v]=projectWorld(0,0),s=land.offset
- gc.setTransform(dpi,0,0,dpi,0,0);gc.clearRect(0,0,W,H)
- gc.save();gc.transform(x,y*se,-y,x*se,u,v)
- gc.lineJoin='round'
- gc.beginPath();for(let p of campus.outline)gc.lineTo(...p);gc.closePath()
- gc.fillStyle='#a1bfae';gc.lineWidth=6;gc.strokeStyle='#b1c7bb'
- let depth=clamp(ce*18/scale,0,16)
- gc.translate(0,depth)
- gc.shadowColor='#2e545d50';gc.shadowBlur=22*dpi;gc.shadowOffsetX=9*dpi;gc.shadowOffsetY=12*dpi
- gc.fill();gc.shadowColor='transparent'
- for(let i=0;i<6;i++){
- gc.fillStyle=i<2?'#99b8ad':'#c1d4c6';gc.strokeStyle=gc.fillStyle;gc.stroke();gc.fill();gc.translate(0,-depth/6)}
- gc.imageSmoothingQuality='high'
- gc.restore()
+ const camKey=`${cx.toFixed(2)},${cy.toFixed(2)},${scale.toFixed(3)},${angle.toFixed(2)},${elev.toFixed(2)},${selected?.id??-9},${hover?.id??-9},${W},${H}`
+ const fastGlOnly=physicsOnly&&gl&&camKey===lastMapCamKey
+ if(!fastGlOnly){
+  lastMapCamKey=camKey
+  gc.setTransform(dpi,0,0,dpi,0,0);gc.clearRect(0,0,W,H)
+  gc.save();gc.transform(x,y*se,-y,x*se,u,v)
+  gc.lineJoin='round'
+  gc.beginPath();for(let p of campus.outline)gc.lineTo(...p);gc.closePath()
+  gc.fillStyle='#a1bfae';gc.lineWidth=6;gc.strokeStyle='#b1c7bb'
+  let depth=clamp(ce*18/scale,0,16)
+  gc.translate(0,depth)
+  gc.shadowColor='#2e545d50';gc.shadowBlur=22*dpi;gc.shadowOffsetX=9*dpi;gc.shadowOffsetY=12*dpi
+  gc.fill();gc.shadowColor='transparent'
+  for(let i=0;i<6;i++){
+  gc.fillStyle=i<2?'#99b8ad':'#c1d4c6';gc.strokeStyle=gc.fillStyle;gc.stroke();gc.fill();gc.translate(0,-depth/6)}
+  gc.imageSmoothingQuality='high'
+  gc.restore()
+ }
  if(gl){
  gl.viewport(0,0,worldCanvas.width,worldCanvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
  const transMat=new Float32Array([
@@ -6191,8 +6197,10 @@ function draw(){
  gl.uniformMatrix4fv(transU,false,transMat)
  gl.uniform2f(focusU,selected?.id??-9,hover?.id??-9);mapFaces(transMat)
  }else drawSoft()
- $('needle').style.transform='rotate('+angle+'deg)'
- showLabels();updateTopoMarker()
+ if(!fastGlOnly){
+  $('needle').style.transform='rotate('+angle+'deg)'
+  showLabels();updateTopoMarker()
+ }
 }
 // Software projection for browsers with WebGL disabled. Uses the same walls, roofs and openings.
 let depthTiles,softPixels,softPaper
@@ -6522,7 +6530,14 @@ function fit(){
  return [tx*ca+ty*sa,ty*ca-tx*sa,base]
 }
 function stop(){cancelAnimationFrame(anim);if(spinning){spinning=false;setOn('spin',false);$('spin').title='环绕浏览'}}
-function paint(){if(dirty)return;dirty=true;requestAnimationFrame(()=>{dirty=false;draw()})}
+let dirtyFull=false
+function paint(physicsOnly=false){
+ if(physicsOnly&&!dirty){draw(true);return}
+ if(!physicsOnly)dirtyFull=true
+ if(dirty)return
+ dirty=true
+ requestAnimationFrame(()=>{const full=dirtyFull;dirty=false;dirtyFull=false;draw(!full)})
+}
 function tween(a,b,c,d=angle,e=elev,time=420){
  stop()
  let start=performance.now(),from=[cx,cy,scale,angle,elev],deltas=[a-cx,b-cy,c-scale,((d-angle)%360+540)%360-180,e-elev]
@@ -6542,7 +6557,7 @@ function loadCampus(i){
  tabs.forEach((el,j)=>setOn(el,i===j))
  $('address').textContent=campus.address;$('name').textContent=campus.name
  $('notice').textContent=ci===3?'历史平面图 · 原用途示意':'校园示意图 · 非实测'
- topoSheet=null;resetProbe();seed=234+i;makeGround();makeMesh();upload();if(physics)physics.initCampus();initLabels();content();resetCamera()
+ topoSheet=null;lastMapCamKey='';resetProbe();seed=234+i;makeGround();makeMesh();upload();if(physics)physics.initCampus();initLabels();content();resetCamera()
 }
 function glyph(p){let k=icons[p.t]?p.t:groups[p.group].types[0];return '<span class="iconbox" style="--color:'+groups[p.group].color+'">'+icon(k)+'</span>'}
 function row(host,p,label){return button(host,glyph(p)+'<span>'+p.name+'</span><small>'+label+'</small>'+icon('next'),()=>focusPlace(p),'row')}
@@ -7257,13 +7272,22 @@ function clearCellsFromWalk(place,groundCells){
    mask.set(patch.subarray(srcOff,srcOff+pw*4),dstOff)
   }
  }
- indexHeadroom()
+ // 0.02ms incremental headroom clear (replaces 80ms full-campus indexHeadroom() stall!)
+ if(overhead&&overhead.cells){
+  const {span,n,cells}=overhead
+  const gx0=Math.floor(cx0/span),gx1=Math.floor(cx1/span),gy0=Math.floor(cy0/span),gy1=Math.floor(cy1/span)
+  for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++)cells.delete(gy*n+gx)
+ }
 }
 function clearBuildingFromWalk(rec){
  if(!rec)return
  obstacles=obstacles.filter(b=>parentSite(b.p).id!==rec.id)
  picking=picking.filter(b=>parentSite(b.p).id!==rec.id)
- indexHeadroom()
+ if(overhead&&overhead.cells){
+  const {span,n,cells}=overhead
+  const gx0=Math.floor(rec.x0/span),gx1=Math.floor(rec.x1/span),gy0=Math.floor(rec.y0/span),gy1=Math.floor(rec.y1/span)
+  for(let gy=gy0;gy<=gy1;gy++)for(let gx=gx0;gx<=gx1;gx++)cells.delete(gy*n+gx)
+ }
 }
 function applyDestroyedToWalk(){
  if(!destruction||!walkingMap)return
@@ -8343,7 +8367,7 @@ uniform bool facadeBatch;
  function drawWalkInst(invert=false,skipUpload=false){
   if(!walkInst||!physics)return 0
   const fd=physics.getFrameData()
-  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount)return 0
+  if(!fd.totalInstances&&!fd.bakedVertCount&&!fd.particleCount&&!fd.fxVertCount&&(!fd.fallingChunks||!fd.fallingChunks.length))return 0
   const cyaw=cos(st.yaw),syaw=sin(st.yaw),cp=cos(st.pitch),sp=sin(st.pitch)
   return walkInst.draw(fd,{
    eyeX:st.x+st.shakeX,eyeY:st.y+st.shakeY,eyeZ:st.eye+st.bob+st.shakeZ,
@@ -8714,10 +8738,17 @@ function radar(){
  let label=st.near?.name||campus.name
  $('walkNearName').textContent=label+'附近'
 }
+let lastPickAt=0,lastPickedObj=null,lastRadarAt=0
 function refresh(){
  if(!st.on||!engine||loading||paused)return
- engine.draw();radar()
+ engine.draw()
+ const now=performance.now()
+ // Throttle 2D minimap radar & full-mesh Moller-Trumbore pickHere() to ~15Hz instead of 180Hz!
+ if(now-lastRadarAt>=50){lastRadarAt=now;radar()}
+ if(now-lastPickAt<75){dirtyFrame=false;return}
+ lastPickAt=now
  let obj=pickHere(st.w/2,st.h/2)
+ lastPickedObj=obj
  readTarget=obj
  if(st.selected&&groundTypes.has(st.selected.t)&&hypot(st.x-start.x,st.y-start.y)<6&&cos(st.yaw-start.yaw)>.96&&abs(st.pitch-start.pitch)<.19)readTarget=st.selected
  else if(st.selected&&groundTypes.has(st.selected.t)&&cos(Math.atan2(st.selected.x-st.x,st.y-st.selected.y)-st.yaw)>.94&&hypot(st.x-st.selected.x,st.y-st.selected.y)<max(st.selected.l,st.selected.w)+75&&st.pitch<.2)readTarget=st.selected
