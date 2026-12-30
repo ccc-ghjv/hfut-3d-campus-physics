@@ -1,7 +1,27 @@
+# Internal developer notes (local only — never commit or release)
+DEV_EXPERIENCE.md
+*.internal.md
+notes/
+scratch/
+
+# Release build outputs & archives
+dist/
+release/
+*.zip
+*.tar.gz
+
 # OS & editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 .vscode/
-*.log
-node_modules/
+.idea/
+*.swp
+*.swo
+*~
 
+# Logs & temporary files
+*.log
+*.tmp
+.cache/
+node_modules/
