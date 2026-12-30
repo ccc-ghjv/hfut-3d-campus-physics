@@ -8113,6 +8113,15 @@ function handleSpaceTap(){
  lastSpaceTapAt=now
  if(!flying)jump()
 }
+function getFinalCameraAim(){
+ const cyaw=cos(st.yaw),syaw=sin(st.yaw),cp=cos(st.pitch),sp=sin(st.pitch)
+ return {
+  eye:[st.x+st.shakeX,st.y+st.shakeY,st.eye+st.bob+st.shakeZ],
+  dir:[syaw*cp,-cyaw*cp,sp],
+  right:[cyaw,syaw,0],
+  up:[-syaw*sp,cyaw*sp,cp]
+ }
+}
 function update(dt){
  let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-joyY
  let s=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joyX
@@ -8125,8 +8134,8 @@ function update(dt){
  let m=max(1,hypot(f,s)),moveSp=flying?24:(st.fast||keys.has('ShiftLeft')||keys.has('ShiftRight')?15.5:6.2),d=moveSp*dt/m
  if(t||pitch){st.yaw+=1.65*t*dt;st.pitch=clamp(st.pitch+pitch*1.04*dt,-1.22,1.28)}
  const x=st.x,y=st.y,oldFeet0=feet,hadAir=airborne,oldBob=st.bob
- const playerAim={eye:[st.x,st.y,st.eye+st.bob],dir:faceRay(st.w*.5,st.h*.5)}
- if(gameplay&&gameplay.charging)gameplay.updateChargeAim(playerAim.eye,playerAim.dir)
+ const playerAim=getFinalCameraAim()
+ if(gameplay&&gameplay.charging)gameplay.updateChargeAim(playerAim.eye,playerAim.dir,playerAim)
  const physActive=physics?physics.step(dt,playerAim):false
  const previewActive=!!(gameplay&&gameplay.hasLiveFxPreview())
  const groundPre=max(floorZ(st.x,st.y),roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
@@ -9417,6 +9426,12 @@ function radar(){
 let lastPickAt=0,lastPickedObj=null,lastRadarAt=0
 function refresh(){
  if(!st.on||!engine||loading||paused)return
+ // Lock any in-hand held items (Hollow Purple orb, Fuga flaming bow, World Slash sightline) to the EXACT post-move/post-shake camera matrix right before draw!
+ if(physics&&gameplay&&(gameplay.charging||gameplay.hasLiveFxPreview())){
+  const camAim=getFinalCameraAim()
+  if(gameplay.charging)gameplay.updateChargeAim(camAim.eye,camAim.dir,camAim)
+  physics.refreshFx(camAim)
+ }
  engine.draw()
  const now=performance.now()
  // Throttle 2D minimap radar & full-mesh Moller-Trumbore pickHere() to ~15Hz instead of 180Hz!
@@ -9724,9 +9739,9 @@ view.oncontextmenu=e=>e.preventDefault()
 view.onpointerdown=e=>{
  if(document.pointerLockElement===view){
   if(physics&&physics.modeActive&&gameplay){
-   const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5)
+   const camAim=getFinalCameraAim(),origin=camAim.eye,dir=camAim.dir
    if(e.button===0){
-    if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir)
+    if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir,camAim)
     else gameplay.fireWalkPrimary(origin,dir)
     request()
    }else if(e.button===2){
@@ -9817,9 +9832,9 @@ if(touchFireBtn){
   e.preventDefault();e.stopPropagation();try{touchFireBtn.setPointerCapture(e.pointerId)}catch{}
   if(!physics.modeActive)physics.toggleWalkMode(true)
   firePtr={id:e.pointerId,x:e.clientX,y:e.clientY}
-  const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5)
+  const camAim=getFinalCameraAim(),origin=camAim.eye,dir=camAim.dir
   if(gameplay.isHoldTool(physics.currentTool)){
-   if(gameplay.beginCharge(origin,dir))touchFireBtn.classList.add('charging')
+   if(gameplay.beginCharge(origin,dir,camAim))touchFireBtn.classList.add('charging')
   }else{
    gameplay.fireWalkPrimary(origin,dir)
   }
@@ -9926,7 +9941,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyB'){e.preventDefault();if(physics.modeActive){physics.toggleWalkMode(false);toast('已切换回漫游浏览模式',2000);if(destruction)destruction.updateTargetHud(null);request()}else{openModePicker('walk')}return}
   if(e.code==='KeyK'){e.preventDefault();if(kbPanel&&!kbPanel.hidden)setKeybindsCollapsed(!kbPanel.classList.contains('collapsed'));return}
   if(e.code==='F3'){e.preventDefault();$('perfHud').hidden=!$('perfHud').hidden;physics.updateHud();return}
-  if(e.code==='KeyQ'){e.preventDefault();if(!physics.modeActive)physics.toggleWalkMode(true);const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(origin,dir);else gameplay.fireWalkPrimary(origin,dir);request();return}
+  if(e.code==='KeyQ'){e.preventDefault();if(!physics.modeActive)physics.toggleWalkMode(true);const camAim=getFinalCameraAim();if(gameplay.isHoldTool(physics.currentTool))gameplay.beginCharge(camAim.eye,camAim.dir,camAim);else gameplay.fireWalkPrimary(camAim.eye,camAim.dir);request();return}
   if(e.code==='KeyV'){e.preventDefault();const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(st.w*.5,st.h*.5);gameplay.fireWalkSecondary(origin,dir);request();return}
   if(e.code==='KeyZ'){e.preventDefault();gameplay.cycleLaserAngle(1);request();return}
   // [Reserved: Unlimited Void temporarily hidden — gameplay.toggleBulletTime() preserved]
