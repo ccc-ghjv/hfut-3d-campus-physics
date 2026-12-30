@@ -20,7 +20,7 @@
 | **双通道 Additive 霓虹光晕渲染** | `lib/instanced-renderer.js` | WebGL1 `ANGLE_instanced_arrays`（兼容 WebGL2）：Pass 1 实心整楼倾覆 `chunkProg` + **Pass 1B 实雕 3D 模型 `modelProg`（含水面反射与自发光材质）**、Pass 2 硬件实例化 Voronoi 碎块、Pass 3A/3B 体积尘烟与 Additive 霓虹能量球、Pass 4A/4B 墨黑斩芯与发光斩击/闪电 |
 | **结构单元、整楼崩坏与无锯齿碎裂** | `lib/campus-destruction-v2.js` | 四边形配对三角形映射（彻底消除斜三角锯齿毛刺）、承重柱 Load-Path BFS 悬挑失稳判定、**0.14s 动漫延迟斩断顿帧**、22,000+ 顶点实心整楼倾覆 + 坠地尘暴冲击环（Stage 1）→ 径向 Voronoi 二次粉碎（Stage 2） |
 | **7 大动漫级术式与 3 大模式** | `lib/campus-gameplay.js` | 苍×赫实时汇聚蓄力预览、空间裂隙斩角预览、全屏非阻塞式 Impact Frame 冲击帧、左侧书法切入条、领域滤镜与白胡子大气碎裂 SVG |
-| **动漫术式高清原声 & 原版音效** | `lib/campus-voices.js` + `lib/campus-audio-v2.js` | 内置 **10 段 48 kHz 高清纯人声《咒术回战》台词 + 4 段动漫原版术式音效**（零 CORS 离线 `file://` Web Audio 解码 + 爆破自动闪避），含高清干声五条悟「術式反転・赫！」「術式順転・出力最大・蒼！」「虚式・茈」与两面宿傩「解！」「開」「伏魔御厨子」，并接入赫/苍/世界斩/茈原版动画释放音效 |
+| **动漫术式高清原声 & 原版音效** | `lib/campus-voices.js` + `lib/campus-audio-v2.js` | 内置 **10 段 48 kHz 高清纯人声《咒术回战》台词 + 4 段动漫原版术式音效**（零 CORS 离线 `file://` Web Audio 解码 + 爆破自动闪避），含高清干声五条悟「術式反転・赫！」「術式順転・蒼」「虚式・茈」与两面宿傩「解！」「開」「伏魔御厨子」，并接入赫/苍/世界斩/茈原版动画释放音效 |
 | **3D Voronoi 几何库** | `lib/voronoi-shapes.js` | 16 种不规则 3D 半空间裁剪多面体：砖石碎块、裸露钢筋混凝土断板、玻璃碎片、坡屋顶瓦片、咒核球体与木箱 |
 | **局部脏矩形遮罩 & 全端适配** | `HFUT-3D-9.html` | 9 参数精确裁剪 `drawImage` 更新步行遮罩（像素回读减少 2,250×）、动态 WebGL DPR 上限随画质档位联动、移动端横竖屏零重叠拇指区操作键 |
 
