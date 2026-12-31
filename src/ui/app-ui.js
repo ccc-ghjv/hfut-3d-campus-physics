@@ -537,7 +537,7 @@ wrap.onpointercancel=e=>{pointers.delete(e.pointerId);moving=true;velCx=velCy=ve
 wrap.onpointerleave=()=>{hoverPt=null;if(hover){hover=null;paint()}}
 function help(){
  $('dlg').querySelector('h2').textContent='地图说明';$('dlg').classList.remove('storyDlg');
- $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」或双击已选建筑可在它附近出发。</p><p>电脑上拖动地图平滑惯性平移，滚轮以鼠标为中心平滑缩放，双击空地快速放大，按住右键左右旋转、上下调整俯角；也可使用方向键或 WASD 平滑漫游地图、Q/E 旋转视角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>原著咒术物理拆迁（大地图预览 + 第一人称双模式）：</strong>在 3D 大地图点击右侧「拆迁」或按 <strong>B</strong>，或进入「第一人称」后点击「术式拆迁」/ 按 <strong>B</strong>，均可按需加载物理引擎并任选<strong>自由沙盒 / 精准定向 / 60 秒狂潮</strong>三种玩法；左三为五条悟术式（<strong>1 顺转·苍、2 反转·赫、3 虚式·茈</strong>），右三为两面宿傩术式（<strong>4 世界斩、5 灶·开、6 伏魔御厨子</strong>），按 <strong>X</strong> 一键无损重建。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+escapeHtml(campus.name)+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+escapeHtml(campus.note)+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(s)+'">'+escapeHtml(t)+' ↗</a>').join('')
+ $('text').innerHTML='<p>选择右上角的「第一人称」可以在校园内步行。选中地点后，点击「从这里漫游」或双击已选建筑可在它附近出发。</p><p>电脑上拖动地图平滑惯性平移，滚轮以鼠标为中心平滑缩放，双击空地快速放大，按住右键左右旋转、上下调整俯角；也可使用方向键或 WASD 平滑漫游地图、Q/E 旋转视角。手机上单指拖动，双指缩放或旋转。</p><p>点击右侧的「地形」或按 H 可查看分层设色和等高线。选中校园内的空地后，点击图例上的「从这里漫游」可从附近出发。等高线按地面估算，不包含桥面和屋顶。</p><p><strong>原著咒术物理拆迁（第一人称漫游专属）：</strong>点击右上角「第一人称」进入漫游后，点击「术式拆迁」或按 <strong>B</strong> 即可按需加载物理引擎并任选<strong>自由沙盒 / 精准定向 / 60 秒狂潮</strong>三种玩法（3D 俯视总览预览暂不开放拆迁）；左三为五条悟术式（<strong>1 顺转·苍、2 反转·赫、3 虚式·茈</strong>），右三为两面宿傩术式（<strong>4 世界斩、5 灶·开、6 伏魔御厨子</strong>），按 <strong>X</strong> 一键无损重建。</p><p>点击建筑或地名查看历史时间线。点击年份旁的“出处”，可以联网查阅校方原文。搜索覆盖四个校区，也可以按 / 开始搜索。按 Home 回到全景，按 Esc 退出当前操作。</p><h3>'+escapeHtml(campus.name)+' · '+places.filter(p=>p.name).length+' 个地点</h3><p>'+escapeHtml(campus.note)+'</p><p>这是一份根据公开资料制作的非官方校园导览图。地标参考学校公开照片、建筑介绍和航拍资料。点击建筑后，展开「建筑特点与参考资料」可以查看建模依据。六安路按历史平面图展示，旧楼立面为推定复原。地形参考公开高程栅格，湖面、场地和楼前平台按校区平面图调平。海拔为近似值，尺寸、楼栋细节和绿化为示意，校门通行及楼宇用途以学校公告和现场为准。</p><h3>参考资料</h3>'+campus.sources.map(([t,s])=>'<a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(s)+'">'+escapeHtml(t)+' ↗</a>').join('')
  $('dlg').showModal();$('dlg').scrollTop=0
 }
 $('about').onclick=$('source').onclick=$('notice').onclick=help
@@ -591,7 +591,8 @@ document.addEventListener('keydown',e=>{
  }
  if(walk.active||$('dlg').open||e.target===q)return
  if(e.code==='F3'&&!e.repeat){e.preventDefault();togglePerfHud();return}
- if(e.code==='KeyB'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('mapPhysBtn')?.click();return}
+ // [Temporarily disabled: 3D overview preview demolition]
+ // if(e.code==='KeyB'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('mapPhysBtn')?.click();return}
  if(physics&&physics.mapModeActive&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
   const mapTools={'1':'singularity','2':'c4','3':'cannon','4':'laser','5':'meteor','6':'domino'}
   if(mapTools[e.key]){physics.setTool(mapTools[e.key]);return}
@@ -746,10 +747,8 @@ function wirePhysicsUI(){
  function enterDemolitionWithMode(mode){
   closeModePicker()
   if(modePickerTarget==='map'){
-   if(plan){plan=false;setOn('mode3',true);setOn('mode2',false);elev=defaultElev[ci]}
-   if(!physics.mapModeActive)physics.toggleMapMode(true)
-   if(gameplay)gameplay.setGameMode(mode)
-   paint()
+   // [Temporarily disabled: 3D overview preview demolition]
+   return
   }else{
    if(!physics.modeActive)physics.toggleWalkMode(true)
    if(gameplay)gameplay.setGameMode(mode)
@@ -880,32 +879,15 @@ function ensurePhysicsStack(){
  return physicsLoadPromise
 }
 if(window.CampusPhysicsV2&&window.VoronoiShapes)initPhysicsStack()
-if($('mapPhysBtn'))$('mapPhysBtn').onclick=async()=>{
+if($('mapPhysBtn'))$('mapPhysBtn').onclick=()=>{
  const btn=$('mapPhysBtn')
  btn.blur()
+ // [Temporarily disabled: 3D overview preview demolition]
  if(physics&&physics.mapModeActive){
   physics.toggleMapMode(false)
   if(destruction)destruction.updateTargetHud(null)
   draw()
-  return
  }
- if(!physics){
-  if(btn.disabled)return
-  const prevNodes=[...btn.childNodes]
-  btn.disabled=true
-  btn.textContent='加载引擎…'
-  try{
-   await ensurePhysicsStack()
-  }catch(err){
-   console.error(err)
-   return
-  }finally{
-   btn.disabled=false
-   btn.replaceChildren(...prevNodes)
-  }
- }
- if(walkBridge.active())return
- openModePicker('map')
 }
 $('walkPhysBtn').onclick=async()=>{
  const btn=$('walkPhysBtn')

@@ -424,3 +424,13 @@ test('large-scale destruction eliminates runtime Canvas getImageData readbacks a
   assert.match(phys, /function removeTreeCollidersInRadius\(/, 'mass prop destruction must remove tree colliders in one batched pass');
 });
 
+test('3D overview preview demolition mode stays temporarily disabled while walk demolition remains available', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'HFUT-3D-9.html'), 'utf8');
+  assert.match(html, /<button id="mapPhysBtn" hidden disabled\b/, '#mapPhysBtn must be hidden and disabled in 3D overview');
+  assert.match(html, /<button id="walkPhysBtn" class="walkCard"/, 'first-person walk demolition button must stay active');
+  const ui = fs.readFileSync(path.join(ROOT, 'src/ui/app-ui.js'), 'utf8');
+  assert.doesNotMatch(ui, /^\s*if\(e\.code==='KeyB'.*mapPhysBtn/m, 'overview KeyB shortcut must not trigger map demolition');
+  const phys = fs.readFileSync(path.join(ROOT, 'lib/campus-physics-v2.js'), 'utf8');
+  assert.match(phys, /function toggleMapMode\(force\)\s*\{\s*\/\/ \[Temporarily disabled[^\n]*\n\s*mapModeActive = false;/);
+});
+
