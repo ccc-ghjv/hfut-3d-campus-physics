@@ -7,7 +7,8 @@
     "dev": "npm run build:genie && node server.js",
     "start": "node server.js",
     "build:genie": "esbuild src/genie/genie-client.js --bundle --format=iife --global-name=HFUTGenieClient --target=es2020 --minify --outfile=lib/genie-world-client.js",
-    "build": "npm run build:genie && node --check server.js && node --check lib/voronoi-shapes.js && node --check lib/campus-models.js && node --check lib/instanced-renderer.js && node --check lib/campus-voices.js && node --check lib/campus-audio-v2.js && node --check lib/campus-physics-v2.js && node --check lib/campus-destruction-v2.js && node --check lib/campus-gameplay.js && node --check src/core/perf-manager.js && node --check src/core/lod-streamer.js && node --check src/data/campuses.js && node --check src/map/terrain.js && node --check src/map/buildings.js && node --check src/map/renderer.js && node --check src/ui/app-ui.js && node --check src/walk/walk-engine.js && node --check src/genie/genie-ui.js",
+    "build:pages": "node scripts/build-static.js",
+    "build": "npm run build:genie && node --check server.js && node --check scripts/build-static.js && node --check lib/voronoi-shapes.js && node --check lib/campus-models.js && node --check lib/instanced-renderer.js && node --check lib/campus-voices.js && node --check lib/campus-audio-v2.js && node --check lib/campus-physics-v2.js && node --check lib/campus-destruction-v2.js && node --check lib/campus-gameplay.js && node --check src/core/perf-manager.js && node --check src/core/lod-streamer.js && node --check src/data/campuses.js && node --check src/map/terrain.js && node --check src/map/buildings.js && node --check src/map/renderer.js && node --check src/ui/app-ui.js && node --check src/walk/walk-engine.js && node --check src/genie/genie-ui.js",
     "test": "node --test tests/*.test.js",
     "lint": "npm run build"
   },

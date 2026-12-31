@@ -441,3 +441,21 @@ test('flight controls use Ctrl to accelerate and Shift exclusively to descend', 
   assert.match(we, /const ctrlFlightMove=flying&&e\.ctrlKey&&/);
 });
 
+test('build-static produces clean Cloudflare Pages output without leaking server/dev files', () => {
+  const { buildStaticSite } = require(path.join(ROOT, 'scripts/build-static.js'));
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'hfut-pages-'));
+  try {
+    const res = buildStaticSite(tmpOut);
+    assert.ok(res.fileCount >= 22);
+    assert.equal(fs.existsSync(path.join(tmpOut, 'index.html')), true);
+    assert.equal(fs.existsSync(path.join(tmpOut, '_headers')), true);
+    assert.equal(fs.existsSync(path.join(tmpOut, 'lib/rapier3d.umd.js')), true);
+    assert.equal(fs.existsSync(path.join(tmpOut, 'server.js')), false, 'server.js must not be exposed in static dist/');
+    assert.equal(fs.existsSync(path.join(tmpOut, 'package.json')), false, 'package.json must not be exposed in static dist/');
+    const health = JSON.parse(fs.readFileSync(path.join(tmpOut, 'api/health'), 'utf8'));
+    assert.equal(health.genieConfigured, false);
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+});
+
