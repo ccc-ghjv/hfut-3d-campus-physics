@@ -372,3 +372,34 @@ test('campus-gameplay.js preserves full voice-line completion locks and camera-l
   assert.match(gi, /^\.aistudio\/$/m);
 });
 
+test('LOD damagedOnly skips intact interiors and deferPack coalesces multi-building hits', () => {
+  const ctrl = createCampusLodController();
+  ctrl.resetCampus(9);
+  const p1 = { id: 10, name: '主教学楼', t: 'teach', x: 100, y: 100, w: 60, l: 24, z: 24, r: 0 };
+  const p2 = { id: 11, name: '图书馆', t: 'lib', x: 170, y: 100, w: 50, l: 30, z: 22, r: 0 };
+  let updates = 0;
+  ctrl.setOnInteriorUpdated(() => { updates++; });
+
+  // Intact buildings produce 0 interior vertices under damagedOnly: true
+  ctrl.update(100, 110, [p1, p2], () => 4, 'balanced', { overview: false, damagedOnly: true });
+  assert.equal(ctrl.getPackedInteriors().length, 0, 'intact buildings must not build/upload hidden interiors');
+
+  // Coalesced deferred carving across 2 buildings triggers repack ONLY ONCE on flushPendingPack()
+  updates = 0;
+  ctrl.carveBuildingInterior(10, [{ x: 100, y: 100, z: 12, w: 12, l: 12, h: 10, ca: 1, sa: 0 }], p1, () => 4, null, true);
+  ctrl.carveBuildingInterior(11, [{ x: 170, y: 100, z: 12, w: 12, l: 12, h: 10, ca: 1, sa: 0 }], p2, () => 4, null, true);
+  assert.equal(updates, 0, 'deferred carving should not repack synchronously per building');
+  assert.equal(ctrl.flushPendingPack(), true);
+  assert.equal(updates, 1, 'flushPendingPack should emit exactly one combined interior repack');
+  assert.ok(ctrl.getPackedInteriors().length > 0, 'breached buildings should expose carved interiors');
+});
+
+test('walk-engine runs DRS resize BEFORE refresh to prevent black-screen backbuffer wipe', () => {
+  const we = fs.readFileSync(path.join(ROOT, 'src/walk/walk-engine.js'), 'utf8');
+  const drsIdx = we.indexOf('perfCfg.stepDrs(');
+  const renderBlock = we.slice(drsIdx, drsIdx + 420);
+  const resizePos = renderBlock.indexOf('if(next.changed)resize()');
+  const refreshPos = renderBlock.indexOf('refresh()');
+  assert.ok(resizePos > 0 && refreshPos > resizePos, 'DRS resize() MUST execute before refresh() so WebGL backbuffer is never left cleared black');
+});
+

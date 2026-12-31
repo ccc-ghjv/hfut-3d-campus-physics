@@ -1020,11 +1020,12 @@ function draw(physicsOnly=false){
  if(mapPerfDetailU)gl.uniform1f(mapPerfDetailU,mapDetail)
  if(window.campusLodCtrl&&typeof places!=='undefined'&&places&&places.length){
   const nowLod=performance.now()
-  if(!draw._lastLodAt||nowLod-draw._lastLodAt>=220||window.campusLodCtrl.hasPendingDamage()){
+  if(!draw._lastLodAt||nowLod-draw._lastLodAt>=320||window.campusLodCtrl.hasPendingDamage()){
    draw._lastLodAt=nowLod
    window._inMapDraw=true
    try{
-    window.campusLodCtrl.update(cx,cy,places,terrainZ,perfCfg?perfCfg.tier:'balanced',{overview:true})
+    window.campusLodCtrl.update(cx,cy,places,terrainZ,perfCfg?perfCfg.tier:'balanced',{overview:true,damagedOnly:true})
+    if(window.campusLodCtrl.flushPendingPack)window.campusLodCtrl.flushPendingPack()
    }finally{
     window._inMapDraw=false
    }

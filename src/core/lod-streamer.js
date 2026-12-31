@@ -725,7 +725,7 @@
       }
     }
 
-    function markDamaged(placeId, isDestroyed = false) {
+    function markDamaged(placeId, isDestroyed = false, deferPack = false) {
       if (placeId == null) return;
       damagedMap.set(placeId, { destroyed: !!isDestroyed });
       damageDirty = true;
@@ -733,11 +733,11 @@
         interiorCache.delete(placeId);
         carveBoxesByPlace.delete(placeId);
         packDirty = true;
-        repackInteriors();
+        if (!deferPack) repackInteriors();
       }
     }
 
-    function carveBuildingInterior(placeId, cells, place, terrainZFn, blastSphere = null) {
+    function carveBuildingInterior(placeId, cells, place, terrainZFn, blastSphere = null, deferPack = false) {
       if (placeId == null || ((!cells || !cells.length) && !blastSphere)) return;
       const dmg = damagedMap.get(placeId);
       if (dmg && dmg.destroyed) return;
@@ -781,14 +781,14 @@
           activeInteriorIds.push(placeId);
         }
         packDirty = true;
-        repackInteriors();
+        if (!deferPack) repackInteriors();
       } else if (place) {
         buildAndCacheInterior(place, terrainZFn, 8);
         if (!activeInteriorIds.includes(placeId)) {
           activeInteriorIds.push(placeId);
         }
         packDirty = true;
-        repackInteriors();
+        if (!deferPack) repackInteriors();
       }
     }
 
@@ -804,7 +804,15 @@
     }
 
     function hasPendingDamage() {
-      return damageDirty || streamer.pending > 0;
+      return damageDirty || packDirty || streamer.pending > 0;
+    }
+
+    function flushPendingPack() {
+      if (packDirty) {
+        repackInteriors();
+        return true;
+      }
+      return false;
     }
 
     function setOnInteriorUpdated(cb) {
@@ -815,6 +823,7 @@
       if (!Array.isArray(places) || !places.length) return { ...stats };
       const cfg = LOD_DISTANCES[tier] || LOD_DISTANCES.balanced;
       const overview = !!opts.overview;
+      const damagedOnly = !!opts.damagedOnly;
       let lod0 = 0, lod1 = 0, lod2 = 0;
       const candidates = [];
 
@@ -835,7 +844,9 @@
         const lod = computeBuildingLod(dist, footprint, isDamaged, tier, overview);
         if (lod === 0) {
           lod0++;
-          candidates.push({ place: p, dist, isDamaged });
+          if (!damagedOnly || isDamaged) {
+            candidates.push({ place: p, dist, isDamaged });
+          }
         } else if (lod === 1) {
           lod1++;
         } else {
@@ -939,6 +950,7 @@
       carveBuildingInterior,
       clearDamage,
       hasPendingDamage,
+      flushPendingPack,
       setOnInteriorUpdated,
       update,
       getPackedInteriors,

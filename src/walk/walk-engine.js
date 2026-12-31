@@ -2060,7 +2060,6 @@ uniform bool facadeBatch;
     g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
     applyPassUniforms(sceneProg,true)
     buildings.drawRaw()
-    if(interiors.count>0)interiors.drawRaw()
     street.drawRaw()
     if(showFoliage&&mirrorMode==='full'&&(!physics||physics.perf.activeBodies<55))foliage.drawRaw()
     drawWalkInst(true,false)
@@ -2215,7 +2214,7 @@ function walkSoft(c){
 
 
 let noticeTimer=0,readTarget=null,prevMap=0,lastGPU=null,lastCampusSeq=0,paused=false,pointerLockEnteredAt=0,pointerLockPending=false,smoothLookDelta=0,landscapeRun=0
-let drsScale=1.0,drsSmoothMs=16.6,drsBadSec=0,drsGoodSec=0,lastWalkDrawAt=0,walkFpsSmooth=60
+let drsScale=1.0,drsSmoothMs=16.6,drsBadSec=0,drsGoodSec=0,drsCooldownSec=0,lastWalkDrawAt=0,walkFpsSmooth=60
 const controls=$('walkPad'),joyZone=$('walkJoyZone'),thumb=controls.querySelector('.joyKnob'),joyArc=controls.querySelector('.joyArc'),joyStem=controls.querySelector('.joyStem'),joyLockBtn=$('joyAutoLock'),joyLockLabel=$('joyLockLabel')
 const _walkGLOpts={alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:'high-performance'}
 const gpu=view.getContext('webgl2',_walkGLOpts)||view.getContext('webgl',_walkGLOpts)
@@ -2451,11 +2450,12 @@ function refresh(){
  const now=performance.now()
  const perfCfg=window.CAMPUS_PERF
  if(window.campusLodCtrl&&places&&places.length){
-  if(now-lastWalkLodAt>=180||window.campusLodCtrl.hasPendingDamage()){
+  if(now-lastWalkLodAt>=260||window.campusLodCtrl.hasPendingDamage()){
    lastWalkLodAt=now
    window._inWalkRefresh=true
    try{
-    window.campusLodCtrl.update(st.x,st.y,places,terrainZ,perfCfg?perfCfg.tier:'balanced',{overview:false})
+    window.campusLodCtrl.update(st.x,st.y,places,terrainZ,perfCfg?perfCfg.tier:'balanced',{overview:false,damagedOnly:true})
+    if(window.campusLodCtrl.flushPendingPack)window.campusLodCtrl.flushPendingPack()
    }finally{
     window._inWalkRefresh=false
    }
@@ -2513,15 +2513,16 @@ function render(time){
  const cap30=!!(perfCfg&&perfCfg.options.fpsCap30)
  const canDrawNow=!cap30||(time-lastWalkDrawAt>=31.5)||!moving
  if((dirtyFrame||moving||st.bob)&&canDrawNow){
-  lastWalkDrawAt=time
-  refresh()
+  // CRITICAL: Evaluate DRS & resize BEFORE refresh()! Calling resize() after refresh() clears the WebGL backbuffer to black!
   if(gpu&&moving&&perfCfg&&!cap30){
-   const next=perfCfg.stepDrs({scale:drsScale,smoothMs:drsSmoothMs,badSec:drsBadSec,goodSec:drsGoodSec},rawMs,dt,perfCfg.preset.drsMin,perfCfg.options.autoDrs)
-   drsScale=next.scale;drsSmoothMs=next.smoothMs;drsBadSec=next.badSec;drsGoodSec=next.goodSec
+   const next=perfCfg.stepDrs({scale:drsScale,smoothMs:drsSmoothMs,badSec:drsBadSec,goodSec:drsGoodSec,cooldownSec:drsCooldownSec},rawMs,dt,perfCfg.preset.drsMin,perfCfg.options.autoDrs)
+   drsScale=next.scale;drsSmoothMs=next.smoothMs;drsBadSec=next.badSec;drsGoodSec=next.goodSec;drsCooldownSec=next.cooldownSec||0
    if(next.changed)resize()
   }
+  lastWalkDrawAt=time
+  refresh()
  }
- if((moving||(dirtyFrame&&cap30))&&!animation)animation=requestAnimationFrame(render)
+ if((moving||dirtyFrame)&&!animation)animation=requestAnimationFrame(render)
 }
 function request(){
  if(!st.on||loading||paused)return
@@ -2624,7 +2625,8 @@ async function openWalk(p=null,opening=null,travel=false){
   }else spawn(opening?stopPosition(opening):initial(p))
   if(window.campusLodCtrl&&places&&places.length){
    const tier=window.CAMPUS_PERF?window.CAMPUS_PERF.tier:'balanced'
-   window.campusLodCtrl.update(st.x,st.y,places,terrainZ,tier,{overview:false})
+   window.campusLodCtrl.update(st.x,st.y,places,terrainZ,tier,{overview:false,damagedOnly:true})
+   if(window.campusLodCtrl.flushPendingPack)window.campusLodCtrl.flushPendingPack()
    if(engine&&engine.syncInteriors)engine.syncInteriors(window.campusLodCtrl.getPackedInteriors())
   }
   loading=false;refresh()
@@ -3182,8 +3184,8 @@ document.addEventListener('keyup',e=>{
  }
  if(keys.delete(e.code))request()
 })
-window.addEventListener('resize',()=>{if(st.on){resize();request()}})
-screen.orientation?.addEventListener?.('change',()=>{if(st.on){resize();request()}})
+window.addEventListener('resize',()=>{if(st.on){resize();if(engine&&!loading&&!paused)refresh();else request()}})
+screen.orientation?.addEventListener?.('change',()=>{if(st.on){resize();if(engine&&!loading&&!paused)refresh();else request()}})
 window.addEventListener('blur',()=>{if(st.on)resetInputs()})
 document.addEventListener('visibilitychange',()=>{if(st.on){resetInputs();if(!document.hidden)request()}})
 view.addEventListener('webglcontextlost',e=>{e.preventDefault();paused=true;resetInputs();if(st.on)toast('正在恢复漫游画面…')})
@@ -3197,7 +3199,7 @@ view.addEventListener('webglcontextrestored',()=>{
 })
 walkBridge.active=()=>st.on
 walkBridge.request=request
-walkBridge.resize=()=>{if(st.on){resize();request()}}
+walkBridge.resize=()=>{if(st.on){resize();if(engine&&!loading&&!paused)refresh();else request()}}
 walkBridge.toast=toast
 walkBridge.plantRed=()=>{if(st.on&&physics&&gameplay){gameplay.fireWalkSecondary([st.x,st.y,st.eye+st.bob],faceRay(st.w*.5,st.h*.5));request()}}
 walkBridge.syncBuildings=(s,e)=>{if(engine&&engine.syncBuildings)engine.syncBuildings(s,e)}
@@ -3222,7 +3224,7 @@ walkBridge.onCellsCleared=(place,cells)=>{clearCellsFromWalk(place,cells);reques
 walkBridge.onDestroyed=(place,rec)=>{clearBuildingFromWalk(rec);request()}
 walkBridge.onRebuilt=()=>{restoreAllInWalk();request()}
 walkBridge.getPerfStats=()=>({fps:round(walkFpsSmooth),width:view.width,height:view.height,drs:round(drsScale*100)})
-walkBridge.resetDrs=()=>{drsScale=1.0;drsBadSec=0;drsGoodSec=0}
+walkBridge.resetDrs=()=>{drsScale=1.0;drsBadSec=0;drsGoodSec=0;drsCooldownSec=0}
 if(window.campusLodCtrl&&typeof window.campusLodCtrl.setOnInteriorUpdated==='function'){
  window.campusLodCtrl.setOnInteriorUpdated((verts)=>{
   if(st.on){

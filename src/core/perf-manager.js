@@ -138,6 +138,7 @@
       smoothMs: state.smoothMs ?? 16.6,
       badSec: state.badSec ?? 0,
       goodSec: state.goodSec ?? 0,
+      cooldownSec: Math.max(0, (state.cooldownSec ?? 0) - dt),
       changed: false,
     };
     if (!autoDrs) {
@@ -145,27 +146,31 @@
         next.scale = 1.0;
         next.badSec = 0;
         next.goodSec = 0;
+        next.cooldownSec = 0;
         next.changed = true;
       }
       return next;
     }
     if (!(rawMs > 4 && rawMs < 120)) return next;
-    next.smoothMs = next.smoothMs * 0.85 + rawMs * 0.15;
-    if (next.smoothMs > 21.5) {
+    next.smoothMs = next.smoothMs * 0.88 + rawMs * 0.12;
+    if (next.cooldownSec > 0) return next;
+    if (next.smoothMs > 23.5) {
       next.badSec += dt;
       next.goodSec = 0;
-      if (next.badSec >= 0.35 && next.scale > minScale) {
-        const drop = next.smoothMs > 34 ? 0.12 : 0.08;
+      if (next.badSec >= 0.55 && next.scale > minScale) {
+        const drop = next.smoothMs > 36 ? 0.12 : 0.08;
         next.scale = Math.max(minScale, Math.round((next.scale - drop) * 100) / 100);
         next.badSec = 0;
+        next.cooldownSec = 3.0;
         next.changed = true;
       }
-    } else if (next.smoothMs < 14.8) {
+    } else if (next.smoothMs < 14.5) {
       next.goodSec += dt;
       next.badSec = 0;
-      if (next.goodSec >= 1.5 && next.scale < 1.0) {
-        next.scale = Math.min(1.0, Math.round((next.scale + 0.05) * 100) / 100);
+      if (next.goodSec >= 3.5 && next.scale < 1.0) {
+        next.scale = Math.min(1.0, Math.round((next.scale + 0.06) * 100) / 100);
         next.goodSec = 0;
+        next.cooldownSec = 3.0;
         next.changed = true;
       }
     } else {
