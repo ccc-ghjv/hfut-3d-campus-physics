@@ -2765,7 +2765,7 @@ function mapDialog(focus=false){
 function instructions(){
  const box=openPanel('第一人称漫游')
  const items=storyElement(box,'div','wOps')
- for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','点击建筑或朝向建筑按 E。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
+ for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','朝向建筑按 E 或点击下方「读历史」按钮。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
  storyElement(items,'b','',a);storyElement(items,'span','',b)
  if(a==='快走'){
   storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落，空中再次双击即可自由坠落。')
@@ -2881,13 +2881,9 @@ view.onpointerup=e=>{
  }
  if(held?.id!==e.pointerId)return
  let click=!held.moved&&held.button===0;held=null;view.classList.remove('grabbing')
- if(click){
-  if(physics&&physics.modeActive&&gameplay){
-   const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(...lookPoint(e.clientX,e.clientY))
-   gameplay.fireWalkPrimary(origin,dir);request();return
-  }
-  let obj=pickHere(...lookPoint(e.clientX,e.clientY))
-  if(obj)displayInfo(obj)
+ if(click&&physics&&physics.modeActive&&gameplay){
+  const origin=[st.x,st.y,st.eye+st.bob],dir=faceRay(...lookPoint(e.clientX,e.clientY))
+  gameplay.fireWalkPrimary(origin,dir);request()
  }
 }
 // Mobile / Touch Ergonomic Fire + Hold-to-Charge + Thumb Drag-to-Aim Button!
@@ -2926,10 +2922,6 @@ if(touchFireBtn){
 }
 controls.oncontextmenu=e=>e.preventDefault()
 view.onpointercancel=view.onlostpointercapture=e=>{if(held?.id===e.pointerId){held=null;view.classList.remove('grabbing')}}
-view.onclick=e=>{
- if(physics&&physics.modeActive)return
- if(document.pointerLockElement===view&&performance.now()-pointerLockEnteredAt>400&&e.button===0&&readTarget)displayInfo(readTarget)
-}
 let lastLookAt=0
 document.addEventListener('mousemove',e=>{
  if(document.pointerLockElement!==view||!st.on||dial.open)return
@@ -3067,7 +3059,6 @@ function moveJoy(e){
 }
 function endJoy(e){
  if(joy!==e.pointerId)return
- const wasTap=!joyFromPad&&!joyMoved&&(performance.now()-joyStartAt<240)
  const lockNow=joyLockArmed&&e.type==='pointerup'
  if(lockNow){
   joyAutoRun=true
@@ -3078,10 +3069,6 @@ function endJoy(e){
  }
  clearJoystick(false)
  request()
- if(wasTap&&!(physics&&physics.modeActive)){
-  const obj=pickHere(...lookPoint(e.clientX,e.clientY))
-  if(obj)displayInfo(obj)
- }
 }
 controls.onpointerdown=e=>beginJoy(e,true)
 controls.onpointermove=moveJoy
