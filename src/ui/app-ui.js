@@ -577,14 +577,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();closeModePicker()}
   return
  }
- const typing=e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)
+ const typing=!!e.target?.matches?.('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="range"]),textarea,[contenteditable]')
  if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing&&!$('dlg').open&&window.CAMPUS_LIGHTING){
   e.preventDefault()
   const p=window.CAMPUS_LIGHTING.cycle()
   if(walkBridge.active())walkBridge.toast(`光影氛围已切换：${p.label}`,1400)
   return
  }
- if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('dlg').open&&!e.target?.matches?.('input,textarea')){
+ if(e.code==='KeyP'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing&&!$('dlg').open){
   e.preventDefault()
   togglePerfPanel()
   return
@@ -783,6 +783,7 @@ function wirePhysicsUI(){
  for(const btn of document.querySelectorAll('[data-time-btn]'))btn.onclick=()=>{if(gameplay)gameplay.toggleBulletTime()}
  if(window.CAMPUS_PERF)physics.setQuality(window.CAMPUS_PERF.tier)
  for(const btn of document.querySelectorAll('[data-qual-btn]'))btn.onclick=()=>{
+  btn.blur()
   if(window.CAMPUS_PERF){
    const p=window.CAMPUS_PERF.cycleTier()
    if(walkBridge.active())walkBridge.toast(`性能档位已切换为：${p.title}`,1400)
@@ -981,14 +982,14 @@ function syncPerfUI(){
   }
  }
  for(const b of document.querySelectorAll('[data-qual-btn]'))b.textContent=`画质:${p.label}`
- for(const b of document.querySelectorAll('[data-perf-tier]')){
+ for(const b of document.querySelectorAll('#perfPanel button[data-perf-tier]')){
   const active=b.dataset.perfTier===perf.tier
   b.classList.toggle('on',active)
   b.setAttribute('aria-checked',String(active))
  }
  const desc=$('perfTierDesc')
  if(desc)desc.textContent=p.desc
- for(const inp of document.querySelectorAll('[data-perf-opt]')){
+ for(const inp of document.querySelectorAll('#perfPanel input[data-perf-opt]')){
   const k=inp.dataset.perfOpt
   if(k in perf.options)inp.checked=!!perf.options[k]
  }
@@ -1001,6 +1002,7 @@ function openPerfPanel(){
  const panel=$('perfPanel')
  if(!panel)return
  if(document.pointerLockElement){try{document.exitPointerLock()}catch{}}
+ panel.inert=false
  panel.hidden=false
  for(const b of document.querySelectorAll('[data-perf-panel-btn]')){
   b.classList.add('on')
@@ -1048,14 +1050,14 @@ for(const btn of document.querySelectorAll('[data-perf-panel-btn]')){
  btn.onclick=e=>{e.stopPropagation();btn.blur();togglePerfPanel()}
 }
 if($('perfPanelClose'))$('perfPanelClose').onclick=closePerfPanel
-for(const btn of document.querySelectorAll('[data-perf-tier]')){
+for(const btn of document.querySelectorAll('#perfPanel button[data-perf-tier]')){
  btn.onclick=()=>{
   if(!window.CAMPUS_PERF)return
   const p=window.CAMPUS_PERF.setTier(btn.dataset.perfTier,true)
   if(walkBridge.active())walkBridge.toast(`性能档位已切换为：${p.title}`,1400)
  }
 }
-for(const inp of document.querySelectorAll('[data-perf-opt]')){
+for(const inp of document.querySelectorAll('#perfPanel input[data-perf-opt]')){
  inp.onchange=()=>{
   if(!window.CAMPUS_PERF)return
   window.CAMPUS_PERF.setOption(inp.dataset.perfOpt,inp.checked)

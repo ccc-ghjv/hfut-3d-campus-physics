@@ -2586,7 +2586,7 @@ async function openWalk(p=null,opening=null,travel=false){
  requestLandscape()
  $('walkCampus').textContent=campus.name+(ci===3?' · 旧图':'')
  if(physics&&physics.mapModeActive)physics.toggleMapMode(false)
- for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=true
+ for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud):not(#perfPanel),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=true
  const id=++runId
  await nextFrameYield()
  if(!st.on||id!==runId)return
@@ -2650,7 +2650,7 @@ function exitWalk(){
  if(document.fullscreenElement===document.documentElement){const result=document.exitFullscreen?.();result?.catch?.(()=>{})}
  if(dial.open)dial.close()
  dial.classList.remove('walkDialog');container.hidden=true;document.body.classList.remove('walking');$('walkMessage').hidden=true;clearTimeout(noticeTimer)
- for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=false
+ for(let el of document.querySelectorAll('body > header,body > main,body > aside:not(#gameModeHud):not(#perfPanel),body > footer,body > #expand,body > #control,body > #topoLegend'))el.inert=false
  if(oldFocus?.isConnected&&oldFocus!==document.body)oldFocus.focus({preventScroll:true})
  else wrap.focus({preventScroll:true})
  if(typeof syncMapInteriors==='function'&&window.campusLodCtrl&&window.campusLodCtrl.getPackedInteriors){
@@ -3102,7 +3102,7 @@ document.addEventListener('keydown',e=>{
  }
  if(loading)return
  if(e.code==='Space'||e.key===' '){
- if(e.target?.tagName==='BUTTON'&&e.target!==jumpButton)return
+ if((e.target?.tagName==='BUTTON'||e.target?.tagName==='INPUT')&&e.target!==jumpButton)return
  e.preventDefault()
  keys.add('Space')
  if(!e.repeat)handleSpaceTap()

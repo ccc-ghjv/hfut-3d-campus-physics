@@ -401,5 +401,13 @@ test('walk-engine runs DRS resize BEFORE refresh to prevent black-screen backbuf
   const resizePos = renderBlock.indexOf('if(next.changed)resize()');
   const refreshPos = renderBlock.indexOf('refresh()');
   assert.ok(resizePos > 0 && refreshPos > resizePos, 'DRS resize() MUST execute before refresh() so WebGL backbuffer is never left cleared black');
+  assert.match(we, /:not\(#gameModeHud\):not\(#perfPanel\)/, 'openWalk must not mark #perfPanel inert in walk mode');
+});
+
+test('app-ui scopes [data-perf-tier] selectors to #perfPanel buttons so body[data-perf-tier] never binds onclick', () => {
+  const ui = fs.readFileSync(path.join(ROOT, 'src/ui/app-ui.js'), 'utf8');
+  assert.doesNotMatch(ui, /querySelectorAll\(['"]\[data-perf-tier\]['"]\)/, 'bare [data-perf-tier] matches document.body and hijacks all clicks');
+  assert.match(ui, /querySelectorAll\(['"]#perfPanel button\[data-perf-tier\]['"]\)/);
+  assert.match(ui, /panel\.inert=false/);
 });
 
