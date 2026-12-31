@@ -616,7 +616,7 @@ window.onresize=()=>{stop();let k=scale/base,was=small;measure()
 worldCanvas.onwebglcontextlost=e=>e.preventDefault()
 worldCanvas.onwebglcontextrestored=()=>{setupGL();upload();draw()}
 let openModePicker=()=>{},closeModePicker=()=>{}
-const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},updateShadowRect:()=>{},updateShadowFull:()=>{},destroyPropsInArea:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{},getPerfStats:()=>null,resetDrs:()=>{}}
+const walkBridge={active:()=>false,request:()=>{},resize:()=>{},toast:()=>{},syncBuildings:()=>{},updateShadowRect:()=>{},updateShadowFull:()=>{},destroyPropsInArea:()=>{},getPos:()=>null,raycast:()=>null,raycastSurface:()=>null,onCellsCleared:()=>{},onDestroyed:()=>{},onRebuilt:()=>{},getPerfStats:()=>null,resetDrs:()=>{},warmPhysicsRenderer:()=>{}}
 let audioV2=null,physics=null,destruction=null,gameplay=null
 let physicsLoadPromise=null,physicsWired=false
 const PHYSICS_SCRIPTS=[
@@ -871,6 +871,7 @@ function ensurePhysicsStack(){
   const ok=initPhysicsStack()
   if(!ok)throw new Error('物理拆迁模块初始化失败')
   if(physics&&physics.readyPromise)await physics.readyPromise
+  if(walkBridge.warmPhysicsRenderer)walkBridge.warmPhysicsRenderer()
   return true
  })().catch(err=>{
   physicsLoadPromise=null

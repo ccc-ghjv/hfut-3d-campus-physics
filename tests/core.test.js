@@ -411,3 +411,16 @@ test('app-ui scopes [data-perf-tier] selectors to #perfPanel buttons so body[dat
   assert.match(ui, /panel\.inert=false/);
 });
 
+test('large-scale destruction eliminates runtime Canvas getImageData readbacks and throttles shadow/blast spikes', () => {
+  const we = fs.readFileSync(path.join(ROOT, 'src/walk/walk-engine.js'), 'utf8');
+  const clearBlock = we.slice(we.indexOf('function clearCellsFromWalk'), we.indexOf('function applyDestroyedToWalk'));
+  assert.doesNotMatch(clearBlock, /getImageData/, 'runtime walk mask updates must operate in pure RAM without Canvas getImageData GPU stalls');
+  assert.match(we, /function uploadCoalescedRanges\(/, 'walk VBO uploads must coalesce nearby slices instead of full-span uploads');
+  const rend = fs.readFileSync(path.join(ROOT, 'src/map/renderer.js'), 'utf8');
+  assert.match(rend, /function syncMapShadowIfDirty\(/, 'shadow flushes in walk mode must not redraw hidden overview map');
+  const dest = fs.readFileSync(path.join(ROOT, 'lib/campus-destruction-v2.js'), 'utf8');
+  assert.match(dest, /const pendingBlasts = \[\]/, 'multi-building area blasts must frame-slice via pendingBlasts queue');
+  const phys = fs.readFileSync(path.join(ROOT, 'lib/campus-physics-v2.js'), 'utf8');
+  assert.match(phys, /function removeTreeCollidersInRadius\(/, 'mass prop destruction must remove tree colliders in one batched pass');
+});
+

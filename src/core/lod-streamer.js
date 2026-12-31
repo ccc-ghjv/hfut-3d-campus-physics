@@ -783,7 +783,9 @@
         packDirty = true;
         if (!deferPack) repackInteriors();
       } else if (place) {
-        buildAndCacheInterior(place, terrainZFn, 8);
+        const perfTier = (typeof global !== 'undefined' && global.CAMPUS_PERF) ? global.CAMPUS_PERF.tier : 'balanced';
+        const storyCap = perfTier === 'eco' ? 3 : perfTier === 'fast' ? 4 : perfTier === 'ultra' ? 8 : 6;
+        buildAndCacheInterior(place, terrainZFn, storyCap);
         if (!activeInteriorIds.includes(placeId)) {
           activeInteriorIds.push(placeId);
         }

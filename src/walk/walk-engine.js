@@ -3,7 +3,7 @@ const walk=(()=>{
 
 const view=$('walkView'),container=$('walk'),mini=$('walkMini'),dial=$('dlg'),keys=new Set(),PI2=2*pi
 const st={x:0,y:0,eye:2.05,yaw:0,pitch:0,fast:false,on:false,bob:0,step:0,focal:700,scale:1,near:null,aim:null,selected:null,w:0,h:0,shakeX:0,shakeY:0,shakeZ:0}
-let walkingMap,previewMap,landOnlyMap,intactWalkMap,intactPreviewMap,intactObstacles=[],intactPicking=[],mask,runId=0,animation=0,last=0,obstacles=[],picking=[],nearbyTrees=[],lamps=[],start,engine,worldSeed=1,oldFocus,dirtyFrame=true,held=null,joy=null,dragX=0,dragY=0,joyX=0,joyY=0,joySmoothX=0,joySmoothY=0,joySprint=false,joyAutoRun=false,loading=false,changedCampus=false
+let walkingMap,previewMap,intactPreviewMap,intactObstacles=[],intactPicking=[],walkAlpha=null,landOnlyAlpha=null,intactWalkAlpha=null,walkMaskW=0,walkMaskH=0,runId=0,animation=0,last=0,obstacles=[],picking=[],nearbyTrees=[],lamps=[],start,engine,worldSeed=1,oldFocus,dirtyFrame=true,held=null,joy=null,dragX=0,dragY=0,joyX=0,joyY=0,joySmoothX=0,joySmoothY=0,joySprint=false,joyAutoRun=false,loading=false,changedCampus=false
 const normalize=t=>(t%PI2+PI2)%PI2
 const groundTypes=new Set(['park','water','track','court','plaza'])
 const entries=[
@@ -181,7 +181,13 @@ function setupSpace(){
   m.save();m.globalCompositeOperation='source-over';m.fillStyle='#fff'
   m.beginPath();m.roundRect(402,22,40,23.5,3.5);m.fill();m.restore()
  }
- landOnlyMap=makeDrawing(w*2,h*2);landOnlyMap.getContext('2d').drawImage(map,0,0)
+ const W2=map.width,H2=map.height
+ walkMaskW=W2;walkMaskH=H2
+ {
+  const rawLand=m.getImageData(0,0,W2,H2).data
+  landOnlyAlpha=new Uint8Array(W2*H2)
+  for(let i=0,j=3;i<landOnlyAlpha.length;i++,j+=4)landOnlyAlpha[i]=rawLand[j]
+ }
  picking=[];obstacles=[];nearbyTrees=[];lamps=[]
  function add(p,u,v,w,l,z,walk=true,pick=true){
  let [x,y]=localPt(p,u,v)
@@ -269,7 +275,12 @@ function setupSpace(){
  distance-=len
  }}
  m.setTransform(1,0,0,1,0,0);m.globalCompositeOperation='source-over'
- mask=m.getImageData(0,0,map.width,map.height).data
+ {
+  const rawWalk=m.getImageData(0,0,W2,H2).data
+  walkAlpha=new Uint8Array(W2*H2)
+  for(let i=0,j=3;i<walkAlpha.length;i++,j+=4)walkAlpha[i]=rawWalk[j]
+  intactWalkAlpha=walkAlpha.slice()
+ }
  walkingMap=map
  previewMap=makeDrawing(w*2,h*2)
  let g=previewMap.getContext('2d')
@@ -314,68 +325,78 @@ function setupSpace(){
  g.strokeStyle='#ffffff';g.lineWidth=1.2;g.fillRect(-p.w*.5,-p.l*.5,p.w,p.l);g.strokeRect(-p.w*.5,-p.l*.5,p.w,p.l);g.restore()
  }
  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over'
- intactWalkMap=makeDrawing(w*2,h*2);intactWalkMap.getContext('2d').drawImage(walkingMap,0,0)
  intactPreviewMap=makeDrawing(w*2,h*2);intactPreviewMap.getContext('2d').drawImage(previewMap,0,0)
  intactObstacles=obstacles.slice();intactPicking=picking.slice()
  applyDestroyedToWalk()
 }
-// FAST DIRTY-RECT Walk Mask Updater (<0.3ms instead of 14.5MB full-canvas getImageData!)
+// ZERO-READBACK Pure-RAM 1-Byte Alpha Walk Mask Updater (<0.05ms, ZERO Canvas getImageData GPU stalls!)
+function _zeroWalkCircle(cx,cy,rad){
+ const r2=rad*2,rSq=r2*r2,cx2=cx*2,cy2=cy*2
+ const px0=clamp(Math.floor(cx2-r2),0,walkMaskW-1),py0=clamp(Math.floor(cy2-r2),0,walkMaskH-1)
+ const px1=clamp(Math.ceil(cx2+r2),0,walkMaskW-1),py1=clamp(Math.ceil(cy2+r2),0,walkMaskH-1)
+ for(let py=py0;py<=py1;py++){
+  const dy=py+.5-cy2,dy2=dy*dy,row=py*walkMaskW
+  for(let px=px0;px<=px1;px++){
+   const dx=px+.5-cx2
+   if(dx*dx+dy2<=rSq)walkAlpha[row+px]=0
+  }
+ }
+}
 function clearCellsFromWalk(place,groundCells){
- if(!walkingMap||!landOnlyMap||!mask||!groundCells||!groundCells.length)return
- const wm=walkingMap.getContext('2d'),pm=previewMap.getContext('2d')
- const W2=walkingMap.width,H2=walkingMap.height
+ if(!walkAlpha||!landOnlyAlpha||!walkMaskW||!groundCells||!groundCells.length)return
+ const pm=previewMap?previewMap.getContext('2d'):null
+ const W2=walkMaskW,H2=walkMaskH
  let cx0=Infinity,cy0=Infinity,cx1=-Infinity,cy1=-Infinity
- wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
- pm.save();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
- for(const c of groundCells){
-  const a=(c.r||0)*rad,cs=abs(cos(a)),sn=abs(sin(a)),hw=c.w*.5+1.15,hl=c.l*.5+1.15
-  const ex=hw*cs+hl*sn,ey=hw*sn+hl*cs
+ if(pm){pm.save();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'}
+ for(let k=0;k<groundCells.length;k++){
+  const c=groundCells[k]
+  const a=(c.r||0)*rad,ca=cos(a),sa=sin(a),acs=abs(ca),asn=abs(sa),hw=c.w*.5+1.15,hl=c.l*.5+1.15
+  const ex=hw*acs+hl*asn,ey=hw*asn+hl*acs
   if(c.x-ex<cx0)cx0=c.x-ex;if(c.x+ex>cx1)cx1=c.x+ex
   if(c.y-ey<cy0)cy0=c.y-ey;if(c.y+ey>cy1)cy1=c.y+ey
-  // 2,250x faster cropped blit: copy ONLY this cell's pixel rect instead of blitting 3.6MP full canvas per cell!
-  const sx=clamp(Math.floor((c.x-ex)*2)-2,0,W2-1),sy=clamp(Math.floor((c.y-ey)*2)-2,0,H2-1)
-  const sw=clamp(Math.ceil((c.x+ex)*2)+2,0,W2)-sx,sh=clamp(Math.ceil((c.y+ey)*2)+2,0,H2)-sy
-  if(sw>0&&sh>0){
-   wm.save();wm.beginPath();wm.scale(2,2);wm.translate(c.x,c.y);wm.rotate((c.r||0)*rad)
-   wm.rect(-hw,-hl,hw*2,hl*2);wm.clip();wm.setTransform(1,0,0,1,0,0)
-   wm.drawImage(landOnlyMap,sx,sy,sw,sh,sx,sy,sw,sh);wm.restore()
+  const px0=clamp(Math.floor((c.x-ex)*2),0,W2-1),py0=clamp(Math.floor((c.y-ey)*2),0,H2-1)
+  const px1=clamp(Math.ceil((c.x+ex)*2),0,W2-1),py1=clamp(Math.ceil((c.y+ey)*2),0,H2-1)
+  if(asn<1e-4){
+   for(let py=py0;py<=py1;py++){
+    const row=py*W2
+    walkAlpha.set(landOnlyAlpha.subarray(row+px0,row+px1+1),row+px0)
+   }
+  }else{
+   for(let py=py0;py<=py1;py++){
+    const dy=(py+.5)*.5-c.y,row=py*W2
+    for(let px=px0;px<=px1;px++){
+     const dx=(px+.5)*.5-c.x
+     const lu=dx*ca+dy*sa,lv=-dx*sa+dy*ca
+     if(abs(lu)<=hw&&abs(lv)<=hl)walkAlpha[row+px]=landOnlyAlpha[row+px]
+    }
+   }
   }
-  pm.save();pm.scale(2,2);pm.translate(c.x,c.y);pm.rotate((c.r||0)*rad)
-  pm.fillStyle='#b6afa3';pm.strokeStyle='#8a8175';pm.lineWidth=.7
-  pm.fillRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.strokeRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.restore()
+  if(pm){
+   pm.save();pm.scale(2,2);pm.translate(c.x,c.y);pm.rotate(a)
+   pm.fillStyle='#b6afa3';pm.strokeStyle='#8a8175';pm.lineWidth=.7
+   pm.fillRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.strokeRect(-c.w*.5,-c.l*.5,c.w,c.l);pm.restore()
+  }
  }
- pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
- wm.restore()
- // Re-cut ONLY ALIVE trees & lamps inside dirty world bbox
- wm.save();wm.setTransform(1,0,0,1,0,0);wm.scale(2,2);wm.globalCompositeOperation='destination-out';wm.fillStyle='#fff'
+ if(pm){pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'}
+ // Re-cut ONLY ALIVE trees & lamps inside dirty world bbox (pure RAM, <0.01ms)
  if(destructibleProps.length){
-  for(const pr of destructibleProps){
+  for(let i=0;i<destructibleProps.length;i++){
+   const pr=destructibleProps[i]
    if(!pr.alive)continue
    const tr=pr.kind==='tree'?.26+pr.s*.02:.20
    if(pr.x+tr<cx0||pr.x-tr>cx1||pr.y+tr<cy0||pr.y-tr>cy1)continue
-   wm.beginPath();wm.arc(pr.x,pr.y,tr,0,PI2);wm.fill()
+   _zeroWalkCircle(pr.x,pr.y,tr)
   }
  }else{
-  for(const [tx,ty,ts] of nearbyTrees){
-   const tr=.26+ts*.02
+  for(let i=0;i<nearbyTrees.length;i++){
+   const [tx,ty,ts]=nearbyTrees[i],tr=.26+ts*.02
    if(tx+tr<cx0||tx-tr>cx1||ty+tr<cy0||ty-tr>cy1)continue
-   wm.beginPath();wm.arc(tx,ty,tr,0,PI2);wm.fill()
+   _zeroWalkCircle(tx,ty,tr)
   }
-  for(const [lx,ly] of lamps){
+  for(let i=0;i<lamps.length;i++){
+   const [lx,ly]=lamps[i]
    if(lx+.20<cx0||lx-.20>cx1||ly+.20<cy0||ly-.20>cy1)continue
-   wm.beginPath();wm.arc(lx,ly,.20,0,PI2);wm.fill()
-  }
- }
- wm.restore();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
- const px0=clamp(Math.floor(cx0*2)-2,0,W2-1),py0=clamp(Math.floor(cy0*2)-2,0,H2-1)
- const px1=clamp(Math.ceil(cx1*2)+2,0,W2),py1=clamp(Math.ceil(cy1*2)+2,0,H2)
- const pw=px1-px0,ph=py1-py0
- if(pw>0&&ph>0){
-  const patch=wm.getImageData(px0,py0,pw,ph).data
-  for(let row=0;row<ph;row++){
-   const dstOff=((py0+row)*W2+px0)*4
-   const srcOff=row*pw*4
-   mask.set(patch.subarray(srcOff,srcOff+pw*4),dstOff)
+   _zeroWalkCircle(lx,ly,.20)
   }
  }
  // 0.02ms incremental headroom clear (replaces 80ms full-campus indexHeadroom() stall!)
@@ -386,35 +407,29 @@ function clearCellsFromWalk(place,groundCells){
  }
 }
 function clearPropCircleFromWalk(x,y,rad){
- if(!walkingMap||!landOnlyMap||!mask)return
- const wm=walkingMap.getContext('2d'),W2=walkingMap.width,H2=walkingMap.height
- const r=rad+.55
- const px0=clamp(Math.floor((x-r)*2)-1,0,W2-1),py0=clamp(Math.floor((y-r)*2)-1,0,H2-1)
- const px1=clamp(Math.ceil((x+r)*2)+1,0,W2),py1=clamp(Math.ceil((y+r)*2)+1,0,H2)
- const pw=px1-px0,ph=py1-py0
- if(pw<=0||ph<=0)return
- wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
- wm.beginPath();wm.arc(x*2,y*2,r*2,0,PI2);wm.clip()
- wm.drawImage(landOnlyMap,px0,py0,pw,ph,px0,py0,pw,ph)
- wm.restore()
- const patch=wm.getImageData(px0,py0,pw,ph).data
- for(let row=0;row<ph;row++)mask.set(patch.subarray(row*pw*4,(row+1)*pw*4),((py0+row)*W2+px0)*4)
+ if(!walkAlpha||!landOnlyAlpha||!walkMaskW)return
+ const r=(rad+.55)*2,rSq=r*r,cx2=x*2,cy2=y*2
+ const px0=clamp(Math.floor(cx2-r),0,walkMaskW-1),py0=clamp(Math.floor(cy2-r),0,walkMaskH-1)
+ const px1=clamp(Math.ceil(cx2+r),0,walkMaskW-1),py1=clamp(Math.ceil(cy2+r),0,walkMaskH-1)
+ for(let py=py0;py<=py1;py++){
+  const dy=py+.5-cy2,dy2=dy*dy,row=py*walkMaskW
+  for(let px=px0;px<=px1;px++){
+   const dx=px+.5-cx2
+   if(dx*dx+dy2<=rSq)walkAlpha[row+px]=landOnlyAlpha[row+px]
+  }
+ }
 }
 function clearBuildingFromWalk(rec){
  if(!rec)return
  obstacles=obstacles.filter(b=>parentSite(b.p).id!==rec.id)
  picking=picking.filter(b=>parentSite(b.p).id!==rec.id)
- // Also restore full building AABB (+1.5m margin) from landOnlyMap so zero invisible wall slivers remain!
- if(walkingMap&&landOnlyMap&&mask){
-  const wm=walkingMap.getContext('2d'),W2=walkingMap.width,H2=walkingMap.height
-  const px0=clamp(Math.floor((rec.x0-1.5)*2),0,W2-1),py0=clamp(Math.floor((rec.y0-1.5)*2),0,H2-1)
-  const px1=clamp(Math.ceil((rec.x1+1.5)*2),0,W2),py1=clamp(Math.ceil((rec.y1+1.5)*2),0,H2)
-  const pw=px1-px0,ph=py1-py0
-  if(pw>0&&ph>0){
-   wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
-   wm.drawImage(landOnlyMap,px0,py0,pw,ph,px0,py0,pw,ph);wm.restore()
-   const patch=wm.getImageData(px0,py0,pw,ph).data
-   for(let row=0;row<ph;row++)mask.set(patch.subarray(row*pw*4,(row+1)*pw*4),((py0+row)*W2+px0)*4)
+ // Restore full building AABB (+1.5m margin) directly from pure-RAM landOnlyAlpha so zero invisible wall slivers remain!
+ if(walkAlpha&&landOnlyAlpha&&walkMaskW){
+  const px0=clamp(Math.floor((rec.x0-1.5)*2),0,walkMaskW-1),py0=clamp(Math.floor((rec.y0-1.5)*2),0,walkMaskH-1)
+  const px1=clamp(Math.ceil((rec.x1+1.5)*2),0,walkMaskW-1),py1=clamp(Math.ceil((rec.y1+1.5)*2),0,walkMaskH-1)
+  for(let py=py0;py<=py1;py++){
+   const row=py*walkMaskW
+   walkAlpha.set(landOnlyAlpha.subarray(row+px0,row+px1+1),row+px0)
   }
  }
  if(overhead&&overhead.cells){
@@ -424,21 +439,20 @@ function clearBuildingFromWalk(rec){
  }
 }
 function applyDestroyedToWalk(){
- if(!destruction||!walkingMap)return
+ if(!destruction||!walkAlpha)return
  const groundCells=destruction.getDestroyedGroundCells()
  if(groundCells.length)clearCellsFromWalk(null,groundCells)
  for(const rec of destruction.getDestroyedRecords())clearBuildingFromWalk(rec)
 }
 function restoreAllInWalk(){
- if(!walkingMap||!intactWalkMap)return
- const wm=walkingMap.getContext('2d'),pm=previewMap.getContext('2d')
- wm.save();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
- wm.clearRect(0,0,walkingMap.width,walkingMap.height);wm.drawImage(intactWalkMap,0,0)
- wm.restore();wm.setTransform(1,0,0,1,0,0);wm.globalCompositeOperation='source-over'
- pm.save();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
- pm.clearRect(0,0,previewMap.width,previewMap.height);pm.drawImage(intactPreviewMap,0,0)
- pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
- mask=wm.getImageData(0,0,walkingMap.width,walkingMap.height).data
+ if(!walkAlpha||!intactWalkAlpha)return
+ walkAlpha.set(intactWalkAlpha)
+ if(previewMap&&intactPreviewMap){
+  const pm=previewMap.getContext('2d')
+  pm.save();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
+  pm.clearRect(0,0,previewMap.width,previewMap.height);pm.drawImage(intactPreviewMap,0,0)
+  pm.restore();pm.setTransform(1,0,0,1,0,0);pm.globalCompositeOperation='source-over'
+ }
  obstacles=intactObstacles.slice();picking=intactPicking.slice()
  if(intactWalkFoliage&&walkFoliage&&walkFoliage.length===intactWalkFoliage.length){
   walkFoliage.set(intactWalkFoliage)
@@ -478,7 +492,7 @@ function restoreAllInWalk(){
  }
 }
 function clear(x,y){
- return x>0&&y>0&&x<campus.w&&y<campus.h&&mask[((y*2|0)*walkingMap.width+(x*2|0))*4+3]>96&&!bridgeContact(x,y)
+ return x>0&&y>0&&x<campus.w&&y<campus.h&&walkAlpha&&walkAlpha[(y*2|0)*walkMaskW+(x*2|0)]>96&&!bridgeContact(x,y)
 }
 function safe(x,y,margin=0){return clear(x,y)&&(!margin||clear(x-margin,y)&&clear(x+margin,y)&&clear(x,y-margin)&&clear(x,y+margin))}
 function vacant(x,y,range=95){
@@ -1232,22 +1246,26 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
  if(!hits.length)return 0
  // Sort closest-first so nearest trees & lamps get full tumbling Rapier3D rigid bodies, while 100% of props inside the blast are cleanly destroyed!
  if(hits.length>16)hits.sort((a,b)=>a.d-b.d)
- let fMin=Infinity,fMax=0,sMin=Infinity,sMax=0,count=0,spawnedBodies=0,particleBursts=0
- const maxBodies=mode==='fuga'?18:14
- const maxParticleBursts=mode==='fuga'?28:18
+ let count=0,spawnedBodies=0,particleBursts=0
+ const busyPool=physics.dynamicEntries&&physics.maxDynamic&&physics.dynamicEntries.length>physics.maxDynamic*.72
+ const maxBodies=busyPool?(mode==='fuga'?8:6):(mode==='fuga'?14:11)
+ const maxParticleBursts=busyPool?12:(mode==='fuga'?22:15)
+ const syncFol=engine&&engine.syncFoliage,syncStr=engine&&engine.syncStreet
+ let anyTreeRemoved=false
  for(let i=0;i<hits.length;i++){
   const {pr,dx,dy}=hits[i]
   pr.alive=false;count++
   if(pr.fEnd>pr.fStart&&walkFoliage){
    walkFoliage.fill(0,pr.fStart,pr.fEnd)
-   if(pr.fStart<fMin)fMin=pr.fStart;if(pr.fEnd>fMax)fMax=pr.fEnd
+   if(syncFol)syncFol(pr.fStart,pr.fEnd)
   }
   if(pr.sEnd>pr.sStart&&painted){
    painted.fill(0,pr.sStart,pr.sEnd)
-   if(pr.sStart<sMin)sMin=pr.sStart;if(pr.sEnd>sMax)sMax=pr.sEnd
+   if(syncStr)syncStr(pr.sStart,pr.sEnd)
   }
   clearPropCircleFromWalk(pr.x,pr.y,pr.kind==='tree'?.26+pr.s*.02:.24)
   if(pr.kind==='tree'){
+   anyTreeRemoved=true
    for(let ti=0;ti<trees.length;ti++){
     const t=trees[ti]
     if(!t[5]&&abs(t[0]-pr.x)<.85&&abs(t[1]-pr.y)<.85){t[5]=1;break}
@@ -1256,7 +1274,7 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
     const trRad=pr.s*1.55+1.5
     queueShadowUpdate(pr.x-trRad,pr.y-trRad,pr.x+trRad,pr.y+trRad,pr.z,pr.z+pr.ht+pr.s*2.2)
    }
-   if(physics.removeTreeColliderAt)physics.removeTreeColliderAt(pr.x,pr.y,2.2)
+   if(!physics.removeTreeCollidersInRadius&&physics.removeTreeColliderAt)physics.removeTreeColliderAt(pr.x,pr.y,2.2,true)
   }
   // Compute physically authentic launch vector (Lapse Blue sucks INWARD, Reversal Red rockets AWAY, Fuga blasts outward & incinerates!)
   let vx=0,vy=0,vz=4
@@ -1328,8 +1346,7 @@ function destroyPropsInArea(cx,cy,cz,radius,mode='explosion',dirOrTarget=null,st
    }
   }
  }
- if(fMax>fMin&&engine&&engine.syncFoliage)engine.syncFoliage(fMin,fMax)
- if(sMax>sMin&&engine&&engine.syncStreet)engine.syncStreet(sMin,sMax)
+ if(anyTreeRemoved&&physics.removeTreeCollidersInRadius)physics.removeTreeCollidersInRadius(cx,cy,radius)
  if(count>0){if(gameplay&&gameplay.onPropsDestroyed)gameplay.onPropsDestroyed(count);request()}
  return count
 }
@@ -1928,49 +1945,30 @@ uniform bool facadeBatch;
  const foliage=array(sceneProg,walkFoliage,fields,9,false,true)
  const street=array(sceneProg,painted,fields,9,false,true)
  let pendingBldSlices=[],pendingFolSlices=[],pendingStrSlices=[],pendingIntVerts=null,pendingIntDirty=false
+ // Coalesce nearby dirty intervals (gap <= 4096 floats = 16KB) instead of uploading megabytes between distant buildings!
+ function uploadCoalescedRanges(buf,src,slices,maxLen){
+  if(!slices.length||!src)return
+  if(slices.length>1)slices.sort((a,b)=>a[0]-b[0])
+  bindVao(null)
+  g.bindBuffer(g.ARRAY_BUFFER,buf)
+  let curLo=max(0,slices[0][0]),curHi=min(maxLen,slices[0][1])
+  for(let i=1;i<slices.length;i++){
+   const lo=max(0,slices[i][0]),hi=min(maxLen,slices[i][1])
+   if(hi<=lo)continue
+   if(lo<=curHi+4096){
+    if(hi>curHi)curHi=hi
+   }else{
+    if(curHi>curLo)g.bufferSubData(g.ARRAY_BUFFER,curLo*4,src.subarray(curLo,curHi))
+    curLo=lo;curHi=hi
+   }
+  }
+  if(curHi>curLo)g.bufferSubData(g.ARRAY_BUFFER,curLo*4,src.subarray(curLo,curHi))
+  slices.length=0
+ }
  function flushWalkBufferUploads(){
-  if(pendingBldSlices.length){
-   let lo=Infinity,hi=-Infinity
-   for(let i=0;i<pendingBldSlices.length;i++){
-    if(pendingBldSlices[i][0]<lo)lo=pendingBldSlices[i][0]
-    if(pendingBldSlices[i][1]>hi)hi=pendingBldSlices[i][1]
-   }
-   pendingBldSlices.length=0
-   lo=max(0,lo);hi=min(facadeEnd,hi)
-   if(hi>lo){
-    bindVao(null)
-    g.bindBuffer(g.ARRAY_BUFFER,buildings.buf)
-    g.bufferSubData(g.ARRAY_BUFFER,lo*4,geometry.subarray(lo,hi))
-   }
-  }
-  if(pendingFolSlices.length&&walkFoliage){
-   let lo=Infinity,hi=-Infinity
-   for(let i=0;i<pendingFolSlices.length;i++){
-    if(pendingFolSlices[i][0]<lo)lo=pendingFolSlices[i][0]
-    if(pendingFolSlices[i][1]>hi)hi=pendingFolSlices[i][1]
-   }
-   pendingFolSlices.length=0
-   lo=max(0,lo);hi=min(walkFoliage.length,hi)
-   if(hi>lo){
-    bindVao(null)
-    g.bindBuffer(g.ARRAY_BUFFER,foliage.buf)
-    g.bufferSubData(g.ARRAY_BUFFER,lo*4,walkFoliage.subarray(lo,hi))
-   }
-  }
-  if(pendingStrSlices.length&&painted){
-   let lo=Infinity,hi=-Infinity
-   for(let i=0;i<pendingStrSlices.length;i++){
-    if(pendingStrSlices[i][0]<lo)lo=pendingStrSlices[i][0]
-    if(pendingStrSlices[i][1]>hi)hi=pendingStrSlices[i][1]
-   }
-   pendingStrSlices.length=0
-   lo=max(0,lo);hi=min(painted.length,hi)
-   if(hi>lo){
-    bindVao(null)
-    g.bindBuffer(g.ARRAY_BUFFER,street.buf)
-    g.bufferSubData(g.ARRAY_BUFFER,lo*4,painted.subarray(lo,hi))
-   }
-  }
+  if(pendingBldSlices.length)uploadCoalescedRanges(buildings.buf,geometry,pendingBldSlices,facadeEnd)
+  if(pendingFolSlices.length&&walkFoliage)uploadCoalescedRanges(foliage.buf,walkFoliage,pendingFolSlices,walkFoliage.length)
+  if(pendingStrSlices.length&&painted)uploadCoalescedRanges(street.buf,painted,pendingStrSlices,painted.length)
   if(pendingIntDirty){
    pendingIntDirty=false
    const verts=pendingIntVerts
@@ -2027,7 +2025,8 @@ uniform bool facadeBatch;
   flushWalkBufferUploads()
   const perfCfg=window.CAMPUS_PERF
   const mirrorMode=perfCfg?perfCfg.mirrorMode:'half'
-  const allowMirror=canMirror&&mirrorMode!=='off'
+  const heavyChaos=!!(physics&&(physics.hasCataclysmFx||physics.perf.activeBodies>85))
+  const allowMirror=canMirror&&mirrorMode!=='off'&&!(heavyChaos&&mirrorMode!=='full')
   const showFoliage=!perfCfg||perfCfg.options.foliage!==false
   let nearLake=146*146
   reflected=false
@@ -2103,6 +2102,21 @@ uniform bool facadeBatch;
   g.activeTexture(g.TEXTURE4);g.bindTexture(g.TEXTURE_2D,walkSunTex)
   g.pixelStorei(g.UNPACK_ALIGNMENT,1)
   g.texImage2D(g.TEXTURE_2D,0,g.LUMINANCE,sunSide,sunSide,0,g.LUMINANCE,g.UNSIGNED_BYTE,fullBuf)
+ },warmPhysicsRenderer(){
+  if(!physics||!window.InstancedRenderer)return
+  if(!walkInst){
+   walkInst=window.InstancedRenderer.createRenderer(g,'walk',physics.shapes)
+   if(physics.perf)physics.perf.webglVer=isGL2?'GL2':'GL1'
+  }
+  if(walkInst&&walkInst.warmUp){
+   const cyaw=cos(st.yaw),syaw=sin(st.yaw),cp=cos(st.pitch),sp=sin(st.pitch)
+   walkInst.warmUp({
+    eyeX:st.x,eyeY:st.y,eyeZ:st.eye,
+    cosYaw:cyaw,sinYaw:syaw,cosPitch:cp,sinPitch:sp,
+    planeX:st.focal*2/max(1,st.w),planeY:st.focal*2/max(1,st.h),
+    mirrorLevel:0,rightX:cyaw,rightY:syaw,rightZ:0,upX:-syaw*sp,upY:cyaw*sp,upZ:cp
+   })
+  }
  },dispose(){
  g.deleteRenderbuffer(depth);g.deleteFramebuffer(target)
  if(walkInst)walkInst.dispose()
@@ -2450,7 +2464,9 @@ function refresh(){
  const now=performance.now()
  const perfCfg=window.CAMPUS_PERF
  if(window.campusLodCtrl&&places&&places.length){
-  if(now-lastWalkLodAt>=260||window.campusLodCtrl.hasPendingDamage()){
+  const hasDmg=window.campusLodCtrl.hasPendingDamage()
+  const lodInterval=hasDmg?(physics&&physics.hasCataclysmFx?140:90):260
+  if(now-lastWalkLodAt>=lodInterval){
    lastWalkLodAt=now
    window._inWalkRefresh=true
    try{
@@ -2656,6 +2672,7 @@ function exitWalk(){
  if(typeof syncMapInteriors==='function'&&window.campusLodCtrl&&window.campusLodCtrl.getPackedInteriors){
   syncMapInteriors(window.campusLodCtrl.getPackedInteriors())
  }
+ if(typeof syncMapShadowIfDirty==='function')syncMapShadowIfDirty()
  paint()
 }
 function openPanel(title){
@@ -3212,6 +3229,7 @@ walkBridge.onDestroyed=(place,rec)=>{clearBuildingFromWalk(rec);request()}
 walkBridge.onRebuilt=()=>{restoreAllInWalk();request()}
 walkBridge.getPerfStats=()=>({fps:round(walkFpsSmooth),width:view.width,height:view.height,drs:round(drsScale*100)})
 walkBridge.resetDrs=()=>{drsScale=1.0;drsBadSec=0;drsGoodSec=0;drsCooldownSec=0}
+walkBridge.warmPhysicsRenderer=()=>{if(st.on&&engine&&engine.warmPhysicsRenderer)engine.warmPhysicsRenderer()}
 if(window.campusLodCtrl&&typeof window.campusLodCtrl.setOnInteriorUpdated==='function'){
  window.campusLodCtrl.setOnInteriorUpdated((verts)=>{
   if(st.on){

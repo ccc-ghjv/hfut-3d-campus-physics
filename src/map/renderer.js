@@ -1,6 +1,6 @@
 'use strict';
 // Orthographic sunlight baked from the scene's actual triangles, shared by both cameras.
-let shadeData,pendingShadowBox=null,shadowFlushRaf=0,_shadowExtraRanges=[],_shadowIndexGeom=null,_subShadowBuf=null
+let shadeData,pendingShadowBox=null,shadowFlushRaf=0,shadowFlushTimer=0,lastShadowFlushAt=0,mapShadowDirty=false,_shadowExtraRanges=[],_shadowIndexGeom=null,_subShadowBuf=null
 const sunSide=2048,sunRange=1152
 function _buildShadowIndex(){
  const q=sunSide/sunRange,a=geometry
@@ -48,6 +48,7 @@ function bakeSun(clip=null){
  if(!clip||_shadowIndexGeom!==a)_buildShadowIndex()
  if(!clip){
   if(shadowFlushRaf){cancelAnimationFrame(shadowFlushRaf);shadowFlushRaf=0}
+  if(shadowFlushTimer){clearTimeout(shadowFlushTimer);shadowFlushTimer=0}
   pendingShadowBox=null
   buf.fill(0)
  }else{
@@ -124,11 +125,21 @@ function sunTexture(g,unit,old=null){
  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST)
  return shadow
 }
+function syncMapShadowIfDirty(){
+ if(!mapShadowDirty||!gl||!mapSun||!shadeData)return
+ mapShadowDirty=false
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mapSun)
+ gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)
+ gl.texImage2D(gl.TEXTURE_2D,0,g_LUMINANCE_SAFE(gl),sunSide,sunSide,0,g_LUMINANCE_SAFE(gl),gl.UNSIGNED_BYTE,shadeData)
+ gl.activeTexture(gl.TEXTURE0)
+}
 function flushShadowUpdate(){
  shadowFlushRaf=0
+ shadowFlushTimer=0
  const box=pendingShadowBox
  pendingShadowBox=null
  if(!box||!shadeData)return
+ lastShadowFlushAt=performance.now()
  const rx0=max(0,box.x0|0),ry0=max(0,box.y0|0),rx1=min(sunSide,box.x1|0),ry1=min(sunSide,box.y1|0)
  const rw=rx1-rx0,rh=ry1-ry0
  if(rw<=0||rh<=0)return
@@ -137,15 +148,22 @@ function flushShadowUpdate(){
  if(!_subShadowBuf||_subShadowBuf.length<need)_subShadowBuf=new Uint8Array(need)
  const sub=_subShadowBuf.subarray(0,need)
  for(let y=0;y<rh;y++)sub.set(shadeData.subarray((ry0+y)*sunSide+rx0,(ry0+y)*sunSide+rx1),y*rw)
- if(gl&&mapSun){
-  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mapSun)
-  gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)
-  gl.texSubImage2D(gl.TEXTURE_2D,0,rx0,ry0,rw,rh,gl.LUMINANCE,gl.UNSIGNED_BYTE,sub)
-  gl.activeTexture(gl.TEXTURE0)
+ const inWalk=typeof walkBridge!=='undefined'&&walkBridge.active&&walkBridge.active()
+ if(inWalk){
+  mapShadowDirty=true
+  if(walkBridge.updateShadowRect)walkBridge.updateShadowRect(rx0,ry0,rw,rh,sub)
+  walkBridge.request()
+ }else{
+  if(gl&&mapSun){
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mapSun)
+   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)
+   gl.texSubImage2D(gl.TEXTURE_2D,0,rx0,ry0,rw,rh,gl.LUMINANCE,gl.UNSIGNED_BYTE,sub)
+   gl.activeTexture(gl.TEXTURE0)
+   mapShadowDirty=false
+  }
+  if(typeof walkBridge!=='undefined'&&walkBridge.updateShadowRect)walkBridge.updateShadowRect(rx0,ry0,rw,rh,sub)
+  if(typeof paint==='function')paint()
  }
- if(typeof walkBridge!=='undefined'&&walkBridge.updateShadowRect)walkBridge.updateShadowRect(rx0,ry0,rw,rh,sub)
- if(typeof paint==='function')paint()
- if(typeof walkBridge!=='undefined'&&walkBridge.active&&walkBridge.active())walkBridge.request()
 }
 function queueShadowUpdate(wx0,wy0,wx1,wy1,wz0,wz1){
  const q=sunSide/sunRange
@@ -163,11 +181,19 @@ function queueShadowUpdate(wx0,wy0,wx1,wy1,wz0,wz1){
   if(x1>pendingShadowBox.x1)pendingShadowBox.x1=x1
   if(y1>pendingShadowBox.y1)pendingShadowBox.y1=y1
  }
- if(!shadowFlushRaf)shadowFlushRaf=requestAnimationFrame(flushShadowUpdate)
+ // Coalesce rapid multi-building / multi-tree shadow invalidations (220ms throttle prevents 60Hz 2048x2048 CPU raster stalls!)
+ if(!shadowFlushRaf&&!shadowFlushTimer){
+  const elapsed=performance.now()-lastShadowFlushAt
+  const waitMs=elapsed>=220?0:Math.max(40,220-elapsed)
+  if(waitMs<=0)shadowFlushRaf=requestAnimationFrame(flushShadowUpdate)
+  else shadowFlushTimer=setTimeout(()=>{shadowFlushTimer=0;if(!shadowFlushRaf)shadowFlushRaf=requestAnimationFrame(flushShadowUpdate)},waitMs)
+ }
 }
 function rebuildAllShadows(){
  if(shadowFlushRaf){cancelAnimationFrame(shadowFlushRaf);shadowFlushRaf=0}
+ if(shadowFlushTimer){clearTimeout(shadowFlushTimer);shadowFlushTimer=0}
  pendingShadowBox=null
+ mapShadowDirty=false
  for(let i=0;i<trees.length;i++)trees[i][5]=0
  bakeSun(null)
  if(gl&&mapSun){
@@ -518,18 +544,22 @@ function syncMapInteriors(verts){
 function flushMapBufferUploads(){
  if(!gl)return
  if(pendingMapSlices.length&&buffer&&geometry){
-  let lo=Infinity,hi=-Infinity
-  for(let i=0;i<pendingMapSlices.length;i++){
-   if(pendingMapSlices[i][0]<lo)lo=pendingMapSlices[i][0]
-   if(pendingMapSlices[i][1]>hi)hi=pendingMapSlices[i][1]
+  if(pendingMapSlices.length>1)pendingMapSlices.sort((a,b)=>a[0]-b[0])
+  bindMapVao(null)
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
+  let curLo=max(0,pendingMapSlices[0][0]),curHi=min(geometry.length,pendingMapSlices[0][1])
+  for(let i=1;i<pendingMapSlices.length;i++){
+   const lo=max(0,pendingMapSlices[i][0]),hi=min(geometry.length,pendingMapSlices[i][1])
+   if(hi<=lo)continue
+   if(lo<=curHi+4096){
+    if(hi>curHi)curHi=hi
+   }else{
+    if(curHi>curLo)gl.bufferSubData(gl.ARRAY_BUFFER,curLo*4,geometry.subarray(curLo,curHi))
+    curLo=lo;curHi=hi
+   }
   }
+  if(curHi>curLo)gl.bufferSubData(gl.ARRAY_BUFFER,curLo*4,geometry.subarray(curLo,curHi))
   pendingMapSlices.length=0
-  lo=max(0,lo);hi=min(geometry.length,hi)
-  if(hi>lo){
-   bindMapVao(null)
-   gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
-   gl.bufferSubData(gl.ARRAY_BUFFER,lo*4,geometry.subarray(lo,hi))
-  }
  }
  if(pendingMapInteriorDirty){
   pendingMapInteriorDirty=false
@@ -1020,7 +1050,9 @@ function draw(physicsOnly=false){
  if(mapPerfDetailU)gl.uniform1f(mapPerfDetailU,mapDetail)
  if(window.campusLodCtrl&&typeof places!=='undefined'&&places&&places.length){
   const nowLod=performance.now()
-  if(!draw._lastLodAt||nowLod-draw._lastLodAt>=320||window.campusLodCtrl.hasPendingDamage()){
+  const hasDmg=window.campusLodCtrl.hasPendingDamage()
+  const lodGap=hasDmg?(inMapDemo&&physics&&physics.hasCataclysmFx?160:110):320
+  if(!draw._lastLodAt||nowLod-draw._lastLodAt>=lodGap){
    draw._lastLodAt=nowLod
    window._inMapDraw=true
    try{
