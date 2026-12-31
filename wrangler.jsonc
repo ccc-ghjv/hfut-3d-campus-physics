@@ -1,0 +1,19 @@
+{
+  // Cloudflare Workers Static Assets：纯静态网页托管（无后端脚本）
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "hfut-3d-campus-physics",
+  "compatibility_date": "2026-12-31",
+  // 部署前自动生成纯净的 dist/ 目录
+  "build": {
+    "command": "npm run build:pages"
+  },
+  "assets": {
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
