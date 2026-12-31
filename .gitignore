@@ -4,11 +4,22 @@ DEV_EXPERIENCE.md
 notes/
 scratch/
 
+# Environment variables (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+!.env.example
+
 # Release build outputs & archives
 dist/
 release/
 *.zip
 *.tar.gz
+
+# Local verification / AI Studio / tooling artifacts
+.playwright-cli/
+.aistudio/
+hfut-3d-campus-physics/
 
 # OS & editor files
 .DS_Store

@@ -17,6 +17,7 @@
 *.zip binary
 lib/rapier3d.umd.js -diff linguist-vendored
 lib/campus-voices.js -diff linguist-generated
+lib/genie-world-client.js -diff linguist-generated
 
 # Exclude repo metadata & internal docs from GitHub release source archives
 .gitignore export-ignore

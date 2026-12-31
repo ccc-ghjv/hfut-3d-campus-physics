@@ -1,0 +1,11 @@
+{
+  "name": "合肥工业大学 · 3D 校园地图",
+  "description": "基于原生 WebGL 的合肥工业大学四校区 3D 交互校园地图、第一人称漫游与术式物理拆迁引擎。",
+  "requestFramePermissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
