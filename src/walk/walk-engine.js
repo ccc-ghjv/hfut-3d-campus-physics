@@ -780,7 +780,7 @@ function setFlying(on,announce=true){
   airborne=true;verticalSpeed=0;st.bob=0
   feet=max(feet,floorZ(st.x,st.y)+.85)
   if(jb)jb.classList.add('aloft')
-  if(announce)toast(touchDevice()?'飞行已开启 · 按住「上升 / 下降」调高度 · 双击「上升」坠落':'飞行模式已开启 · 按住空格上升 / Shift下降 / 再次双击空格坠落',2400)
+  if(announce)toast(touchDevice()?'飞行已开启 · 按住「上升 / 下降」调高度 · 双击「上升」坠落':'飞行模式已开启 · 按住空格上升 / Shift下降 / Ctrl加速 / 再次双击空格坠落',2600)
  }else{
   airborne=true;verticalSpeed=min(verticalSpeed,-2.6)
   if(announce)toast('取消飞行 · 自由坠落',1300)
@@ -834,11 +834,12 @@ function update(dt){
  let t=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0)
  let pitch=0
  const flyUp=flying&&(keys.has('Space'))?1:0
- const flyDown=flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight')||keys.has('ControlLeft')||keys.has('ControlRight'))?1:0
+ const flyDown=flying&&(keys.has('ShiftLeft')||keys.has('ShiftRight'))?1:0
  if(tour&&(f||s||t||flying))stopTour()
  const route=tour?tourStep(dt):null
- const sprinting=st.fast||joySprint||joyAutoRun||keys.has('ShiftLeft')||keys.has('ShiftRight')
- let m=max(1,hypot(f,s)),moveSp=flying?(sprinting?31:24):(sprinting?15.5:6.2),d=moveSp*dt/m
+ const flyBoost=flying&&(st.fast||joySprint||joyAutoRun||keys.has('ControlLeft')||keys.has('ControlRight'))
+ const sprinting=!flying&&(st.fast||joySprint||joyAutoRun||keys.has('ShiftLeft')||keys.has('ShiftRight'))
+ let m=max(1,hypot(f,s)),moveSp=flying?(flyBoost?40:24):(sprinting?15.5:6.2),d=moveSp*dt/m
  if(t||pitch){st.yaw+=1.65*t*dt;st.pitch=clamp(st.pitch+pitch*1.04*dt,-1.22,1.28)}
  const x=st.x,y=st.y,oldFeet0=feet,hadAir=airborne,oldBob=st.bob
  const playerAim=getFinalCameraAim()
@@ -855,7 +856,7 @@ function update(dt){
    const terrainFloor=floorZ(st.x,st.y)
    const ground=max(terrainFloor,roofSupportZ(st.x,st.y,feet),physics?physics.supportZ(st.x,st.y,feet):-Infinity)
    if(flying){
-    const vz=(flyUp-flyDown)*19
+    const vz=(flyUp-flyDown)*(flyBoost?26:19)
     feet=clamp(feet+vz*delta,ground,terrainFloor+220)
     verticalSpeed=0
     airborne=feet>ground+.08
@@ -2785,7 +2786,7 @@ function instructions(){
  for(let [a,b] of [['移动','按 W / S 前进或后退，A / D 左右平移。手机横屏后用左下角摇杆移动。'],['转头','电脑点击画面锁定鼠标，移动鼠标转头，Esc 释放。手机从右侧画面滑动转向。按左右方向键也能转身。'],['快走','按住 Shift，或点右下角「快走」切换速度。'],['看历史','朝向建筑按 E 或点击下方「读历史」按钮。点「继续漫游」回到原地。'],['换地点','按 M 或点击小地图选落脚点，也能搜索其他校区的建筑。'],['回到起点','按 Home 或点右下角的定位按钮。'],['退出','按 Esc 或点左上角「返回地图」。']]){
  storyElement(items,'b','',a);storyElement(items,'span','',b)
  if(a==='快走'){
-  storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落，空中再次双击即可自由坠落。')
+  storyElement(items,'b','','跳跃与飞行');storyElement(items,'span','','单按空格键或点右下角「跳跃」起跳；双击空格或双击「跳跃」进入飞行模式，按住空格/「上升」爬升、按住 Shift/「下降」降落、按住 Ctrl 加速飞行，空中再次双击即可自由坠落。')
   storyElement(items,'b','','沿路走');storyElement(items,'span','','按 G，或在「切换地点」中选择校区并点「沿路走」。红线是路线，绿线是眼前的地形剖面。途中能转头、跳跃或快走。推摇杆、按方向键或点「停止」可接手。')
   storyElement(items,'b','','看地形');storyElement(items,'span','','点击顶部海拔，或按 H，查看前方约 40 米内的地形。小地图绿线是剖面对应的路段，遇到障碍物会截短。坡度按前方最多 5 米估算。起跳时显示离地高度。')
   storyElement(items,'b','','原著术式拆迁 v4.0');storyElement(items,'span','','按 B 或点击右上角「术式拆迁」进入自由沙盒 / 精准定向 / 60 秒狂潮三选一（支持声音开关与全模式实时计分）。左三为五条悟术式（苍·赫·茈），右三为两面宿傩术式（世界斩·灶开·伏魔御厨子），带 PvZ 卡牌冷却与台词咏唱保护。电脑端只需 WASD、左键、右键、滚轮、空格、X 即可畅玩；手机端左下摇杆移动、底部切术式、按住右下圆形术式键蓄力并滑动瞄准、双击「跳跃」用「上升/下降」飞行。')
@@ -3110,7 +3111,8 @@ document.addEventListener('keydown',e=>{
   return
  }
  if(!st.on||dial.open||e.metaKey||e.altKey||e.isComposing)return
- if(e.ctrlKey&&e.code!=='ControlLeft'&&e.code!=='ControlRight')return
+ const ctrlFlightMove=flying&&e.ctrlKey&&(keysMove.has(e.code)||e.code==='Space'||e.key===' ')
+ if(e.ctrlKey&&e.code!=='ControlLeft'&&e.code!=='ControlRight'&&!ctrlFlightMove)return
  if(e.key==='Escape'){
   e.preventDefault()
   if($('perfPanel')&&!$('perfPanel').hidden){closePerfPanel();return}

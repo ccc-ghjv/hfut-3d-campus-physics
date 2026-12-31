@@ -434,3 +434,10 @@ test('3D overview preview demolition mode stays temporarily disabled while walk 
   assert.match(phys, /function toggleMapMode\(force\)\s*\{\s*\/\/ \[Temporarily disabled[^\n]*\n\s*mapModeActive = false;/);
 });
 
+test('flight controls use Ctrl to accelerate and Shift exclusively to descend', () => {
+  const we = fs.readFileSync(path.join(ROOT, 'src/walk/walk-engine.js'), 'utf8');
+  assert.match(we, /const flyDown=flying&&\(keys\.has\('ShiftLeft'\)\|\|keys\.has\('ShiftRight'\)\)\?1:0/);
+  assert.match(we, /const flyBoost=flying&&\([^)]*keys\.has\('ControlLeft'\)\|\|keys\.has\('ControlRight'\)\)/);
+  assert.match(we, /const ctrlFlightMove=flying&&e\.ctrlKey&&/);
+});
+
